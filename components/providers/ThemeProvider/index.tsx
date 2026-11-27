@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { darkColors, lightColors } from "./presets";
 import {
   PlatformSpecificColors,

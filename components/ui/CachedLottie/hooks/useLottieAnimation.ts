@@ -47,7 +47,7 @@ export const useLottieAnimation = ({
     const loadAnimation = async (): Promise<void> => {
       try {
         const cached = lottieCache.get(url, color);
-        if (cached) {
+        if (cached && cached.v && cached.layers) {
           setAnimationData(cached);
           onLoad?.();
           return;

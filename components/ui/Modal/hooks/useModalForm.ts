@@ -1,5 +1,5 @@
 import { useState } from "react";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { transformFormData } from "../parts/formUtils";
 import { TableData } from "../types/modal.types";
 

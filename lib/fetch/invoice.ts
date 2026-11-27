@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { paymentService } from "../services";
 import { InvoiceUrls, PaymentStatus } from "../../types/types";
 

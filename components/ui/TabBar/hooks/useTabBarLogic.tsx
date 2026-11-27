@@ -3,7 +3,7 @@ import { preloadLottieAnimations } from "../../CachedLottie/utils/preload";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { CachedLottie } from "../../CachedLottie";
 import { useTabBarVisible } from "./useTabBarVisible";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import constant from "@/constants";
 
 export const tabConfigs = [

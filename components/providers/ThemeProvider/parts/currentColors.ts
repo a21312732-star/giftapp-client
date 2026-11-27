@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { darkColors, lightColors } from "../presets";
 import { getPlatformSpecificColors } from "./platformSpecific";
 import {

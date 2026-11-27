@@ -1,6 +1,6 @@
 import { userService } from "../services";
 import { User } from "../../types/types";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 
 const userCache: Record<number, User> = {};
 

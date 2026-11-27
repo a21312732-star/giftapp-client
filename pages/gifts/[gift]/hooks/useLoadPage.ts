@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 

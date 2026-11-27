@@ -1,6 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import en from "./locales/en.json";
 import ru from "./locales/ru.json";
 

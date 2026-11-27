@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 
 export const isTabActive = (route: string, currentPath: string = "") => {
   const routeArr = currentPath.split("/");

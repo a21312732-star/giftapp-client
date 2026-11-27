@@ -1,4 +1,4 @@
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { animate } from "framer-motion";
 
 export const goToPage = async (

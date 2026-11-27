@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { DynamicModalProps } from "../types/modal.types";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 export const useModal = () => {

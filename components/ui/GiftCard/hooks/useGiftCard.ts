@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { Gift } from "@/types/types";
 import { hexToBase64, formatDate } from "../parts/giftUtils";
 import { useModal } from "../../Modal/hooks/useModal";

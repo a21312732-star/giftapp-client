@@ -3,7 +3,7 @@ import GiftsIcon from "@/components/icons/tabs/Gifts";
 import styles from "./styles.module.scss";
 import { GiftCard } from "@/components/ui/GiftCard";
 import { fetchGifts } from "@/lib/fetch/gifts";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { Gift } from "@/types/types";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";

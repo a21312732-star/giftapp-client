@@ -13,7 +13,7 @@ import { handleAddAdmin } from "./handlers/handleAddAdmin";
 import { handleAddGift } from "./handlers/handleAddGift";
 import { handleDeleteAdmin } from "./handlers/handleDeleteAdmin";
 
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { GiftCard } from "@/components/ui/GiftCard";
 import { DynamicModal } from "@/components/ui/Modal";
 import type { Admin, Gift } from "@/types/types";

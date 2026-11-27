@@ -2,7 +2,7 @@ import { fetchUser } from "@/lib/fetch/user";
 import { useEffect, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { NavigationState } from "../types/NavigationState";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { User } from "@/types/types";
 
 export const useLoadUser = () => {

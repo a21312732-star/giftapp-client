@@ -5,7 +5,7 @@ import { clearAllGiftsCache } from "@/lib/fetch/userGifts";
 import { clearAllTransactionCache } from "@/lib/fetch/transaction";
 import { clearAllGiftTransactionCaches } from "@/lib/fetch/giftTransactions";
 import { clearAllUserCache } from "@/lib/fetch/user";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { useNotification } from "@/components/providers/NotificationProvider";
 import { useTranslation } from "react-i18next";
 import { successStateCalc } from "../parts/successState";

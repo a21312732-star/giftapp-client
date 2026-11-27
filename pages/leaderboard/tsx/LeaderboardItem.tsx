@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import Avatar from "@/components/ui/Avatar";
 import GiftsIcon from "@/components/icons/tabs/Gifts";
 import styles from "../styles.module.scss";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 export const LeaderboardItem: React.FC<LeaderboardItemProps> = ({
   user,
   rank,

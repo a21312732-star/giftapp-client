@@ -5,6 +5,9 @@ const constant = {
   APP_DATA: { defaultTab: "store" },
   IMAGES_PREFIX: "https://t.me/i/userpic/160/",
   ASSETS_PREFIX: "https://giftapi.noaccess.xyz/assets",
+  // The original production API is offline, so the app runs on bundled demo
+  // data. Set to false once BASE_URL points to a working backend.
+  DEMO_MODE: true,
 };
 
 export default constant;

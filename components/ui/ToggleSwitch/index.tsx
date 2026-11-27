@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import styles from "./styles.module.scss";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 
 interface ToggleOption {
   value: string;

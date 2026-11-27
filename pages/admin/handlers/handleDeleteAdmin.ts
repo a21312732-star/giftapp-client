@@ -1,6 +1,6 @@
 import { deleteAdmin, fetchAdmins } from "@/lib/fetch/admin";
 import { Admin } from "@/types/types";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { Dispatch, SetStateAction } from "react";
 
 export const handleDeleteAdmin = async (

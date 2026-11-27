@@ -1,5 +1,5 @@
 import constant from "@/constants";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 
 /**
  * Enumeration of possible network error types

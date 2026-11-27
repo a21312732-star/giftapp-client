@@ -2,7 +2,7 @@ import { useModal } from "../../../Modal/hooks/useModal";
 import { Gift } from "@/types/types";
 import { SenderUserProps } from "../../types/giftCard.types";
 import { formatDate, hexToBase64 } from "../../parts/giftUtils";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { createGiftModalTranslations } from "./translations";
 
 import { TFunction } from "i18next";

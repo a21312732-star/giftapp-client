@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { handleBuyGift } from "../parts/handleBuyGift";
 import { Gift } from "@/types/types";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { useNavigate } from "react-router-dom";
 
 export const useBuyGift = (

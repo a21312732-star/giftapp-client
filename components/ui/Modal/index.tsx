@@ -6,7 +6,7 @@ declare global {
 import React, { useEffect } from "react";
 import styles from "./styles.module.scss";
 import { motion } from "framer-motion";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { DynamicModalProps } from "./types/modal.types";
 import { ModalHeader } from "./tsx/ModalHeader";
 import { ModalRow } from "./tsx/ModalRow";

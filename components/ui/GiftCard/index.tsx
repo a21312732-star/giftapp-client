@@ -3,7 +3,7 @@ import styles from "./styles.module.scss";
 import { motion } from "framer-motion";
 import { CachedSVG } from "@/components/ui/CachedSVG";
 import { CachedLottie } from "@/components/ui/CachedLottie";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { DynamicModal } from "../Modal";
 import { GiftCardButton } from "./tsx/GiftCardButton";
 import { formatCompactNumber } from "@/lib/formatCompactNumber";

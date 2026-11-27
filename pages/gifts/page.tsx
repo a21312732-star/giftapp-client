@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import styles from "./styles.module.scss";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 import { GiftList } from "@/components/ui/GiftList";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";

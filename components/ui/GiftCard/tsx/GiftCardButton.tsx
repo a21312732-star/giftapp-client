@@ -3,7 +3,7 @@ import styles from "../styles.module.scss";
 import { CurrencyIcon } from "@/components/icons/currencies";
 import { GiftCardButtonProps } from "../types/giftCard.types";
 import { useTranslation } from "react-i18next";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 export const GiftCardButton = memo(
   ({
     isStore,

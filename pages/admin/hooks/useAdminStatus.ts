@@ -1,7 +1,7 @@
 import { adminService } from "@/lib/services";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import WebApp from "@twa-dev/sdk";
+import WebApp from "@/lib/telegram";
 export default function useAdminStatus(
   setIsAdmin: (isAdmin: boolean) => void,
   setIsSuperAdmin: (isSuperAdmin: boolean) => void,
