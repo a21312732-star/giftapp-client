@@ -33,10 +33,11 @@ export const changeLanguage = (language: string) => {
 
 const initializeI18n = () => {
   return new Promise((resolve) => {
-    WebApp.CloudStorage.getItem(LANGUAGE_KEY, (error, storedLanguage) => {
-      const language = error
-        ? defaultLanguage
-        : storedLanguage || defaultLanguage;
+    let started = false;
+
+    const start = (language: string) => {
+      if (started) return;
+      started = true;
 
       i18n
         .use(initReactI18next)
@@ -48,7 +49,21 @@ const initializeI18n = () => {
           react: { useSuspense: false },
         })
         .then(() => resolve(i18n));
-    });
+    };
+
+    const useStoredLanguage = (error: unknown, storedLanguage?: string) => {
+      start(error ? defaultLanguage : storedLanguage || defaultLanguage);
+    };
+
+    // Telegram CloudStorage may be slow or unavailable (e.g. desktop web
+    // preview), so never let it block the first render.
+    window.setTimeout(() => start(defaultLanguage), 1500);
+
+    try {
+      WebApp.CloudStorage.getItem(LANGUAGE_KEY, useStoredLanguage);
+    } catch {
+      start(defaultLanguage);
+    }
   });
 };
 
