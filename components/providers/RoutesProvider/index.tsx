@@ -146,7 +146,7 @@ interface RoutesProviderProps {
  */
 const RoutesProvider: FC<RoutesProviderProps> = ({ children }) => {
   return (
-    <Router>
+    <Router basename={process.env.PUBLIC_URL}>
       <AnimatedRoutes />
       <TabBar />
       {children}

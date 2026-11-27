@@ -14,6 +14,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 export default (env = {}, argv = {}) => {
   const isDevelopment = argv.mode === "development";
+  // Base path of the deployed app. Set PUBLIC_PATH=/repo-name/ for GitHub Pages
+  // project sites; keep "/" for root hosting and local development.
+  const publicPath = process.env.PUBLIC_PATH || "/";
 
   const getLocalIdent = (context, localIdentName, localName, options) => {
     const relativePath = context.resourcePath
@@ -54,7 +57,7 @@ export default (env = {}, argv = {}) => {
       path: path.resolve(__dirname, "./dist"),
       filename: "bundle.js",
       clean: true,
-      publicPath: "/",
+      publicPath,
     },
     module: {
       rules: [
@@ -153,6 +156,9 @@ export default (env = {}, argv = {}) => {
       }),
       new Webpack.ProvidePlugin({
         React: "react",
+      }),
+      new Webpack.DefinePlugin({
+        "process.env.PUBLIC_URL": JSON.stringify(publicPath),
       }),
       new MiniCssExtractPlugin({
         filename: "style.css",
