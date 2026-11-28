@@ -451,6 +451,66 @@
   cursor: default;
 }
 
+.resultBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.55rem;
+  border-radius: 0.7rem;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+}
+
+.resultSummary {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.1rem 0.1rem 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resultInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--theme-text);
+  }
+
+  small {
+    font-size: 0.65rem;
+    color: #f2c94c;
+  }
+}
+
+.resultButtons {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.sellButton,
+.againButton {
+  flex: 1 1 0;
+  height: 2.2rem;
+  border-radius: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.sellButton {
+  background: rgba(55, 178, 77, 0.16);
+  border: 1px solid rgba(55, 178, 77, 0.4);
+  color: #6ee08a;
+}
+
+.againButton {
+  background: var(--theme-button);
+  color: #ffffff;
+}
+
 .loadingState,
 .errorState {
   padding: 2rem;

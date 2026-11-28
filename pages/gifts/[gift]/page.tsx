@@ -29,6 +29,8 @@ const SingleGift: React.FC = () => {
   const [offset, setOffset] = useState(0);
   const [winners, setWinners] = useState<Gift[]>([]);
   const [showResult, setShowResult] = useState(false);
+  const [spinId, setSpinId] = useState(0);
+  const [stars, setStars] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
@@ -74,6 +76,7 @@ const SingleGift: React.FC = () => {
     setReel(nextReel);
     setOffset(0);
     setSpinning(true);
+    setSpinId((value) => value + 1);
 
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
@@ -92,8 +95,11 @@ const SingleGift: React.FC = () => {
     }, fast ? 1800 : 3900);
   };
 
-  const closeResult = () => {
-    if (spinning) return;
+  const sellPrize = () => {
+    if (spinning || !winners.length) return;
+    const total = winners.reduce((sum, gift) => sum + gift.price, 0);
+    setStars((value) => value + total);
+    setWinners([]);
     setShowResult(false);
   };
 
@@ -123,11 +129,11 @@ const SingleGift: React.FC = () => {
           <button className={styles.back} type="button" onClick={() => navigate(-1)}>
             ←
           </button>
-          <TopBar />
+          <TopBar stars={stars} />
         </div>
 
-        {spinning ? (
-          <div className={styles.reelViewport} ref={viewportRef}>
+        {spinning || showResult ? (
+          <div className={styles.reelViewport} ref={viewportRef} key={spinId}>
             <div
               className={styles.reelTrack}
               style={{
@@ -169,22 +175,57 @@ const SingleGift: React.FC = () => {
           </div>
         )}
 
-        <button
-          className={styles.spinButton}
-          type="button"
-          onClick={spin}
-          disabled={spinning}
-        >
-          <span>
-            {spinning
-              ? "Открываем..."
-              : `Испытай удачу · ★ ${price}`}
-          </span>
-          <small>
-            {sold}/{totalAvailable}
-          </small>
-          <span className={styles.spinProgress} style={{ width: `${progress}%` }} />
-        </button>
+        {showResult && !spinning ? (
+          <div className={styles.resultBar}>
+            <div className={styles.resultSummary}>
+              <GiftThumb gift={winners[0]} size="2.2rem" />
+              <div className={styles.resultInfo}>
+                <strong>
+                  {winners.length === 1
+                    ? winners[0].name
+                    : `${winners.length} приза`}
+                </strong>
+                <small>
+                  ★ {winners.reduce((sum, gift) => sum + gift.price, 0)}
+                </small>
+              </div>
+            </div>
+            <div className={styles.resultButtons}>
+              <button
+                className={styles.sellButton}
+                type="button"
+                onClick={sellPrize}
+              >
+                Продать
+              </button>
+              <button
+                className={styles.againButton}
+                type="button"
+                onClick={spin}
+              >
+                Крутить ещё раз
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            className={styles.spinButton}
+            type="button"
+            onClick={spin}
+            disabled={spinning}
+          >
+            <span>
+              {spinning ? "Открываем..." : `Испытай удачу · ★ ${price}`}
+            </span>
+            <small>
+              {sold}/{totalAvailable}
+            </small>
+            <span
+              className={styles.spinProgress}
+              style={{ width: `${progress}%` }}
+            />
+          </button>
+        )}
 
         <div className={styles.controls}>
           <div className={styles.counts}>
@@ -243,48 +284,6 @@ const SingleGift: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {showResult && (
-        <div className={styles.overlay} onClick={closeResult}>
-          <div
-            className={styles.reelModal}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className={styles.reelTitle}>Ваш приз</div>
-
-            <div className={styles.resultList}>
-              {winners.map((gift, index) => (
-                <div className={styles.resultItem} key={`${gift.id}-${index}`}>
-                  <span
-                    className={styles.reelThumb}
-                    style={{ background: `${gift.color}22`, color: gift.color }}
-                  >
-                    <GiftThumb gift={gift} size="2.3rem" />
-                  </span>
-                  <strong>{gift.name}</strong>
-                  <small>★ {gift.price}</small>
-                </div>
-              ))}
-              <div className={styles.resultActions}>
-                <button
-                  className={styles.primaryAction}
-                  type="button"
-                  onClick={() => setShowResult(false)}
-                >
-                  Забрать
-                </button>
-                <button
-                  className={styles.secondaryAction}
-                  type="button"
-                  onClick={spin}
-                >
-                  Ещё раз
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
