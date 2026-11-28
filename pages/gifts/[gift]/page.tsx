@@ -256,8 +256,8 @@ const SingleGift: React.FC = () => {
               {spinning
                 ? "Открываем..."
                 : demoMode
-                ? "Продолжить в демо"
-                : `Испытай удачу · ★ ${price}`}
+                ? `Продолжить в демо · ★ ${price * count}`
+                : `Испытай удачу · ★ ${price * count}`}
             </span>
             <small>
               {sold}/{totalAvailable}
