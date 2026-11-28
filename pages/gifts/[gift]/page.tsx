@@ -4,8 +4,9 @@ import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
-import { poolFor, prizes as allPrizes } from "@/lib/demo/prizes";
-import { addItems, spendStars } from "@/lib/demo/player";
+import { poolFor, prizes as allPrizes, starName } from "@/lib/demo/prizes";
+import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
+import starImg from "@/assets/market/star.png";
 
 interface Item {
   id: string;
@@ -33,7 +34,7 @@ const SingleGift: React.FC = () => {
   const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
   const [rows, setRows] = useState<{ cells: Item[]; offset: number }[]>([]);
-  const [winners, setWinners] = useState<Item[]>([]);
+  const [wonItems, setWonItems] = useState<PlayerItem[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [notice, setNotice] = useState("");
   const [revealed, setRevealed] = useState(0);
@@ -64,10 +65,39 @@ const SingleGift: React.FC = () => {
   const CELL = 72;
   const GAP = 4;
 
-  const randomPrize = () => {
-    const index =
-      prizes.length - 1 - Math.floor(Math.pow(Math.random(), 2) * prizes.length);
-    return prizes[Math.max(0, index)];
+  const pickPrize = (): Item => {
+    const cost = Math.max(1, price);
+    const roll = Math.random();
+    let target: number;
+    if (roll < 0.001) {
+      target = cost * (20 + Math.random() * 80);
+    } else if (roll < 0.701) {
+      target = cost * (0.05 + Math.random() * 0.6);
+    } else if (roll < 0.901) {
+      target = cost * (Math.random() * 0.85);
+    } else {
+      target = cost * (1 + Math.random() * 0.5);
+    }
+    const payout = Math.max(1, Math.round(target));
+
+    const star = allPrizes.find((prize) => prize.id.startsWith("star_"));
+    const items = allPrizes.filter((prize) => !prize.id.startsWith("star_"));
+    const match = items
+      .filter(
+        (prize) => prize.price >= payout * 0.9 && prize.price <= payout * 1.1
+      )
+      .sort(
+        (a, b) =>
+          Math.abs(a.price - payout) - Math.abs(b.price - payout)
+      )[0];
+
+    if (match) return match;
+    return {
+      id: `star_${payout}`,
+      name: starName(payout),
+      price: payout,
+      image: starImg ?? star?.image,
+    };
   };
 
   const buildCells = (total: number) => {
@@ -105,14 +135,14 @@ const SingleGift: React.FC = () => {
     }
     setNotice("");
 
-    const picked = Array.from({ length: Math.max(1, count) }, randomPrize);
+    const picked = Array.from({ length: Math.max(1, count) }, pickPrize);
     const nextRows = picked.map((winner) => {
       const cells = buildCells(50);
       cells[WIN_INDEX] = winner;
       return { cells, offset: 0 };
     });
 
-    setWinners(picked);
+    setWonItems([]);
     setShowResult(false);
     setRevealed(0);
     setRows(nextRows);
@@ -136,7 +166,7 @@ const SingleGift: React.FC = () => {
       setSpinning(false);
       setShowResult(true);
       setRevealed(picked.length);
-      addItems(
+      const created = addItems(
         picked.map((gift) => ({
           id: gift.id,
           name: gift.name,
@@ -144,6 +174,7 @@ const SingleGift: React.FC = () => {
           image: gift.image,
         }))
       );
+      setWonItems(created);
     }, fast ? 1800 : 3900);
   };
 
@@ -212,17 +243,39 @@ const SingleGift: React.FC = () => {
         {showResult && !spinning ? (
           <div className={styles.resultBar}>
             <div className={styles.resultList}>
-              {winners.slice(0, Math.max(1, revealed)).map((gift, index) => (
-                <div className={styles.resultSummary} key={`${gift.id}-${index}`}>
+              {wonItems.map((gift) => (
+                <div className={styles.resultSummary} key={gift.uid}>
                   <GiftThumb gift={gift} size="1.9rem" />
                   <div className={styles.resultInfo}>
                     <strong>{gift.name}</strong>
                     <small>★ {gift.price}</small>
                   </div>
+                  <button
+                    className={styles.resultSell}
+                    type="button"
+                    onClick={() => {
+                      sellItem(gift.uid);
+                      setWonItems((list) =>
+                        list.filter((entry) => entry.uid !== gift.uid)
+                      );
+                    }}
+                  >
+                    Продать
+                  </button>
                 </div>
               ))}
             </div>
             <div className={styles.resultButtons}>
+              <button
+                className={styles.sellAllButton}
+                type="button"
+                onClick={() => {
+                  wonItems.forEach((gift) => sellItem(gift.uid));
+                  setWonItems([]);
+                }}
+              >
+                Продать всё
+              </button>
               <button
                 className={styles.againButton}
                 type="button"
@@ -268,7 +321,7 @@ const SingleGift: React.FC = () => {
                 disabled={spinning}
                 onClick={() => {
                   setCount(value);
-                  setWinners([]);
+                  setWonItems([]);
                   setRevealed(0);
                   setShowResult(false);
                   setRows(

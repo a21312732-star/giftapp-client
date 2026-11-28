@@ -732,3 +732,26 @@
   font-weight: 600;
   color: #ef6b6b;
 }
+
+
+.resultSell {
+  margin-left: auto;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.4rem;
+  background: rgba(55, 178, 77, 0.16);
+  border: 1px solid rgba(55, 178, 77, 0.4);
+  color: #6ee08a;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.sellAllButton {
+  flex: 1 1 0;
+  height: 2.2rem;
+  border-radius: 0.5rem;
+  background: rgba(55, 178, 77, 0.16);
+  border: 1px solid rgba(55, 178, 77, 0.4);
+  color: #6ee08a;
+  font-size: 0.72rem;
+  font-weight: 700;
+}

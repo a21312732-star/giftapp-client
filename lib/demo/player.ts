@@ -76,13 +76,14 @@ export const spendStars = (amount: number) => {
 };
 
 export const addItems = (items: Omit<PlayerItem, "uid">[]) => {
-  if (!items.length) return;
+  if (!items.length) return [] as PlayerItem[];
   const now = Date.now();
   const created = items.map((item, index) => ({
     ...item,
     uid: `${now}-${index}-${Math.random().toString(36).slice(2, 8)}`,
   }));
   update({ items: [...created, ...state.items] });
+  return created;
 };
 
 export const sellItem = (uid: string) => {

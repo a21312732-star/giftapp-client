@@ -163,7 +163,7 @@ const ranges: Record<string, [number, number]> = {
   "rgb-castle-case": [8000, 700000],
 };
 
-const starName = (value: number) => {
+export const starName = (value: number) => {
   const mod10 = value % 10;
   const mod100 = value % 100;
   if (mod10 === 1 && mod100 !== 11) return `${value} звезда`;
