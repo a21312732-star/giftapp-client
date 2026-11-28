@@ -1,13 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./styles.module.scss";
-import { Gift } from "@/types/types";
 import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
-import { fetchGifts } from "@/lib/fetch/gifts";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
+import { poolFor } from "@/lib/demo/prizes";
 
-const GiftThumb: React.FC<{ gift: Gift; size: string }> = ({ gift, size }) =>
+interface Item {
+  id: string;
+  name: string;
+  price: number;
+  image?: string;
+  color?: string;
+}
+
+const GiftThumb: React.FC<{ gift: Item; size: string }> = ({ gift, size }) =>
   gift.image ? (
     <img
       src={gift.image}
@@ -20,14 +27,13 @@ const GiftThumb: React.FC<{ gift: Gift; size: string }> = ({ gift, size }) =>
 
 const SingleGift: React.FC = () => {
   const { giftData, isLoading } = useLoadGift();
-  const [allGifts, setAllGifts] = useState<Gift[]>([]);
   const [count, setCount] = useState(1);
   const [fast, setFast] = useState(false);
   const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
-  const [reel, setReel] = useState<Gift[]>([]);
+  const [reel, setReel] = useState<Item[]>([]);
   const [offset, setOffset] = useState(0);
-  const [winners, setWinners] = useState<Gift[]>([]);
+  const [winners, setWinners] = useState<Item[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [spinId, setSpinId] = useState(0);
   const [stars, setStars] = useState(0);
@@ -37,10 +43,6 @@ const SingleGift: React.FC = () => {
 
   useLoadPage();
 
-  useEffect(() => {
-    fetchGifts(setAllGifts);
-  }, []);
-
   useEffect(
     () => () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -48,16 +50,18 @@ const SingleGift: React.FC = () => {
     []
   );
 
-  const prizes = useMemo(() => {
-    if (!giftData) return allGifts;
-    return [giftData, ...allGifts.filter((item) => item.id !== giftData.id)];
-  }, [giftData, allGifts]);
+  const prizes = useMemo<Item[]>(() => {
+    if (!giftData) return [];
+    const pool = poolFor(giftData.slug);
+    return pool.length ? pool : [giftData];
+  }, [giftData]);
 
+  const mainPrize = prizes[0];
   const previews = prizes.slice(0, 6);
   const otherPrizes = prizes.slice(1);
 
   const randomPrize = () =>
-    prizes[Math.floor(Math.pow(Math.random(), 2) * prizes.length)];
+    prizes[Math.floor(Math.pow(Math.random(), 1.7) * prizes.length)];
 
   const spin = () => {
     if (!prizes.length || spinning) return;
@@ -145,11 +149,11 @@ const SingleGift: React.FC = () => {
                 <div
                   className={styles.reelItem}
                   key={index}
-                  style={{ borderColor: `${gift.color}55` }}
+                  style={{ borderColor: `${gift.color ?? "#4aa3ff"}55` }}
                 >
                   <span
                     className={styles.reelThumb}
-                    style={{ background: `${gift.color}22`, color: gift.color }}
+                    style={{ background: `${gift.color ?? "#4aa3ff"}22`, color: gift.color ?? "#4aa3ff" }}
                   >
                     <GiftThumb gift={gift} size="2.3rem" />
                   </span>
@@ -165,7 +169,7 @@ const SingleGift: React.FC = () => {
               <div className={styles.preview} key={gift.id}>
                 <span
                   className={styles.previewThumb}
-                  style={{ background: `${gift.color}22`, color: gift.color }}
+                  style={{ background: `${gift.color ?? "#4aa3ff"}22`, color: gift.color ?? "#4aa3ff" }}
                 >
                   <GiftThumb gift={gift} size="1.9rem" />
                 </span>
@@ -261,11 +265,11 @@ const SingleGift: React.FC = () => {
         <div className={styles.sectionTitle}>Главный приз</div>
         <div className={styles.mainPrize}>
           <span className={styles.thumb}>
-            <GiftThumb gift={giftData} size="2rem" />
+            <GiftThumb gift={mainPrize ?? giftData} size="2rem" />
           </span>
           <div className={styles.prizeInfo}>
-            <strong>{name}</strong>
-            <small>★ {price}</small>
+            <strong>{mainPrize?.name ?? name}</strong>
+            <small>★ {mainPrize?.price ?? price}</small>
           </div>
         </div>
 
