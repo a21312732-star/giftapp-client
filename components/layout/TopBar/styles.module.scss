@@ -1,0 +1,137 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.avatarWrap {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+}
+
+.avatarPlaceholder {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff8a5b, #f2547d);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.level {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.2rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #37b24d;
+  border: 2px solid var(--theme-main-bg);
+  color: #fff;
+  font-size: 0.5rem;
+  line-height: 0.875rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.accountInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--theme-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 9rem;
+}
+
+.sub {
+  font-size: 0.625rem;
+  color: var(--theme-subtitle);
+  white-space: nowrap;
+}
+
+.balances {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex: 0 0 auto;
+}
+
+.balancePill {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.75rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.star {
+  color: #f2c94c;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.addButton {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--theme-button);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.addButton:hover {
+  filter: brightness(1.1);
+}
+
+.menuButton {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.menuButton span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--theme-subtitle);
+}

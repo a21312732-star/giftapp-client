@@ -29,22 +29,19 @@ body {
     Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji",
     Segoe UI Symbol, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  background-color: var(--theme-main-bg);
-  color: var(--theme-text);
+  background-color: var(--theme-main-bg, #14181e);
+  color: var(--theme-text, #eef2f6);
   overflow: hidden;
   position: relative;
-  height: var(--tg-viewport-height);
+  height: var(--tg-viewport-height, 100vh);
   max-width: 220vh;
   margin: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 button {
   cursor: pointer;
   border: none;
   background-color: transparent;
-}
-
-.tabBar {
-  position: fixed;
-  top: calc(var(--tg-viewport-height) - 4rem);
+  font-family: inherit;
 }

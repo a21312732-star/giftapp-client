@@ -25,7 +25,6 @@ export const GiftCard = memo(
     const { t } = useTranslation();
     const { stopAll, playAll } = useLottieController();
     const {
-      background,
       isOpen,
       modalData,
       closeModal,
@@ -52,8 +51,8 @@ export const GiftCard = memo(
 
     return (
       <div
-        className={styles.giftCard}
-        style={isStore ? background : senderId ? { cursor: "pointer" } : {}}
+        className={`${styles.giftCard} ${isStore ? styles.storeCard : ""}`}
+        style={!isStore && senderId ? { cursor: "pointer" } : {}}
         onClick={senderId ? handleShowInfo : undefined}
       >
         {isStore && (
@@ -110,10 +109,10 @@ export const GiftCard = memo(
                 loop={true}
                 backAndForth={true}
                 styles={{
-                  width: isStore ? "calc(50vw - 3rem) " : "calc(33vw - 3rem)",
-                  height: isStore ? "calc(50vw - 3rem)" : "calc(33vw - 3rem)",
-                  maxHeight: isStore ? "45vh" : "30vh",
-                  maxWidth: isStore ? "45vh" : "30vh",
+                  width: isStore ? "4.5rem" : "calc(33vw - 3rem)",
+                  height: isStore ? "4.5rem" : "calc(33vw - 3rem)",
+                  maxHeight: isStore ? "70vh" : "30vh",
+                  maxWidth: isStore ? "70vh" : "30vh",
                   display: "flex",
                 }}
               />

@@ -4,7 +4,7 @@ import WebApp from "@/lib/telegram";
 import { GiftList } from "@/components/ui/GiftList";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
-import ShrinkingHeader from "@/components/ui/ShrinkingHeader";
+import TopBar from "@/components/layout/TopBar";
 
 const App: React.FC = () => {
   const { t } = useTranslation();
@@ -33,14 +33,11 @@ const App: React.FC = () => {
       defaultItems={9}
     >
       <div className={styles.content}>
-        <ShrinkingHeader
-          className={styles.header}
-          maxShrinkPercentage={20}
-          shrinkThreshold={10}
-        >
+        <TopBar />
+        <div className={styles.pageHead}>
           <h1>{t("gifts.title")}</h1>
           <p>{t("gifts.description")}</p>
-        </ShrinkingHeader>
+        </div>
 
         <GiftList
           isPending={true}

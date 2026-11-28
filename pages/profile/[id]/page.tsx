@@ -3,15 +3,11 @@ import { Link } from "react-router-dom";
 import styles from "./styles.module.scss";
 import PremiumBadge from "@/components/icons/general/PremiumBadge";
 import Avatar from "@/components/ui/Avatar";
+import GiftsIcon from "@/components/icons/tabs/Gifts";
 import { GiftList } from "@/components/ui/GiftList";
-import TimeIcon from "@/components/icons/general/Time";
 import { useTranslation } from "react-i18next";
-import { ToggleSwitch } from "@/components/ui/ToggleSwitch";
-import Sun from "@/components/icons/darkMode/Sun";
-import Moon from "@/components/icons/darkMode/Moon";
-import { changeLanguage } from "@/i18n";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
-import ShrinkingHeader from "@/components/ui/ShrinkingHeader";
+import TopBar from "@/components/layout/TopBar";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 import { useToggleTheme } from "./hooks/useToggleTheme";
@@ -24,8 +20,7 @@ const Profile: React.FC = () => {
   const [checkLoading, setCheckLoading] = useState(false);
 
   const { t } = useTranslation();
-  const { i18n } = useTranslation();
-  const { toggleTheme, mode, systemTheme, colors } = useToggleTheme();
+  const { colors } = useToggleTheme();
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -54,96 +49,73 @@ const Profile: React.FC = () => {
       defaultItems={9}
     >
       <div className={styles.content}>
+        <TopBar />
+
+        <div className={styles.segmented}>
+          <span className={styles.segmentActive}>Профиль</span>
+          <Link to="/recent" className={styles.segment}>
+            История
+          </Link>
+          <Link to="/leaderboard" className={styles.segment}>
+            Рейтинг
+          </Link>
+        </div>
+
+        <div className={styles.userCard}>
+          <div className={styles.userAvatar}>
+            <Avatar user={userData} size={2.5} />
+            {userData.rank ? (
+              <span
+                className={styles.rankBadge}
+                style={{
+                  backgroundColor: getRankColor(userData.rank) || colors.button,
+                }}
+              >
+                #{userData.rank}
+              </span>
+            ) : null}
+          </div>
+          <div className={styles.userInfo}>
+            <div className={styles.userName}>
+              <span>{userData.firstName}</span>
+              {userData.isPremium && <PremiumBadge />}
+            </div>
+            <span className={styles.userRank}>
+              {userData.rank
+                ? `вы на ${userData.rank} месте`
+                : t("profile.giftsReceived", {
+                    count: userData.totalGiftsCount,
+                  })}
+            </span>
+          </div>
+          <div className={styles.giftCount}>
+            <GiftsIcon />
+            <span>{userData.totalGiftsCount}</span>
+          </div>
+        </div>
+
         {navState.isMe && (
-          <div className={styles.topSwitches}>
-            <ToggleSwitch
-              options={[
-                {
-                  value: "system",
-                  label: systemTheme === "light" ? <Sun /> : <Moon />,
-                },
-                {
-                  value: systemTheme === "light" ? "dark" : "light",
-                  label: systemTheme === "light" ? <Moon /> : <Sun />,
-                },
-              ]}
-              value={mode}
-              onChange={toggleTheme}
-            />
-            <ToggleSwitch
-              options={[
-                { value: "en", label: "EN" },
-                { value: "ru", label: "RU" },
-              ]}
-              value={i18n.language}
-              onChange={(newLang) => changeLanguage(newLang)}
-            />
+          <div className={styles.controls}>
+            <span className={styles.controlsHint}>
+              Недавние действия · <Link to="/recent">История</Link>
+            </span>
           </div>
         )}
-        <ShrinkingHeader
-          className={styles.header}
-          maxShrinkPercentage={20}
-          shrinkThreshold={20}
-        >
-          <div className={styles.profileArea}>
-            <div
-              className={styles.profileHeader}
-              style={!navState.isMe ? { justifyContent: "center" } : {}}
-            >
-              <div className={styles.profileImage}>
-                {userData.username ? (
-                  <Avatar user={userData} size={6.25} />
-                ) : (
-                  <div className={styles.avatarPlaceholder}>
-                    {userData.firstName?.slice(0, 1)}
-                    {userData.lastName?.slice(0, 1) || ""}
-                  </div>
-                )}
-                {userData.rank && (
-                  <span
-                    className={styles.rank}
-                    style={{
-                      backgroundColor:
-                        getRankColor(userData.rank) || colors.button,
-                    }}
-                  >
-                    #{userData.rank}
-                  </span>
-                )}
-              </div>
-            </div>
-            <div className={styles.profileInfo}>
-              <div className={styles.profileName}>
-                <h1>{userData.firstName}</h1>
-                {userData.isPremium && <PremiumBadge />}
-              </div>
-              <p>
-                {t("profile.giftsReceived", {
-                  count: userData.totalGiftsCount,
-                })}
-              </p>
-              {navState.isMe && (
-                <Link to="/recent">
-                  <div className={styles.recentActions}>
-                    <TimeIcon /> {t("profile.recentActions")}
-                  </div>
-                </Link>
-              )}
-            </div>
-          </div>
-        </ShrinkingHeader>
-        <GiftList
-          isPending={false}
-          telegramId={userData.telegramId || 0}
-          length={userData.totalGiftsCount}
-          infiniteScrollLoader={{
-            isLoading: loading,
-            setIsLoading: setLoading,
-            setCheckLoading: setCheckLoading,
-            setHasNext: setHasNext,
-            setLoadedCount: setLoadedCount,
-          }}
-        />
+
+        <div className={styles.giftsPanel}>
+          <GiftList
+            isPending={false}
+            telegramId={userData.telegramId || 0}
+            length={userData.totalGiftsCount}
+            infiniteScrollLoader={{
+              isLoading: loading,
+              setIsLoading: setLoading,
+              setCheckLoading: setCheckLoading,
+              setHasNext,
+              setLoadedCount,
+            }}
+          />
+        </div>
       </div>
     </InfiniteScrollContainer>
   );

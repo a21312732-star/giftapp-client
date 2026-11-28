@@ -1,49 +1,32 @@
-import { useEffect } from "react";
-import { preloadLottieAnimations } from "../../CachedLottie/utils/preload";
-import { useTheme } from "@/components/providers/ThemeProvider";
-import { CachedLottie } from "../../CachedLottie";
+import type { ComponentType } from "react";
+import StoreIcon from "@/components/icons/tabs/Store";
+import GiftsIcon from "@/components/icons/tabs/Gifts";
+import LeaderboardIcon from "@/components/icons/tabs/Leaderboard";
+import ProfileIcon from "@/components/icons/tabs/Profile";
 import { useTabBarVisible } from "./useTabBarVisible";
 import WebApp from "@/lib/telegram";
-import constant from "@/constants";
 
 export const tabConfigs = [
-  { label: "Store", route: "store" },
-  { label: "Gifts", route: "gifts" },
-  { label: "Leaderboard", route: "leaderboard" },
-  { label: "Profile", route: "profile" },
+  { label: "Главная", route: "store" },
+  { label: "Подарки", route: "gifts" },
+  { label: "Рейтинг", route: "leaderboard" },
+  { label: "Профиль", route: "profile" },
 ];
+
+const routeIcons: Record<string, ComponentType> = {
+  store: StoreIcon,
+  gifts: GiftsIcon,
+  leaderboard: LeaderboardIcon,
+  profile: ProfileIcon,
+};
 
 export const useTabBarLogic = (
   currentPath: string,
-  previousPath: string,
-  tabConfigs: { label: string; route: string }[]
+  _previousPath: string,
+  configs: { label: string; route: string }[]
 ) => {
-  const { colors } = useTheme();
-
-  // Preload all tab icons with both active and inactive colors
-  useEffect(() => {
-    const urls = tabConfigs.map(
-      (tab) => `${constant.ASSETS_PREFIX}/animations/tabs/tab-${tab.route}.json`
-    );
-
-    preloadLottieAnimations(urls, [colors.subtitle, colors.accent]);
-  }, [colors.subtitle, colors.accent]);
-
-  const tabsData = tabConfigs.map(({ label, route }) => ({
-    icon: () => (
-      <CachedLottie
-        url={`${constant.ASSETS_PREFIX}/animations/tabs/tab-${route}.json`}
-        styles={{ width: "1.7rem", height: "1.7rem" }}
-        loop={false}
-        excludeFromController={true}
-        play={
-          isTabActive(route, currentPath) && !isTabActive(route, previousPath)
-        }
-        color={
-          isTabActive(route, currentPath) ? colors.accent : colors.subtitle
-        }
-      />
-    ),
+  const tabsData = configs.map(({ label, route }) => ({
+    icon: routeIcons[route] ?? StoreIcon,
     label,
     route,
   }));
@@ -57,7 +40,7 @@ export const useTabBarLogic = (
 };
 
 // Helper function to check if a tab is active
-const isTabActive = (route: string, currentPath: string = "") => {
+export const isTabActive = (route: string, currentPath: string = "") => {
   const routeArr = currentPath.split("/");
   if (routeArr.length > 1) {
     if (routeArr[0] === "profile") {

@@ -13,6 +13,7 @@ import { useDebouncedSearch } from "./hooks/useDebouncedSearch";
 import { LeaderboardItem } from "./tsx/LeaderboardItem";
 import { useUpdateLeaderboard } from "./hooks/useUpdateLeaderboard";
 import { useLoadPage } from "./hooks/useLoadPage";
+import TopBar from "@/components/layout/TopBar";
 
 const Leaderboard: React.FC = () => {
   const { t } = useTranslation();
@@ -66,6 +67,7 @@ const Leaderboard: React.FC = () => {
       id="container"
       currentItems={leaderboardData.items.length}
     >
+      <TopBar />
       <div className={styles.search}>
         <input
           type="text"

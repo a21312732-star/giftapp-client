@@ -113,12 +113,28 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   useEffect(() => {
-    WebApp.CloudStorage.getItem(THEME_KEY, (error, value) => {
-      if (!error && value) {
-        setMode(value as ThemeMode);
-      }
+    let settled = false;
+    const finish = (value?: string | null) => {
+      if (settled) return;
+      settled = true;
+      if (value) setMode(value as ThemeMode);
       setIsLoading(false);
-    });
+    };
+
+    // CloudStorage can be slow or unavailable; never block the theme on it.
+    const timer = window.setTimeout(() => finish(null), 1500);
+
+    try {
+      WebApp.CloudStorage.getItem(THEME_KEY, (error, value) => {
+        window.clearTimeout(timer);
+        finish(error ? null : value);
+      });
+    } catch {
+      window.clearTimeout(timer);
+      finish(null);
+    }
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
