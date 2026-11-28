@@ -144,6 +144,36 @@ const Crash: React.FC = () => {
             <span>Ставка</span>
             <strong>{activeBet ?? bet} ★</strong>
           </div>
+          <div className={styles.betInputRow}>
+            <input
+              className={styles.betInput}
+              type="number"
+              min={1}
+              inputMode="numeric"
+              value={bet}
+              disabled={phase !== "betting"}
+              onChange={(event) =>
+                setBet(Math.max(1, Number(event.target.value) || 1))
+              }
+              placeholder="Своя сумма"
+            />
+            <button
+              className={styles.betHalf}
+              type="button"
+              disabled={phase !== "betting"}
+              onClick={() => setBet((value) => Math.max(1, Math.round(value / 2)))}
+            >
+              ½
+            </button>
+            <button
+              className={styles.betDouble}
+              type="button"
+              disabled={phase !== "betting"}
+              onClick={() => setBet((value) => value * 2)}
+            >
+              ×2
+            </button>
+          </div>
           <div className={styles.quickRow}>
             {[100, 250, 500, 1000].map((value) => (
               <button

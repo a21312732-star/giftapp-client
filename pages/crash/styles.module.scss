@@ -274,3 +274,49 @@
   font-size: 0.62rem;
   color: #cbd5e1;
 }
+
+
+.betInputRow {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.betInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--theme-border);
+  color: #ffffff;
+  font-size: 0.75rem;
+  outline: none;
+}
+
+.betInput:focus {
+  border-color: var(--theme-accent);
+}
+
+.betInput:disabled {
+  opacity: 0.5;
+}
+
+.betHalf,
+.betDouble {
+  flex: 0 0 auto;
+  height: 2rem;
+  padding: 0 0.6rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.betHalf:disabled,
+.betDouble:disabled {
+  opacity: 0.5;
+}
