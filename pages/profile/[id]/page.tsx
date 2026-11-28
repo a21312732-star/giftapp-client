@@ -6,8 +6,8 @@ import GiftsIcon from "@/components/icons/tabs/Gifts";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
 import TopBar from "@/components/layout/TopBar";
-import SegmentedNav from "@/components/layout/SegmentedNav";
 import { usePlayer, sellItem } from "@/lib/demo/player";
+import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 
@@ -49,8 +49,6 @@ const Profile: React.FC = () => {
       <div className={styles.content}>
         <TopBar />
 
-        <SegmentedNav active="profile" />
-
         <div className={styles.userCard}>
           <div className={styles.userAvatar}>
             <Avatar user={userData} size={2.5} />
@@ -75,15 +73,29 @@ const Profile: React.FC = () => {
         <div className={styles.invSection}>
           <div className={styles.invTitle}>
             <span>Мои подарки</span>
-            <span className={styles.invCount}>{items.length}</span>
+            <div className={styles.invActions}>
+              <span className={styles.invCount}>{items.length}</span>
+              {items.length > 0 && (
+                <button
+                  className={styles.invSellAll}
+                  type="button"
+                  onClick={() => items.forEach((item) => sellItem(item.uid))}
+                >
+                  Продать всё
+                </button>
+              )}
+            </div>
           </div>
           {items.length ? (
             <div className={styles.invList}>
               {items.map((item) => (
                 <div className={styles.invRow} key={item.uid}>
                   <span className={styles.invThumb}>
-                    {item.image ? (
-                      <img src={item.image} alt={item.name} />
+                    {item.image || item.id.startsWith("star_") ? (
+                      <img
+                        src={item.image ?? starImg}
+                        alt={item.name}
+                      />
                     ) : (
                       "🎁"
                     )}
