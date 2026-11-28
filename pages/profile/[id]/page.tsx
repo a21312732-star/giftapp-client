@@ -1,10 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import styles from "./styles.module.scss";
 import PremiumBadge from "@/components/icons/general/PremiumBadge";
 import Avatar from "@/components/ui/Avatar";
 import GiftsIcon from "@/components/icons/tabs/Gifts";
-import { GiftList } from "@/components/ui/GiftList";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
 import TopBar from "@/components/layout/TopBar";
@@ -14,8 +12,8 @@ import { useLoadPage } from "./hooks/useLoadPage";
 
 const Profile: React.FC = () => {
   const [loading, setLoading] = useState(true);
-  const [hasNext, setHasNext] = useState(true);
-  const [loadedCount, setLoadedCount] = useState(0);
+  const [hasNext] = useState(true);
+  const [loadedCount] = useState(0);
   const [checkLoading, setCheckLoading] = useState(false);
 
   const { t } = useTranslation();
@@ -70,29 +68,6 @@ const Profile: React.FC = () => {
             <GiftsIcon />
             <span>{userData.totalGiftsCount}</span>
           </div>
-        </div>
-
-        {navState.isMe && (
-          <div className={styles.controls}>
-            <span className={styles.controlsHint}>
-              Недавние действия · <Link to="/recent">История</Link>
-            </span>
-          </div>
-        )}
-
-        <div className={styles.giftsPanel}>
-          <GiftList
-            isPending={false}
-            telegramId={userData.telegramId || 0}
-            length={userData.totalGiftsCount}
-            infiniteScrollLoader={{
-              isLoading: loading,
-              setIsLoading: setLoading,
-              setCheckLoading: setCheckLoading,
-              setHasNext,
-              setLoadedCount,
-            }}
-          />
         </div>
       </div>
     </InfiniteScrollContainer>
