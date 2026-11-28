@@ -5,7 +5,7 @@ import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
 import { poolFor, prizes as allPrizes } from "@/lib/demo/prizes";
-import { addItems } from "@/lib/demo/player";
+import { addItems, spendStars } from "@/lib/demo/player";
 
 interface Item {
   id: string;
@@ -35,6 +35,7 @@ const SingleGift: React.FC = () => {
   const [rows, setRows] = useState<{ cells: Item[]; offset: number }[]>([]);
   const [winners, setWinners] = useState<Item[]>([]);
   const [showResult, setShowResult] = useState(false);
+  const [notice, setNotice] = useState("");
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -95,6 +96,14 @@ const SingleGift: React.FC = () => {
 
   const spin = () => {
     if (!prizes.length || spinning) return;
+
+    const cost = price * Math.max(1, count);
+    if (!spendStars(cost)) {
+      setNotice("Недостаточно звёзд");
+      window.setTimeout(() => setNotice(""), 2000);
+      return;
+    }
+    setNotice("");
 
     const picked = Array.from({ length: Math.max(1, count) }, randomPrize);
     const nextRows = picked.map((winner) => {
@@ -246,6 +255,8 @@ const SingleGift: React.FC = () => {
             />
           </button>
         )}
+
+        {notice && <div className={styles.notice}>{notice}</div>}
 
         <div className={styles.controls}>
           <div className={styles.counts}>
