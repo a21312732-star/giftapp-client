@@ -56,7 +56,8 @@
   border-radius: 0.7rem;
   border: 1px solid var(--theme-border);
   background: #12161b;
-  height: 16.5rem;
+  aspect-ratio: 7 / 5;
+  width: 100%;
 }
 
 .gridTrack {

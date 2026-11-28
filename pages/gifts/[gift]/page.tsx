@@ -36,10 +36,12 @@ const SingleGift: React.FC = () => {
   const [offset, setOffset] = useState(0);
   const [winners, setWinners] = useState<Item[]>([]);
   const [showResult, setShowResult] = useState(false);
+  const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
   const [stars, setStars] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
+  const revealRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
 
   useLoadPage();
@@ -47,6 +49,7 @@ const SingleGift: React.FC = () => {
   useEffect(
     () => () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (revealRef.current) window.clearTimeout(revealRef.current);
     },
     []
   );
@@ -103,6 +106,7 @@ const SingleGift: React.FC = () => {
 
     setWinners(picked);
     setShowResult(false);
+    setRevealed(0);
     setCells(nextCells);
     setOffset(0);
     setSpinning(true);
@@ -126,6 +130,16 @@ const SingleGift: React.FC = () => {
     timerRef.current = window.setTimeout(() => {
       setSpinning(false);
       setShowResult(true);
+
+      let countShown = 1;
+      setRevealed(1);
+      const revealNext = () => {
+        if (countShown >= picked.length) return;
+        countShown += 1;
+        setRevealed(countShown);
+        revealRef.current = window.setTimeout(revealNext, 420);
+      };
+      revealRef.current = window.setTimeout(revealNext, 420);
     }, fast ? 1800 : 3900);
   };
 
@@ -135,6 +149,7 @@ const SingleGift: React.FC = () => {
     setStars((value) => value + total);
     setWinners([]);
     setWinIndexes([]);
+    setRevealed(0);
     setShowResult(false);
   };
 
@@ -178,7 +193,9 @@ const SingleGift: React.FC = () => {
             {cells.map((gift, index) => (
               <div
                 className={`${styles.cell} ${
-                  winIndexes.includes(index) ? styles.cellWin : ""
+                  winIndexes.slice(0, revealed).includes(index)
+                    ? styles.cellWin
+                    : ""
                 }`}
                 key={index}
               >
@@ -194,7 +211,7 @@ const SingleGift: React.FC = () => {
         {showResult && !spinning ? (
           <div className={styles.resultBar}>
             <div className={styles.resultList}>
-              {winners.map((gift, index) => (
+              {winners.slice(0, Math.max(1, revealed)).map((gift, index) => (
                 <div className={styles.resultSummary} key={`${gift.id}-${index}`}>
                   <GiftThumb gift={gift} size="1.9rem" />
                   <div className={styles.resultInfo}>
