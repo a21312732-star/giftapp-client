@@ -93,10 +93,7 @@ const SingleGift: React.FC = () => {
         offset: 0,
       }))
     );
-    setWinners([]);
-    setRevealed(0);
-    setShowResult(false);
-  }, [count, prizes]);
+  }, [prizes]);
 
   const spin = () => {
     if (!prizes.length || spinning) return;
@@ -276,7 +273,19 @@ const SingleGift: React.FC = () => {
                 key={value}
                 type="button"
                 className={count === value ? styles.countActive : styles.count}
-                onClick={() => setCount(value)}
+                disabled={spinning}
+                onClick={() => {
+                  setCount(value);
+                  setWinners([]);
+                  setRevealed(0);
+                  setShowResult(false);
+                  setRows(
+                    Array.from({ length: value }, () => ({
+                      cells: buildCells(50),
+                      offset: 0,
+                    }))
+                  );
+                }}
               >
                 {value}
               </button>
