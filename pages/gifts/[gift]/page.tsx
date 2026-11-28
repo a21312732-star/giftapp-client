@@ -115,19 +115,48 @@ const SingleGift: React.FC = () => {
           <TopBar />
         </div>
 
-        <div className={styles.previews}>
-          {previews.map((gift) => (
-            <div className={styles.preview} key={gift.id}>
-              <span
-                className={styles.previewThumb}
-                style={{ background: `${gift.color}22`, color: gift.color }}
-              >
-                🎁
-              </span>
-              <span className={styles.previewPrice}>★ {gift.price}</span>
+        {spinning ? (
+          <div className={styles.reelViewport} ref={viewportRef}>
+            <div
+              className={styles.reelTrack}
+              style={{
+                transform: `translateX(${offset}px)`,
+                transitionDuration: fast ? "1.6s" : "3.6s",
+              }}
+            >
+              {reel.map((gift, index) => (
+                <div
+                  className={styles.reelItem}
+                  key={index}
+                  style={{ borderColor: `${gift.color}55` }}
+                >
+                  <span
+                    className={styles.reelThumb}
+                    style={{ background: `${gift.color}22`, color: gift.color }}
+                  >
+                    🎁
+                  </span>
+                  <small>★ {gift.price}</small>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+            <div className={styles.reelMarker} />
+          </div>
+        ) : (
+          <div className={styles.previews}>
+            {previews.map((gift) => (
+              <div className={styles.preview} key={gift.id}>
+                <span
+                  className={styles.previewThumb}
+                  style={{ background: `${gift.color}22`, color: gift.color }}
+                >
+                  🎁
+                </span>
+                <span className={styles.previewPrice}>★ {gift.price}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <button
           className={styles.spinButton}
@@ -204,75 +233,44 @@ const SingleGift: React.FC = () => {
         </div>
       </div>
 
-      {(spinning || showResult) && (
+      {showResult && (
         <div className={styles.overlay} onClick={closeResult}>
           <div
             className={styles.reelModal}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className={styles.reelTitle}>
-              {spinning ? "Открываем кейс..." : "Ваш приз"}
-            </div>
+            <div className={styles.reelTitle}>Ваш приз</div>
 
-            {spinning ? (
-              <div className={styles.reelViewport} ref={viewportRef}>
-                <div
-                  className={styles.reelTrack}
-                  style={{
-                    transform: `translateX(${offset}px)`,
-                    transitionDuration: fast ? "1.6s" : "3.6s",
-                  }}
+            <div className={styles.resultList}>
+              {winners.map((gift, index) => (
+                <div className={styles.resultItem} key={`${gift.id}-${index}`}>
+                  <span
+                    className={styles.reelThumb}
+                    style={{ background: `${gift.color}22`, color: gift.color }}
+                  >
+                    🎁
+                  </span>
+                  <strong>{gift.name}</strong>
+                  <small>★ {gift.price}</small>
+                </div>
+              ))}
+              <div className={styles.resultActions}>
+                <button
+                  className={styles.primaryAction}
+                  type="button"
+                  onClick={() => setShowResult(false)}
                 >
-                  {reel.map((gift, index) => (
-                    <div
-                      className={styles.reelItem}
-                      key={index}
-                      style={{ borderColor: `${gift.color}55` }}
-                    >
-                      <span
-                        className={styles.reelThumb}
-                        style={{ background: `${gift.color}22`, color: gift.color }}
-                      >
-                        🎁
-                      </span>
-                      <small>★ {gift.price}</small>
-                    </div>
-                  ))}
-                </div>
-                <div className={styles.reelMarker} />
+                  Забрать
+                </button>
+                <button
+                  className={styles.secondaryAction}
+                  type="button"
+                  onClick={spin}
+                >
+                  Ещё раз
+                </button>
               </div>
-            ) : (
-              <div className={styles.resultList}>
-                {winners.map((gift, index) => (
-                  <div className={styles.resultItem} key={`${gift.id}-${index}`}>
-                    <span
-                      className={styles.reelThumb}
-                      style={{ background: `${gift.color}22`, color: gift.color }}
-                    >
-                      🎁
-                    </span>
-                    <strong>{gift.name}</strong>
-                    <small>★ {gift.price}</small>
-                  </div>
-                ))}
-                <div className={styles.resultActions}>
-                  <button
-                    className={styles.primaryAction}
-                    type="button"
-                    onClick={() => setShowResult(false)}
-                  >
-                    Забрать
-                  </button>
-                  <button
-                    className={styles.secondaryAction}
-                    type="button"
-                    onClick={spin}
-                  >
-                    Ещё раз
-                  </button>
-                </div>
-              </div>
-            )}
+            </div>
           </div>
         </div>
       )}
