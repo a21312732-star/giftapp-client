@@ -57,9 +57,6 @@ const SingleGift: React.FC = () => {
     return pool.length ? pool : [giftData];
   }, [giftData]);
 
-  const mainPrize = prizes[0];
-  const otherPrizes = prizes.slice(1);
-
   const WIN_INDEX = 28;
   const CELL = 72;
   const GAP = 4;
@@ -347,30 +344,38 @@ const SingleGift: React.FC = () => {
           <span>Демо режим</span>
         </div>
 
-        <div className={styles.sectionTitle}>Главный приз</div>
-        <div className={styles.mainPrize}>
-          <span className={styles.thumb}>
-            <GiftThumb gift={mainPrize ?? giftData} size="2rem" />
-          </span>
-          <div className={styles.prizeInfo}>
-            <strong>{mainPrize?.name ?? "Приз"}</strong>
-            <small>★ {mainPrize?.price ?? price}</small>
-          </div>
+        <div className={styles.sectionTitle}>Звёзды</div>
+        <div className={styles.prizeList}>
+          {[...starPool]
+            .sort((a, b) => b.price - a.price)
+            .map((gift) => (
+              <div className={styles.prizeRow} key={gift.id}>
+                <span className={styles.thumbSmall}>
+                  <GiftThumb gift={gift} size="1.7rem" />
+                </span>
+                <div className={styles.prizeInfo}>
+                  <strong>{gift.name}</strong>
+                  <small>★ {gift.price}</small>
+                </div>
+              </div>
+            ))}
         </div>
 
-        <div className={styles.sectionTitle}>Остальные призы</div>
-        <div className={styles.prizeList}>
-          {otherPrizes.map((gift) => (
-            <div className={styles.prizeRow} key={gift.id}>
-              <span className={styles.thumbSmall}>
-                <GiftThumb gift={gift} size="1.7rem" />
-              </span>
-              <div className={styles.prizeInfo}>
-                <strong>{gift.name}</strong>
-                <small>★ {gift.price}</small>
+        <div className={styles.sectionTitle}>NFT-подарки</div>
+        <div className={`${styles.prizeList} ${styles.prizeScroll}`}>
+          {[...itemPool]
+            .sort((a, b) => b.price - a.price)
+            .map((gift) => (
+              <div className={styles.prizeRow} key={gift.id}>
+                <span className={styles.thumbSmall}>
+                  <GiftThumb gift={gift} size="1.7rem" />
+                </span>
+                <div className={styles.prizeInfo}>
+                  <strong>{gift.name}</strong>
+                  <small>★ {gift.price}</small>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </div>
