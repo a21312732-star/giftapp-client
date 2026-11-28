@@ -88,6 +88,14 @@
   }
 }
 
+.cellWin {
+  border: 2px solid #4aa3ff;
+  background: #26313d;
+  box-shadow:
+    0 0 12px rgba(74, 163, 255, 0.55),
+    inset 0 0 10px rgba(74, 163, 255, 0.25);
+}
+
 .markerTop,
 .markerBottom {
   position: absolute;

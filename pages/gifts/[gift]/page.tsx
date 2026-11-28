@@ -32,6 +32,7 @@ const SingleGift: React.FC = () => {
   const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
   const [cells, setCells] = useState<Item[]>([]);
+  const [winIndexes, setWinIndexes] = useState<number[]>([]);
   const [offset, setOffset] = useState(0);
   const [winners, setWinners] = useState<Item[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -80,6 +81,7 @@ const SingleGift: React.FC = () => {
   useEffect(() => {
     if (!prizes.length) return;
     setCells(Array.from({ length: COLS * ROWS }, fillCell));
+    setWinIndexes([]);
   }, [prizes]);
 
   const spin = () => {
@@ -91,9 +93,13 @@ const SingleGift: React.FC = () => {
       0,
       Math.min(COLS - picked.length, 3 - Math.floor((picked.length - 1) / 2))
     );
+    const indexes: number[] = [];
     picked.forEach((prize, index) => {
-      nextCells[TARGET_ROW * COLS + startCol + index] = prize;
+      const cellIndex = TARGET_ROW * COLS + startCol + index;
+      nextCells[cellIndex] = prize;
+      indexes.push(cellIndex);
     });
+    setWinIndexes(indexes);
 
     setWinners(picked);
     setShowResult(false);
@@ -128,6 +134,7 @@ const SingleGift: React.FC = () => {
     const total = winners.reduce((sum, gift) => sum + gift.price, 0);
     setStars((value) => value + total);
     setWinners([]);
+    setWinIndexes([]);
     setShowResult(false);
   };
 
@@ -169,7 +176,12 @@ const SingleGift: React.FC = () => {
             }}
           >
             {cells.map((gift, index) => (
-              <div className={styles.cell} key={index}>
+              <div
+                className={`${styles.cell} ${
+                  winIndexes.includes(index) ? styles.cellWin : ""
+                }`}
+                key={index}
+              >
                 <GiftThumb gift={gift} size="2rem" />
                 <span>★ {gift.price}</span>
               </div>
