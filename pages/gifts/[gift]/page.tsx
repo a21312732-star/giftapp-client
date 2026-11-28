@@ -87,7 +87,13 @@ const SingleGift: React.FC = () => {
 
     const picked = Array.from({ length: Math.max(1, count) }, randomPrize);
     const nextCells = Array.from({ length: COLS * ROWS }, fillCell);
-    nextCells[TARGET_ROW * COLS + 3] = picked[0];
+    const startCol = Math.max(
+      0,
+      Math.min(COLS - picked.length, 3 - Math.floor((picked.length - 1) / 2))
+    );
+    picked.forEach((prize, index) => {
+      nextCells[TARGET_ROW * COLS + startCol + index] = prize;
+    });
 
     setWinners(picked);
     setShowResult(false);
@@ -175,18 +181,16 @@ const SingleGift: React.FC = () => {
 
         {showResult && !spinning ? (
           <div className={styles.resultBar}>
-            <div className={styles.resultSummary}>
-              <GiftThumb gift={winners[0]} size="2.2rem" />
-              <div className={styles.resultInfo}>
-                <strong>
-                  {winners.length === 1
-                    ? winners[0].name
-                    : `${winners.length} приза`}
-                </strong>
-                <small>
-                  ★ {winners.reduce((sum, gift) => sum + gift.price, 0)}
-                </small>
-              </div>
+            <div className={styles.resultList}>
+              {winners.map((gift, index) => (
+                <div className={styles.resultSummary} key={`${gift.id}-${index}`}>
+                  <GiftThumb gift={gift} size="1.9rem" />
+                  <div className={styles.resultInfo}>
+                    <strong>{gift.name}</strong>
+                    <small>★ {gift.price}</small>
+                  </div>
+                </div>
+              ))}
             </div>
             <div className={styles.resultButtons}>
               <button

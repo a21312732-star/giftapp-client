@@ -514,12 +514,22 @@
   border: 1px solid var(--theme-border);
 }
 
+.resultList {
+  display: flex;
+  flex-direction: column;
+}
+
 .resultSummary {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.1rem 0.1rem 0.35rem;
+  padding: 0.15rem 0.1rem 0.4rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.resultSummary:last-child {
+  border-bottom: none;
+  padding-bottom: 0.3rem;
 }
 
 .resultInfo {
