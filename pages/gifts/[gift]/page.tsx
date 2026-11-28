@@ -31,15 +31,13 @@ const SingleGift: React.FC = () => {
   const [fast, setFast] = useState(false);
   const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
-  const [cells, setCells] = useState<Item[]>([]);
-  const [winIndexes, setWinIndexes] = useState<number[]>([]);
-  const [offset, setOffset] = useState(0);
+  const [rows, setRows] = useState<{ cells: Item[]; offset: number }[]>([]);
   const [winners, setWinners] = useState<Item[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
   const [stars, setStars] = useState(0);
-  const viewportRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const revealRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
@@ -63,9 +61,9 @@ const SingleGift: React.FC = () => {
   const mainPrize = prizes[0];
   const otherPrizes = prizes.slice(1);
 
-  const COLS = 7;
-  const ROWS = 30;
-  const TARGET_ROW = 15;
+  const WIN_INDEX = 28;
+  const CELL = 72;
+  const GAP = 4;
 
   const randomPrize = () => {
     const index =
@@ -89,47 +87,44 @@ const SingleGift: React.FC = () => {
 
   useEffect(() => {
     if (!prizes.length) return;
-    setCells(buildCells(COLS * ROWS));
-    setWinIndexes([]);
-  }, [prizes]);
+    setRows(
+      Array.from({ length: Math.max(1, count) }, () => ({
+        cells: buildCells(50),
+        offset: 0,
+      }))
+    );
+    setWinners([]);
+    setRevealed(0);
+    setShowResult(false);
+  }, [count, prizes]);
 
   const spin = () => {
     if (!prizes.length || spinning) return;
 
     const picked = Array.from({ length: Math.max(1, count) }, randomPrize);
-    const nextCells = buildCells(COLS * ROWS);
-    const startCol = Math.max(
-      0,
-      Math.min(COLS - picked.length, 3 - Math.floor((picked.length - 1) / 2))
-    );
-    const indexes: number[] = [];
-    picked.forEach((prize, index) => {
-      const cellIndex = TARGET_ROW * COLS + startCol + index;
-      nextCells[cellIndex] = prize;
-      indexes.push(cellIndex);
+    const nextRows = picked.map((winner) => {
+      const cells = buildCells(50);
+      cells[WIN_INDEX] = winner;
+      return { cells, offset: 0 };
     });
-    setWinIndexes(indexes);
 
     setWinners(picked);
     setShowResult(false);
     setRevealed(0);
-    setCells(nextCells);
-    setOffset(0);
+    setRows(nextRows);
     setSpinning(true);
     setSpinId((value) => value + 1);
 
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        const node = viewportRef.current;
-        const width = node?.clientWidth ?? 360;
-        const height = node?.clientHeight ?? 240;
-        const gap = 4;
-        const tile = (width - gap * (COLS - 1) - 8) / COLS;
-        const rowHeight = tile + gap;
-        const jitter = Math.round((Math.random() - 0.5) * (tile * 0.4));
-        const target =
-          -((TARGET_ROW + 0.5) * rowHeight - height / 2) + jitter;
-        setOffset(target);
+        const width = rowRef.current?.clientWidth ?? 360;
+        const base = (WIN_INDEX + 0.5) * (CELL + GAP) + 5 - width / 2;
+        setRows((prev) =>
+          prev.map((row) => ({
+            ...row,
+            offset: -base + Math.round((Math.random() - 0.5) * 24),
+          }))
+        );
       });
     });
 
@@ -154,7 +149,6 @@ const SingleGift: React.FC = () => {
     const total = winners.reduce((sum, gift) => sum + gift.price, 0);
     setStars((value) => value + total);
     setWinners([]);
-    setWinIndexes([]);
     setRevealed(0);
     setShowResult(false);
   };
@@ -188,36 +182,37 @@ const SingleGift: React.FC = () => {
           <TopBar stars={stars} />
         </div>
 
-        <div className={styles.gridViewport} ref={viewportRef} key={spinId}>
-          <div
-            className={styles.gridTrack}
-            style={{
-              transform: `translateY(${offset}px)`,
-              transitionDuration: fast ? "1.6s" : "3.6s",
-            }}
-          >
-            {cells.map((gift, index) => (
+        <div className={styles.rowsWrap}>
+          {rows.map((row, rowIndex) => (
+            <div
+              className={styles.rowViewport}
+              key={`${spinId}-${rowIndex}`}
+              ref={rowIndex === 0 ? rowRef : undefined}
+            >
               <div
-                className={`${styles.cell} ${
-                  winIndexes.slice(0, revealed).includes(index)
-                    ? styles.cellWin
-                    : ""
-                }`}
-                key={index}
+                className={styles.rowTrack}
+                style={{
+                  transform: `translateX(${row.offset}px)`,
+                  transitionDuration: fast ? "1.6s" : "3.6s",
+                }}
               >
-                <GiftThumb gift={gift} size="2.4rem" />
-                <span>★ {gift.price}</span>
+                {row.cells.map((gift, index) => (
+                  <div className={styles.rowCell} key={index}>
+                    <GiftThumb gift={gift} size="2.2rem" />
+                    <span>★ {gift.price}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className={styles.markerTop} />
-          <div className={styles.markerBottom} />
+              <div className={styles.rowMarker} />
+            </div>
+          ))}
         </div>
 
         <div className={styles.pickedRow}>
-          {(winners.length ? winners : cells.slice(0, 3))
-            .slice(0, 3)
-            .map((gift, index) => (
+          {!spinning &&
+            (winners.length ? winners : rows[0]?.cells ?? [])
+              .slice(0, 3)
+              .map((gift, index) => (
               <div className={styles.pickedCard} key={`${gift.id}-${index}`}>
                 <span className={styles.pickedCheck} />
                 <GiftThumb gift={gift} size="2.6rem" />
