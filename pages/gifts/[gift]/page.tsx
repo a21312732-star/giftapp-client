@@ -78,14 +78,17 @@ const SingleGift: React.FC = () => {
   );
 
   const pickPrize = (): Item => {
-    // 1 in 1000 — jackpot from the most expensive items
-    if (Math.random() < 0.001) {
+    // very rare jackpot from the most expensive items
+    if (Math.random() < 0.0002) {
       const top = itemPool.slice(-8);
       return top[Math.floor(Math.random() * top.length)];
     }
 
-    const pool = Math.random() < 0.45 && starPool.length ? starPool : itemPool;
-    const index = Math.floor(Math.pow(Math.random(), 2.2) * pool.length);
+    // cheap stars/NFTs are much more likely, expensive items are heavily cut
+    const useStar = Math.random() < 0.6;
+    const cheapItems = itemPool.slice(0, Math.max(1, Math.ceil(itemPool.length * 0.65)));
+    const pool = useStar && starPool.length ? starPool : cheapItems;
+    const index = Math.floor(Math.pow(Math.random(), 3.2) * pool.length);
     return pool[Math.min(pool.length - 1, index)];
   };
 
