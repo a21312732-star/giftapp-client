@@ -105,6 +105,14 @@
   }
 }
 
+.rowCellWin {
+  border: 2px solid #4aa3ff;
+  background: #26313d;
+  box-shadow:
+    0 0 10px rgba(74, 163, 255, 0.6),
+    inset 0 0 8px rgba(74, 163, 255, 0.25);
+}
+
 .rowMarker {
   position: absolute;
   top: 0;

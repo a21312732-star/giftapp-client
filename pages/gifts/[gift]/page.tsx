@@ -118,11 +118,11 @@ const SingleGift: React.FC = () => {
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         const width = rowRef.current?.clientWidth ?? 360;
-        const base = (WIN_INDEX + 0.5) * (CELL + GAP) + 5 - width / 2;
+        const base = WIN_INDEX * (CELL + GAP) + 5 + CELL / 2 - width / 2;
         setRows((prev) =>
           prev.map((row) => ({
             ...row,
-            offset: -base + Math.round((Math.random() - 0.5) * 24),
+            offset: -base,
           }))
         );
       });
@@ -186,7 +186,7 @@ const SingleGift: React.FC = () => {
           {rows.map((row, rowIndex) => (
             <div
               className={styles.rowViewport}
-              key={`${spinId}-${rowIndex}`}
+              key={`${spinId}-${count}-${rowIndex}`}
               ref={rowIndex === 0 ? rowRef : undefined}
             >
               <div
@@ -197,7 +197,14 @@ const SingleGift: React.FC = () => {
                 }}
               >
                 {row.cells.map((gift, index) => (
-                  <div className={styles.rowCell} key={index}>
+                  <div
+                    className={`${styles.rowCell} ${
+                      showResult && revealed > rowIndex && index === WIN_INDEX
+                        ? styles.rowCellWin
+                        : ""
+                    }`}
+                    key={index}
+                  >
                     <GiftThumb gift={gift} size="2.2rem" />
                     <span>★ {gift.price}</span>
                   </div>
