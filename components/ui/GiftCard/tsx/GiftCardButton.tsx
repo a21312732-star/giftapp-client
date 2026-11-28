@@ -31,10 +31,12 @@ export const GiftCardButton = memo(
           <span>{t("gifts.card.soldOut")}</span>
         ) : (
           <>
-            <CurrencyIcon currency={currency} />
-            <span>
-              {price} {currency}
-            </span>
+            {currency === "STARS" ? (
+              <span className={styles.priceStar}>★</span>
+            ) : (
+              <CurrencyIcon currency={currency} />
+            )}
+            <span>{price}</span>
           </>
         )}
       </button>

@@ -40,7 +40,7 @@ const SingleGift: React.FC = () => {
     return [giftData, ...allGifts.filter((item) => item.id !== giftData.id)];
   }, [giftData, allGifts]);
 
-  const previews = prizes.slice(0, 3);
+  const previews = prizes.slice(0, 6);
   const otherPrizes = prizes.slice(1);
 
   const randomPrize = () =>
@@ -102,7 +102,7 @@ const SingleGift: React.FC = () => {
     );
   }
 
-  const { name, price, currency, totalAvailable, sold, color } = giftData;
+  const { name, price, totalAvailable, sold, color } = giftData;
   const progress = Math.min(100, (sold / Math.max(totalAvailable, 1)) * 100);
 
   return (
@@ -167,7 +167,7 @@ const SingleGift: React.FC = () => {
           <span>
             {spinning
               ? "Открываем..."
-              : `Испытай удачу · ${price} ${currency}`}
+              : `Испытай удачу · ★ ${price}`}
           </span>
           <small>
             {sold}/{totalAvailable}

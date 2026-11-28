@@ -52,35 +52,38 @@
 
 .previews {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  min-height: 5rem;
 }
 
 .preview {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.6rem 0.4rem;
-  border-radius: 0.7rem;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.2rem;
+  border-radius: 0.6rem;
   background: var(--theme-tiles-bg);
   border: 1px solid var(--theme-border);
 }
 
 .previewThumb {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.45rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 0.95rem;
 }
 
 .previewPrice {
-  font-size: 0.6rem;
+  font-size: 0.55rem;
   font-weight: 600;
   color: #f2c94c;
+  white-space: nowrap;
 }
 
 .spinButton {

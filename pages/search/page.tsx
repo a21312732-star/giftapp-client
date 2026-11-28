@@ -73,7 +73,7 @@ const Search: React.FC = () => {
               <div className={styles.info}>
                 <strong>{gift.name}</strong>
                 <small>
-                  {gift.sold} из {gift.totalAvailable} · {gift.price} {gift.currency}
+                  {gift.sold} из {gift.totalAvailable} · ★ {gift.price}
                 </small>
               </div>
               <button className={styles.action} type="button">
