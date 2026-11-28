@@ -8,6 +8,7 @@ import { GiftList } from "@/components/ui/GiftList";
 import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
 import TopBar from "@/components/layout/TopBar";
+import SegmentedNav from "@/components/layout/SegmentedNav";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 import { useToggleTheme } from "./hooks/useToggleTheme";
@@ -51,15 +52,7 @@ const Profile: React.FC = () => {
       <div className={styles.content}>
         <TopBar />
 
-        <div className={styles.segmented}>
-          <span className={styles.segmentActive}>Профиль</span>
-          <Link to="/recent" className={styles.segment}>
-            История
-          </Link>
-          <Link to="/leaderboard" className={styles.segment}>
-            Рейтинг
-          </Link>
-        </div>
+        <SegmentedNav active="profile" />
 
         <div className={styles.userCard}>
           <div className={styles.userAvatar}>

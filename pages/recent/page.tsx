@@ -5,7 +5,8 @@ import i18n from "@/i18n";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
 import { AnimatedItem } from "@/components/ui/InfiniteScroll/AnimatedItem";
 import { LoadingPlaceholder } from "@/components/ui/InfiniteScroll/LoadingPlaceholder";
-import ShrinkingHeader from "@/components/ui/ShrinkingHeader";
+import TopBar from "@/components/layout/TopBar";
+import SegmentedNav from "@/components/layout/SegmentedNav";
 import constant from "@/constants";
 import { TransactionItem } from "./tsx/transactionItem";
 import { groupTransactionsByDate } from "@/lib/groupTransactionsByDate";
@@ -45,14 +46,12 @@ export default function Recent() {
       currentItems={transactionsData.items.length}
     >
       <div className={styles.content}>
-        <ShrinkingHeader
-          className={styles.header}
-          maxShrinkPercentage={20}
-          shrinkThreshold={10}
-        >
+        <TopBar />
+        <SegmentedNav active="history" />
+        <div className={styles.pageHead}>
           <h1>{t("recentActions.title")}</h1>
           <p>{t("recentActions.description")}</p>
-        </ShrinkingHeader>
+        </div>
 
         {!loading && transactionsData.items.length === 0 ? (
           <div className={styles.emptyState}>

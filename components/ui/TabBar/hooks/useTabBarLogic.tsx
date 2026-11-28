@@ -3,13 +3,19 @@ import StoreIcon from "@/components/icons/tabs/Store";
 import GiftsIcon from "@/components/icons/tabs/Gifts";
 import LeaderboardIcon from "@/components/icons/tabs/Leaderboard";
 import ProfileIcon from "@/components/icons/tabs/Profile";
+import TasksIcon from "@/components/icons/tabs/Tasks";
+import CrashIcon from "@/components/icons/tabs/Crash";
+import PvPIcon from "@/components/icons/tabs/PvP";
+import SearchTabIcon from "@/components/icons/tabs/SearchTab";
 import { useTabBarVisible } from "./useTabBarVisible";
 import WebApp from "@/lib/telegram";
 
 export const tabConfigs = [
   { label: "Главная", route: "store" },
-  { label: "Подарки", route: "gifts" },
-  { label: "Рейтинг", route: "leaderboard" },
+  { label: "Задания", route: "tasks" },
+  { label: "Краш", route: "crash" },
+  { label: "PvP", route: "pvp" },
+  { label: "Розыск", route: "search" },
   { label: "Профиль", route: "profile" },
 ];
 
@@ -18,6 +24,10 @@ const routeIcons: Record<string, ComponentType> = {
   gifts: GiftsIcon,
   leaderboard: LeaderboardIcon,
   profile: ProfileIcon,
+  tasks: TasksIcon,
+  crash: CrashIcon,
+  pvp: PvPIcon,
+  search: SearchTabIcon,
 };
 
 export const useTabBarLogic = (

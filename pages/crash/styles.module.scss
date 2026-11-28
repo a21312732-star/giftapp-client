@@ -1,0 +1,252 @@
+.container {
+  margin: 0 auto;
+  height: calc(var(--tg-viewport-height) + 2.5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--theme-border);
+    border-radius: 4px;
+  }
+  scrollbar-width: thin;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.75rem 7rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.history {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.15rem;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.big,
+.small {
+  flex: 0 0 auto;
+  font-size: 0.55rem;
+  font-weight: 600;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--theme-border);
+}
+
+.big {
+  color: #37c871;
+  border-color: rgba(55, 200, 113, 0.35);
+  background: rgba(55, 200, 113, 0.08);
+}
+
+.small {
+  color: var(--theme-subtitle);
+}
+
+.chart {
+  position: relative;
+  height: 11rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(rgba(74, 163, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 2rem,
+    linear-gradient(90deg, rgba(74, 163, 255, 0.05) 1px, transparent 1px) 0 0 / 2rem 100%,
+    var(--theme-tiles-bg);
+  overflow: hidden;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.multiplier,
+.multiplierCrashed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.multiplier {
+  color: #37c871;
+  text-shadow: 0 0 22px rgba(55, 200, 113, 0.55);
+}
+
+.multiplierCrashed {
+  color: #ef4444;
+  text-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+}
+
+.crashed {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #ef4444;
+}
+
+.betPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.55rem;
+  border-radius: 0.75rem;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+}
+
+.betHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--theme-subtitle);
+
+  strong {
+    color: var(--theme-text);
+    font-weight: 600;
+  }
+}
+
+.quickRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.quick,
+.quickActive {
+  height: 1.8rem;
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-subtitle);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.quickActive {
+  border-color: var(--theme-accent);
+  color: var(--theme-text);
+  background: rgba(74, 163, 255, 0.12);
+}
+
+.place,
+.cashOut {
+  height: 2.2rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.place {
+  background: var(--theme-button);
+}
+
+.cashOut {
+  background: #37b24d;
+}
+
+.place:disabled {
+  opacity: 0.5;
+}
+
+.players {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.75rem;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+  overflow: hidden;
+}
+
+.playersHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--theme-subtitle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hash {
+  font-size: 0.5rem;
+  opacity: 0.7;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+}
+
+.playerAvatar {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: rgba(74, 163, 255, 0.15);
+  color: #9cc8ff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.playerInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  strong {
+    font-size: 0.7rem;
+    color: var(--theme-text);
+    font-weight: 600;
+  }
+
+  small {
+    font-size: 0.6rem;
+    color: var(--theme-subtitle);
+  }
+}
+
+.playerWin {
+  color: #37c871;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.playerLive {
+  color: var(--theme-subtitle);
+  font-size: 0.6rem;
+}

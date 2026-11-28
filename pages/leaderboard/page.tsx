@@ -14,6 +14,7 @@ import { LeaderboardItem } from "./tsx/LeaderboardItem";
 import { useUpdateLeaderboard } from "./hooks/useUpdateLeaderboard";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
+import SegmentedNav from "@/components/layout/SegmentedNav";
 
 const Leaderboard: React.FC = () => {
   const { t } = useTranslation();
@@ -68,6 +69,7 @@ const Leaderboard: React.FC = () => {
       currentItems={leaderboardData.items.length}
     >
       <TopBar />
+      <SegmentedNav active="rating" />
       <div className={styles.search}>
         <input
           type="text"
