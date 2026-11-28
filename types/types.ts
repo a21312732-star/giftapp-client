@@ -19,6 +19,7 @@ export interface Gift {
   color: string;
   lottieData?: LottieData;
   image?: string;
+  caseImage?: string;
 }
 
 export interface User {

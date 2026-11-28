@@ -104,7 +104,17 @@ export const GiftCard = memo(
               style={{ fontSize: "7.5rem" }}
               onClick={isStore ? handleNavigate : () => {}}
             >
-              {gift.image ? (
+              {isStore && gift.caseImage ? (
+                <img
+                  src={gift.caseImage}
+                  alt={gift.name}
+                  style={{
+                    width: "100%",
+                    height: "5.1rem",
+                    objectFit: "contain",
+                  }}
+                />
+              ) : gift.image ? (
                 <img
                   src={gift.image}
                   alt={gift.name}

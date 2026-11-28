@@ -27,6 +27,26 @@ import pot_of_goldImg from "@/assets/gifts/pot-of-gold.png";
 import roseImg from "@/assets/gifts/rose.png";
 import lollipopImg from "@/assets/gifts/lollipop.png";
 import diamondImg from "@/assets/gifts/diamond.png";
+import teddy_bearCaseImg from "@/assets/cases/teddy-bear.png";
+import heartCaseImg from "@/assets/cases/heart.png";
+import lucky_starCaseImg from "@/assets/cases/lucky-star.png";
+import birthday_cakeCaseImg from "@/assets/cases/birthday-cake.png";
+import rocketCaseImg from "@/assets/cases/rocket.png";
+import bouquetCaseImg from "@/assets/cases/bouquet.png";
+import love_potionCaseImg from "@/assets/cases/love-potion.png";
+import crystal_ballCaseImg from "@/assets/cases/crystal-ball.png";
+import snow_globeCaseImg from "@/assets/cases/snow-globe.png";
+import golden_ringCaseImg from "@/assets/cases/golden-ring.png";
+import handbagCaseImg from "@/assets/cases/handbag.png";
+import trophyCaseImg from "@/assets/cases/trophy.png";
+import perfumeCaseImg from "@/assets/cases/perfume.png";
+import top_hatCaseImg from "@/assets/cases/top-hat.png";
+import bow_tieCaseImg from "@/assets/cases/bow-tie.png";
+import cloverCaseImg from "@/assets/cases/clover.png";
+import pot_of_goldCaseImg from "@/assets/cases/pot-of-gold.png";
+import roseCaseImg from "@/assets/cases/rose.png";
+import lollipopCaseImg from "@/assets/cases/lollipop.png";
+import diamondCaseImg from "@/assets/cases/diamond.png";
 
 /**
  * Deterministic demo data used when the app runs outside Telegram
@@ -51,6 +71,7 @@ export const gifts: Gift[] = [
     sold: 11,
     color: "#e0a86a",
     image: teddyImg,
+    caseImage: teddy_bearCaseImg,
   },
   {
     id: "gift_heart",
@@ -64,6 +85,7 @@ export const gifts: Gift[] = [
     sold: 35,
     color: "#ec5b7a",
     image: heartImg,
+    caseImage: heartCaseImg,
   },
   {
     id: "gift_lucky_star",
@@ -77,6 +99,7 @@ export const gifts: Gift[] = [
     sold: 70,
     color: "#f2c94c",
     image: lucky_starImg,
+    caseImage: lucky_starCaseImg,
   },
   {
     id: "gift_birthday_cake",
@@ -90,6 +113,7 @@ export const gifts: Gift[] = [
     sold: 114,
     color: "#f2994a",
     image: birthday_cakeImg,
+    caseImage: birthday_cakeCaseImg,
   },
   {
     id: "gift_rocket",
@@ -103,6 +127,7 @@ export const gifts: Gift[] = [
     sold: 81,
     color: "#5b8def",
     image: rocketImg,
+    caseImage: rocketCaseImg,
   },
   {
     id: "gift_bouquet",
@@ -116,6 +141,7 @@ export const gifts: Gift[] = [
     sold: 126,
     color: "#8f6ee6",
     image: bouquetImg,
+    caseImage: bouquetCaseImg,
   },
   {
     id: "gift_love_potion",
@@ -129,6 +155,7 @@ export const gifts: Gift[] = [
     sold: 180,
     color: "#f2547d",
     image: love_potionImg,
+    caseImage: love_potionCaseImg,
   },
   {
     id: "gift_crystal_ball",
@@ -142,6 +169,7 @@ export const gifts: Gift[] = [
     sold: 244,
     color: "#56ccf2",
     image: crystal_ballImg,
+    caseImage: crystal_ballCaseImg,
   },
   {
     id: "gift_snow_globe",
@@ -155,6 +183,7 @@ export const gifts: Gift[] = [
     sold: 157,
     color: "#dbe6f2",
     image: snow_globeImg,
+    caseImage: snow_globeCaseImg,
   },
   {
     id: "gift_golden_ring",
@@ -168,6 +197,7 @@ export const gifts: Gift[] = [
     sold: 221,
     color: "#f2b01e",
     image: golden_ringImg,
+    caseImage: golden_ringCaseImg,
   },
   {
     id: "gift_handbag",
@@ -181,6 +211,7 @@ export const gifts: Gift[] = [
     sold: 296,
     color: "#f2994a",
     image: handbagImg,
+    caseImage: handbagCaseImg,
   },
   {
     id: "gift_trophy",
@@ -194,6 +225,7 @@ export const gifts: Gift[] = [
     sold: 380,
     color: "#f2c94c",
     image: trophyImg,
+    caseImage: trophyCaseImg,
   },
   {
     id: "gift_perfume",
@@ -207,6 +239,7 @@ export const gifts: Gift[] = [
     sold: 239,
     color: "#f2a3c0",
     image: perfumeImg,
+    caseImage: perfumeCaseImg,
   },
   {
     id: "gift_top_hat",
@@ -220,6 +253,7 @@ export const gifts: Gift[] = [
     sold: 323,
     color: "#6b7a8f",
     image: top_hatImg,
+    caseImage: top_hatCaseImg,
   },
   {
     id: "gift_bow_tie",
@@ -233,6 +267,7 @@ export const gifts: Gift[] = [
     sold: 418,
     color: "#5b6ee0",
     image: bow_tieImg,
+    caseImage: bow_tieCaseImg,
   },
   {
     id: "gift_clover",
@@ -246,6 +281,7 @@ export const gifts: Gift[] = [
     sold: 522,
     color: "#6fcf97",
     image: cloverImg,
+    caseImage: cloverCaseImg,
   },
   {
     id: "gift_pot_of_gold",
@@ -259,6 +295,7 @@ export const gifts: Gift[] = [
     sold: 327,
     color: "#f2c94c",
     image: pot_of_goldImg,
+    caseImage: pot_of_goldCaseImg,
   },
   {
     id: "gift_rose",
@@ -272,6 +309,7 @@ export const gifts: Gift[] = [
     sold: 431,
     color: "#ec5b7a",
     image: roseImg,
+    caseImage: roseCaseImg,
   },
   {
     id: "gift_lollipop",
@@ -285,6 +323,7 @@ export const gifts: Gift[] = [
     sold: 545,
     color: "#f277c9",
     image: lollipopImg,
+    caseImage: lollipopCaseImg,
   },
   {
     id: "gift_diamond",
@@ -298,6 +337,7 @@ export const gifts: Gift[] = [
     sold: 669,
     color: "#56ccf2",
     image: diamondImg,
+    caseImage: diamondCaseImg,
   },
 ];
 
