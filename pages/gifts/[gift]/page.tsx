@@ -31,7 +31,7 @@ const SingleGift: React.FC = () => {
   const [fast, setFast] = useState(false);
   const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
-  const [reel, setReel] = useState<Item[]>([]);
+  const [cells, setCells] = useState<Item[]>([]);
   const [offset, setOffset] = useState(0);
   const [winners, setWinners] = useState<Item[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -57,8 +57,11 @@ const SingleGift: React.FC = () => {
   }, [giftData]);
 
   const mainPrize = prizes[0];
-  const previews = prizes.slice(0, 6);
   const otherPrizes = prizes.slice(1);
+
+  const COLS = 7;
+  const ROWS = 30;
+  const TARGET_ROW = 15;
 
   const randomPrize = () => {
     const index =
@@ -66,32 +69,44 @@ const SingleGift: React.FC = () => {
     return prizes[Math.max(0, index)];
   };
 
+  const fillCell = () => {
+    const items = prizes.filter((prize) => !prize.id.startsWith("star_"));
+    const stars = prizes.filter((prize) => prize.id.startsWith("star_"));
+    const pool =
+      Math.random() < 0.72 && items.length ? items : stars.length ? stars : prizes;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+
+  useEffect(() => {
+    if (!prizes.length) return;
+    setCells(Array.from({ length: COLS * ROWS }, fillCell));
+  }, [prizes]);
+
   const spin = () => {
     if (!prizes.length || spinning) return;
 
     const picked = Array.from({ length: Math.max(1, count) }, randomPrize);
-    const targetIndex = 34;
-    const fillers = Array.from({ length: 46 }, randomPrize);
-    const nextReel = [
-      ...fillers.slice(0, targetIndex),
-      picked[0],
-      ...fillers.slice(targetIndex),
-    ];
+    const nextCells = Array.from({ length: COLS * ROWS }, fillCell);
+    nextCells[TARGET_ROW * COLS + 3] = picked[0];
 
     setWinners(picked);
     setShowResult(false);
-    setReel(nextReel);
+    setCells(nextCells);
     setOffset(0);
     setSpinning(true);
     setSpinId((value) => value + 1);
 
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        const width = viewportRef.current?.clientWidth ?? 360;
-        const itemWidth = 76;
-        const jitter = Math.round((Math.random() - 0.5) * 34);
+        const node = viewportRef.current;
+        const width = node?.clientWidth ?? 360;
+        const height = node?.clientHeight ?? 240;
+        const gap = 4;
+        const tile = (width - gap * (COLS - 1) - 8) / COLS;
+        const rowHeight = tile + gap;
+        const jitter = Math.round((Math.random() - 0.5) * (tile * 0.4));
         const target =
-          -(targetIndex * itemWidth + itemWidth / 2 - width / 2) + jitter;
+          -((TARGET_ROW + 0.5) * rowHeight - height / 2) + jitter;
         setOffset(target);
       });
     });
@@ -139,48 +154,24 @@ const SingleGift: React.FC = () => {
           <TopBar stars={stars} />
         </div>
 
-        {spinning || showResult ? (
-          <div className={styles.reelViewport} ref={viewportRef} key={spinId}>
-            <div
-              className={styles.reelTrack}
-              style={{
-                transform: `translateX(${offset}px)`,
-                transitionDuration: fast ? "1.6s" : "3.6s",
-              }}
-            >
-              {reel.map((gift, index) => (
-                <div
-                  className={styles.reelItem}
-                  key={index}
-                  style={{ borderColor: `${gift.color ?? "#4aa3ff"}55` }}
-                >
-                  <span
-                    className={styles.reelThumb}
-                    style={{ background: `${gift.color ?? "#4aa3ff"}22`, color: gift.color ?? "#4aa3ff" }}
-                  >
-                    <GiftThumb gift={gift} size="2.3rem" />
-                  </span>
-                  <small>★ {gift.price}</small>
-                </div>
-              ))}
-            </div>
-            <div className={styles.reelMarker} />
-          </div>
-        ) : (
-          <div className={styles.previews}>
-            {previews.map((gift) => (
-              <div className={styles.preview} key={gift.id}>
-                <span
-                  className={styles.previewThumb}
-                  style={{ background: `${gift.color ?? "#4aa3ff"}22`, color: gift.color ?? "#4aa3ff" }}
-                >
-                  <GiftThumb gift={gift} size="1.9rem" />
-                </span>
-                <span className={styles.previewPrice}>★ {gift.price}</span>
+        <div className={styles.gridViewport} ref={viewportRef} key={spinId}>
+          <div
+            className={styles.gridTrack}
+            style={{
+              transform: `translateY(${offset}px)`,
+              transitionDuration: fast ? "1.6s" : "3.6s",
+            }}
+          >
+            {cells.map((gift, index) => (
+              <div className={styles.cell} key={index}>
+                <GiftThumb gift={gift} size="2rem" />
+                <span>★ {gift.price}</span>
               </div>
             ))}
           </div>
-        )}
+          <div className={styles.markerTop} />
+          <div className={styles.markerBottom} />
+        </div>
 
         {showResult && !spinning ? (
           <div className={styles.resultBar}>

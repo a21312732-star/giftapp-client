@@ -50,11 +50,82 @@
   flex: 0 0 auto;
 }
 
-.previews {
+.gridViewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  border: 1px solid var(--theme-border);
+  background: #12161b;
+  height: 16.5rem;
+}
+
+.gridTrack {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.35rem;
-  min-height: 5rem;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  will-change: transform;
+  transition: transform 3.6s cubic-bezier(0.12, 0.75, 0.15, 1);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 0.4rem;
+  background: #232a33;
+  border: 1px solid #2f3843;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  overflow: hidden;
+
+  span {
+    font-size: 0.5rem;
+    font-weight: 700;
+    color: #f2c94c;
+    white-space: nowrap;
+  }
+}
+
+.markerTop,
+.markerBottom {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+}
+
+.markerTop {
+  top: 0;
+  border-top: 7px solid #4aa3ff;
+}
+
+.markerBottom {
+  bottom: 0;
+  border-bottom: 7px solid #4aa3ff;
+}
+
+.count,
+.countActive {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.5rem;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-subtitle);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.countActive {
+  background: rgba(74, 163, 255, 0.08);
+  border: 2px solid var(--theme-button);
+  color: #ffffff;
 }
 
 .preview {
@@ -124,25 +195,7 @@
 
 .counts {
   display: flex;
-  gap: 0.3rem;
-}
-
-.count,
-.countActive {
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 0.4rem;
-  background: var(--theme-tiles-bg);
-  border: 1px solid var(--theme-border);
-  color: var(--theme-subtitle);
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-
-.countActive {
-  background: var(--theme-button);
-  border-color: var(--theme-button);
-  color: #fff;
+  gap: 0.4rem;
 }
 
 .check {
