@@ -18,6 +18,7 @@ export interface Gift {
   sold: number;
   color: string;
   lottieData?: LottieData;
+  image?: string;
 }
 
 export interface User {

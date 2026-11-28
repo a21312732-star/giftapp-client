@@ -104,18 +104,30 @@ export const GiftCard = memo(
               style={{ fontSize: "7.5rem" }}
               onClick={isStore ? handleNavigate : () => {}}
             >
-              <CachedLottie
-                url={`${constant.ASSETS_PREFIX}/animations/gifts/${gift.lottieID}.json`}
-                loop={true}
-                backAndForth={true}
-                styles={{
-                  width: isStore ? "4.5rem" : "calc(33vw - 3rem)",
-                  height: isStore ? "4.5rem" : "calc(33vw - 3rem)",
-                  maxHeight: isStore ? "70vh" : "30vh",
-                  maxWidth: isStore ? "70vh" : "30vh",
-                  display: "flex",
-                }}
-              />
+              {gift.image ? (
+                <img
+                  src={gift.image}
+                  alt={gift.name}
+                  style={{
+                    width: isStore ? "4rem" : "6rem",
+                    height: isStore ? "4rem" : "6rem",
+                    objectFit: "contain",
+                  }}
+                />
+              ) : (
+                <CachedLottie
+                  url={`${constant.ASSETS_PREFIX}/animations/gifts/${gift.lottieID}.json`}
+                  loop={true}
+                  backAndForth={true}
+                  styles={{
+                    width: isStore ? "4.5rem" : "calc(33vw - 3rem)",
+                    height: isStore ? "4.5rem" : "calc(33vw - 3rem)",
+                    maxHeight: isStore ? "70vh" : "30vh",
+                    maxWidth: isStore ? "70vh" : "30vh",
+                    display: "flex",
+                  }}
+                />
+              )}
             </motion.div>
           </div>
           {(isStore || senderId) && (

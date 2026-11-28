@@ -7,6 +7,17 @@ import { fetchGifts } from "@/lib/fetch/gifts";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
 
+const GiftThumb: React.FC<{ gift: Gift; size: string }> = ({ gift, size }) =>
+  gift.image ? (
+    <img
+      src={gift.image}
+      alt={gift.name}
+      style={{ width: size, height: size, objectFit: "contain" }}
+    />
+  ) : (
+    <span>🎁</span>
+  );
+
 const SingleGift: React.FC = () => {
   const { giftData, isLoading } = useLoadGift();
   const [allGifts, setAllGifts] = useState<Gift[]>([]);
@@ -102,7 +113,7 @@ const SingleGift: React.FC = () => {
     );
   }
 
-  const { name, price, totalAvailable, sold, color } = giftData;
+  const { name, price, totalAvailable, sold } = giftData;
   const progress = Math.min(100, (sold / Math.max(totalAvailable, 1)) * 100);
 
   return (
@@ -134,7 +145,7 @@ const SingleGift: React.FC = () => {
                     className={styles.reelThumb}
                     style={{ background: `${gift.color}22`, color: gift.color }}
                   >
-                    🎁
+                    <GiftThumb gift={gift} size="2.3rem" />
                   </span>
                   <small>★ {gift.price}</small>
                 </div>
@@ -150,7 +161,7 @@ const SingleGift: React.FC = () => {
                   className={styles.previewThumb}
                   style={{ background: `${gift.color}22`, color: gift.color }}
                 >
-                  🎁
+                  <GiftThumb gift={gift} size="1.9rem" />
                 </span>
                 <span className={styles.previewPrice}>★ {gift.price}</span>
               </div>
@@ -208,8 +219,8 @@ const SingleGift: React.FC = () => {
 
         <div className={styles.sectionTitle}>Главный приз</div>
         <div className={styles.mainPrize}>
-          <span className={styles.thumb} style={{ background: `${color}22`, color }}>
-            🎁
+          <span className={styles.thumb}>
+            <GiftThumb gift={giftData} size="2rem" />
           </span>
           <div className={styles.prizeInfo}>
             <strong>{name}</strong>
@@ -221,8 +232,8 @@ const SingleGift: React.FC = () => {
         <div className={styles.prizeList}>
           {otherPrizes.map((gift) => (
             <div className={styles.prizeRow} key={gift.id}>
-              <span className={styles.thumbSmall} style={{ background: `${gift.color}22`, color: gift.color }}>
-                🎁
+              <span className={styles.thumbSmall}>
+                <GiftThumb gift={gift} size="1.7rem" />
               </span>
               <div className={styles.prizeInfo}>
                 <strong>{gift.name}</strong>
@@ -248,7 +259,7 @@ const SingleGift: React.FC = () => {
                     className={styles.reelThumb}
                     style={{ background: `${gift.color}22`, color: gift.color }}
                   >
-                    🎁
+                    <GiftThumb gift={gift} size="2.3rem" />
                   </span>
                   <strong>{gift.name}</strong>
                   <small>★ {gift.price}</small>

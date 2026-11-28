@@ -68,7 +68,15 @@ const Search: React.FC = () => {
                 className={styles.thumb}
                 style={{ background: `${gift.color}22`, color: gift.color }}
               >
-                🎁
+                {gift.image ? (
+                  <img
+                    src={gift.image}
+                    alt={gift.name}
+                    style={{ width: "1.9rem", height: "1.9rem", objectFit: "contain" }}
+                  />
+                ) : (
+                  "🎁"
+                )}
               </span>
               <div className={styles.info}>
                 <strong>{gift.name}</strong>

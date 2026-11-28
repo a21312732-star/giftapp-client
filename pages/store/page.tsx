@@ -49,7 +49,15 @@ const App: React.FC = () => {
                   className={styles.liveThumb}
                   style={{ background: `${gift.color}22`, color: gift.color }}
                 >
-                  🎁
+                  {gift.image ? (
+                    <img
+                      src={gift.image}
+                      alt={gift.name}
+                      style={{ width: "1.3rem", height: "1.3rem", objectFit: "contain" }}
+                    />
+                  ) : (
+                    "🎁"
+                  )}
                 </span>
                 <span className={styles.livePrice}>{gift.price}</span>
               </div>

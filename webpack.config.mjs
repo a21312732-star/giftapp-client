@@ -62,6 +62,13 @@ export default (env = {}, argv = {}) => {
     module: {
       rules: [
         {
+          test: /\.(png|jpe?g|webp|gif)$/i,
+          type: "asset/resource",
+          generator: {
+            filename: "gifts/[name].[contenthash:8][ext]",
+          },
+        },
+        {
           test: /animations\/.*\.json$/,
           type: "asset/resource",
           generator: {
