@@ -60,8 +60,11 @@ const SingleGift: React.FC = () => {
   const previews = prizes.slice(0, 6);
   const otherPrizes = prizes.slice(1);
 
-  const randomPrize = () =>
-    prizes[Math.floor(Math.pow(Math.random(), 1.7) * prizes.length)];
+  const randomPrize = () => {
+    const index =
+      prizes.length - 1 - Math.floor(Math.pow(Math.random(), 2) * prizes.length);
+    return prizes[Math.max(0, index)];
+  };
 
   const spin = () => {
     if (!prizes.length || spinning) return;

@@ -161,12 +161,32 @@ const ranges: Record<string, [number, number]> = {
   "rgb-castle-case": [8000, 700000],
 };
 
+const starName = (value: number) => {
+  const mod10 = value % 10;
+  const mod100 = value % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${value} звезда`;
+  if ([2, 3, 4].includes(mod10) && ![12, 13, 14].includes(mod100)) {
+    return `${value} звезды`;
+  }
+  return `${value} звёзд`;
+};
+
+export const starPrizes: Prize[] = [1, 2, 3, 4, 5, 10, 50, 100, 200, 400, 500]
+  .sort((a, b) => b - a)
+  .map((value) => ({
+    id: `star_${value}`,
+    name: starName(value),
+    price: value,
+    image: ctx("./star.png") as string,
+  }));
+
 export const poolFor = (slug: string): Prize[] => {
   const range = ranges[slug];
   if (!range) return [];
   const [min, max] = range;
-  return prizes
+  const items = prizes
     .filter((prize) => prize.price >= min && prize.price <= max)
     .sort((a, b) => b.price - a.price)
-    .slice(0, 12);
+    .slice(0, 10);
+  return [...items, ...starPrizes];
 };
