@@ -4,13 +4,15 @@ import Avatar from "@/components/ui/Avatar";
 import WebApp from "@/lib/telegram";
 import { fetchMe } from "@/lib/fetch/user";
 import { User } from "@/types/types";
+import { usePlayer } from "@/lib/demo/player";
 
 /**
  * Compact top bar from the reference design: account chip on the left,
  * currency pills on the right.
  */
-export const TopBar: React.FC<{ stars?: number }> = ({ stars = 0 }) => {
+export const TopBar: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
+  const { balance } = usePlayer();
 
   useEffect(() => {
     let mounted = true;
@@ -54,7 +56,7 @@ export const TopBar: React.FC<{ stars?: number }> = ({ stars = 0 }) => {
       <div className={styles.balances}>
         <div className={styles.balancePill}>
           <span className={styles.star}>★</span>
-          <span>{stars}</span>
+          <span>{balance}</span>
         </div>
         <button className={styles.addButton} type="button" aria-label="Пополнить">
           +

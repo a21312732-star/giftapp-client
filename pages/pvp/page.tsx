@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import { usePlayer, spendStars } from "@/lib/demo/player";
 
 const players = [
   { id: 1, name: "ароса", bet: 1, chance: 33, color: "#f2547d" },
@@ -12,8 +13,8 @@ const PvP: React.FC = () => {
   const [seconds, setSeconds] = useState(11);
   const [rotation, setRotation] = useState(0);
   const [bet, setBet] = useState(1);
-  const [balance, setBalance] = useState(0);
   const [joined, setJoined] = useState(false);
+  const { balance } = usePlayer();
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -30,8 +31,8 @@ const PvP: React.FC = () => {
 
   const join = () => {
     if (joined) return;
+    if (!spendStars(bet)) return;
     setJoined(true);
-    setBalance((b) => b - bet);
   };
 
   const bank = players.reduce((sum, player) => sum + player.bet, 0) + (joined ? bet : 0);
@@ -39,7 +40,7 @@ const PvP: React.FC = () => {
   return (
     <div id="container" className={styles.container}>
       <div className={styles.content}>
-        <TopBar stars={Math.max(balance, 0)} />
+        <TopBar />
 
         <div className={styles.bankRow}>
           <span className={styles.bankPill}>БАНК ★ {bank}</span>
@@ -71,7 +72,7 @@ const PvP: React.FC = () => {
           <button className={styles.giftsButton} type="button">
             + Поставить подарки
           </button>
-          <div className={styles.balance}>Баланс: {Math.max(balance, 0)} ★</div>
+          <div className={styles.balance}>Баланс: {balance} ★</div>
         </div>
 
         <div className={styles.playersBlock}>

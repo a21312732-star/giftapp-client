@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import { usePlayer, addStars, spendStars } from "@/lib/demo/player";
 
 interface Player {
   id: number;
@@ -16,41 +17,68 @@ const initialPlayers: Player[] = [
   { id: 4, name: "@stonk", bet: 1000, multiplier: 2.04 },
 ];
 
+type Phase = "running" | "crashed";
+
 const Crash: React.FC = () => {
+  const { balance } = usePlayer();
+  const [phase, setPhase] = useState<Phase>("running");
   const [multiplier, setMultiplier] = useState(1);
-  const [running, setRunning] = useState(true);
-  const [history, setHistory] = useState<number[]>([1.67, 2.6, 1.1, 2.33, 2.6, 3.9, 1.9, 2.3, 1.06, 1.14, 1.59, 1.83, 1.04, 1.91, 2.53, 1.63, 1.2, 1.11, 1.32, 1.93]);
+  const [countdown, setCountdown] = useState(10);
+  const [history, setHistory] = useState<number[]>([
+    1.67, 2.6, 1.1, 2.33, 2.6, 3.9, 1.9, 2.3, 1.06, 1.14, 1.59, 1.83,
+  ]);
   const [samples, setSamples] = useState<number[]>([1]);
   const [bet, setBet] = useState(100);
   const [activeBet, setActiveBet] = useState<number | null>(null);
-  const [balance, setBalance] = useState(1000);
-  const crashAt = useRef(2 + Math.random() * 6);
+  const crashAt = useRef(1.6);
+
+  const startRound = () => {
+    crashAt.current = Number(
+      (1 + Math.pow(Math.random(), 2.3) * 4).toFixed(2)
+    );
+    setMultiplier(1);
+    setSamples([1]);
+    setActiveBet(null);
+    setPhase("running");
+  };
 
   useEffect(() => {
-    if (!running) return;
+    if (phase !== "running") return;
 
     const id = window.setInterval(() => {
       setMultiplier((prev) => {
-        const next = Number((prev + 0.02 + prev * 0.006).toFixed(2));
+        const next = Number((prev + 0.018 + prev * 0.007).toFixed(2));
         if (next >= crashAt.current) {
-          setRunning(false);
-          setHistory((h) => [next, ...h].slice(0, 24));
+          setPhase("crashed");
+          setHistory((list) => [crashAt.current, ...list].slice(0, 20));
           setActiveBet(null);
-          window.setTimeout(() => {
-            crashAt.current = 2 + Math.random() * 6;
-            setMultiplier(1);
-            setSamples([1]);
-            setRunning(true);
-          }, 2200);
-          return next;
+          return crashAt.current;
         }
-        setSamples((s) => [...s, next]);
+        setSamples((list) => [...list, next]);
         return next;
       });
     }, 120);
 
     return () => window.clearInterval(id);
-  }, [running]);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "crashed") return;
+    setCountdown(10);
+
+    const id = window.setInterval(() => {
+      setCountdown((value) => {
+        if (value <= 1) {
+          window.clearInterval(id);
+          startRound();
+          return 0;
+        }
+        return value - 1;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(id);
+  }, [phase]);
 
   const max = Math.max(...samples, 2);
   const points = samples
@@ -62,22 +90,21 @@ const Crash: React.FC = () => {
     .join(" ");
 
   const placeBet = () => {
-    if (!running || activeBet !== null) return;
-    if (bet > balance) return;
-    setBalance((b) => b - bet);
+    if (phase !== "running" || activeBet !== null) return;
+    if (!spendStars(bet)) return;
     setActiveBet(bet);
   };
 
   const cashOut = () => {
     if (activeBet === null) return;
-    setBalance((b) => Math.round(b + activeBet * multiplier));
+    addStars(activeBet * multiplier);
     setActiveBet(null);
   };
 
   return (
     <div id="container" className={styles.container}>
       <div className={styles.content}>
-        <TopBar stars={balance} />
+        <TopBar />
 
         <div className={styles.history}>
           {history.map((value, index) => (
@@ -101,10 +128,17 @@ const Crash: React.FC = () => {
             <polyline points={`0,100 ${points} 100,100`} fill="url(#crashFill)" stroke="none" />
             <polyline points={points} fill="none" stroke="#37c871" strokeWidth="0.8" vectorEffect="non-scaling-stroke" />
           </svg>
-          <div className={running ? styles.multiplier : styles.multiplierCrashed}>
+          <div className={phase === "running" ? styles.multiplier : styles.multiplierCrashed}>
             {multiplier.toFixed(2)}x
           </div>
-          {!running && <span className={styles.crashed}>CRASHED</span>}
+          {phase === "crashed" && (
+            <div className={styles.crashInfo}>
+              <span className={styles.crashed}>CRASHED</span>
+              <span className={styles.nextRound}>
+                Следующий раунд через {countdown} с
+              </span>
+            </div>
+          )}
         </div>
 
         <div className={styles.betPanel}>
@@ -128,10 +162,15 @@ const Crash: React.FC = () => {
             type="button"
             className={activeBet !== null ? styles.cashOut : styles.place}
             onClick={activeBet !== null ? cashOut : placeBet}
-            disabled={!running && activeBet === null}
+            disabled={activeBet === null && phase !== "running"}
           >
-            {activeBet !== null ? `Забрать · ${(activeBet * multiplier).toFixed(0)} ★` : "Поставить"}
+            {activeBet !== null
+              ? `Забрать · ${(activeBet * multiplier).toFixed(0)} ★`
+              : phase === "running"
+              ? "Поставить"
+              : `Ждём ${countdown} с`}
           </button>
+          <div className={styles.balance}>Баланс: {balance} ★</div>
         </div>
 
         <div className={styles.players}>

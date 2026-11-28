@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
 import TopBar from "@/components/layout/TopBar";
 import SegmentedNav from "@/components/layout/SegmentedNav";
+import { usePlayer, sellItem } from "@/lib/demo/player";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 
@@ -17,6 +18,7 @@ const Profile: React.FC = () => {
   const [checkLoading, setCheckLoading] = useState(false);
 
   const { t } = useTranslation();
+  const { items } = usePlayer();
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -68,6 +70,43 @@ const Profile: React.FC = () => {
             <GiftsIcon />
             <span>{userData.totalGiftsCount}</span>
           </div>
+        </div>
+
+        <div className={styles.invSection}>
+          <div className={styles.invTitle}>
+            <span>Мои подарки</span>
+            <span className={styles.invCount}>{items.length}</span>
+          </div>
+          {items.length ? (
+            <div className={styles.invList}>
+              {items.map((item) => (
+                <div className={styles.invRow} key={item.uid}>
+                  <span className={styles.invThumb}>
+                    {item.image ? (
+                      <img src={item.image} alt={item.name} />
+                    ) : (
+                      "🎁"
+                    )}
+                  </span>
+                  <div className={styles.invInfo}>
+                    <strong>{item.name}</strong>
+                    <small>★ {item.price}</small>
+                  </div>
+                  <button
+                    className={styles.invSell}
+                    type="button"
+                    onClick={() => sellItem(item.uid)}
+                  >
+                    Продать
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className={styles.invEmpty}>
+              Пока нет подарков — откройте кейс
+            </div>
+          )}
         </div>
       </div>
     </InfiniteScrollContainer>

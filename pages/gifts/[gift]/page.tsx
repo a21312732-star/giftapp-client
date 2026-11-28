@@ -5,6 +5,7 @@ import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
 import { poolFor, prizes as allPrizes } from "@/lib/demo/prizes";
+import { addItems } from "@/lib/demo/player";
 
 interface Item {
   id: string;
@@ -36,7 +37,6 @@ const SingleGift: React.FC = () => {
   const [showResult, setShowResult] = useState(false);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
-  const [stars, setStars] = useState(0);
   const rowRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
@@ -127,16 +127,15 @@ const SingleGift: React.FC = () => {
       setSpinning(false);
       setShowResult(true);
       setRevealed(picked.length);
+      addItems(
+        picked.map((gift) => ({
+          id: gift.id,
+          name: gift.name,
+          price: gift.price,
+          image: gift.image,
+        }))
+      );
     }, fast ? 1800 : 3900);
-  };
-
-  const sellPrize = () => {
-    if (spinning || !winners.length) return;
-    const total = winners.reduce((sum, gift) => sum + gift.price, 0);
-    setStars((value) => value + total);
-    setWinners([]);
-    setRevealed(0);
-    setShowResult(false);
   };
 
   if (isLoading) {
@@ -165,7 +164,7 @@ const SingleGift: React.FC = () => {
           <button className={styles.back} type="button" onClick={() => navigate(-1)}>
             ←
           </button>
-          <TopBar stars={stars} />
+          <TopBar />
         </div>
 
         <div className={styles.rowsWrap}>
@@ -215,13 +214,6 @@ const SingleGift: React.FC = () => {
               ))}
             </div>
             <div className={styles.resultButtons}>
-              <button
-                className={styles.sellButton}
-                type="button"
-                onClick={sellPrize}
-              >
-                Продать
-              </button>
               <button
                 className={styles.againButton}
                 type="button"
