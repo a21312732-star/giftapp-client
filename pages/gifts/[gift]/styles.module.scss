@@ -60,6 +60,51 @@
   width: 100%;
 }
 
+.pickedRow {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pickedCard {
+  position: relative;
+  flex: 0 0 5.4rem;
+  height: 5.6rem;
+  border-radius: 0.55rem;
+  background: #232a33;
+  border: 1px solid #333d48;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.pickedCheck {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 2px;
+  background: #e9eef5;
+}
+
+.pickedPrice {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #dbe4ee;
+
+  &::first-letter {
+    color: #f2c94c;
+  }
+}
+
 .gridTrack {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

@@ -29,6 +29,7 @@ const SingleGift: React.FC = () => {
   const { giftData, isLoading } = useLoadGift();
   const [count, setCount] = useState(1);
   const [fast, setFast] = useState(false);
+  const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
   const [cells, setCells] = useState<Item[]>([]);
   const [winIndexes, setWinIndexes] = useState<number[]>([]);
@@ -58,6 +59,9 @@ const SingleGift: React.FC = () => {
     const pool = poolFor(giftData.slug);
     return pool.length ? pool : [giftData];
   }, [giftData]);
+
+  const mainPrize = prizes[0];
+  const otherPrizes = prizes.slice(1);
 
   const COLS = 7;
   const ROWS = 30;
@@ -210,6 +214,18 @@ const SingleGift: React.FC = () => {
           <div className={styles.markerBottom} />
         </div>
 
+        <div className={styles.pickedRow}>
+          {(winners.length ? winners : cells.slice(0, 3))
+            .slice(0, 3)
+            .map((gift, index) => (
+              <div className={styles.pickedCard} key={`${gift.id}-${index}`}>
+                <span className={styles.pickedCheck} />
+                <GiftThumb gift={gift} size="2.6rem" />
+                <span className={styles.pickedPrice}>★ {gift.price}</span>
+              </div>
+            ))}
+        </div>
+
         {showResult && !spinning ? (
           <div className={styles.resultBar}>
             <div className={styles.resultList}>
@@ -248,7 +264,11 @@ const SingleGift: React.FC = () => {
             disabled={spinning}
           >
             <span>
-              {spinning ? "Открываем..." : `Испытай удачу · ★ ${price}`}
+              {spinning
+                ? "Открываем..."
+                : demoMode
+                ? "Продолжить в демо"
+                : `Испытай удачу · ★ ${price}`}
             </span>
             <small>
               {sold}/{totalAvailable}
@@ -277,6 +297,44 @@ const SingleGift: React.FC = () => {
             <input type="checkbox" checked={fast} onChange={(event) => setFast(event.target.checked)} />
             <span>Быстро</span>
           </label>
+        </div>
+
+        <div className={styles.demoRow}>
+          <button
+            type="button"
+            className={demoMode ? styles.switchOn : styles.switchOff}
+            onClick={() => setDemoMode((value) => !value)}
+            aria-label="Демо режим"
+          >
+            <span />
+          </button>
+          <span>Демо режим</span>
+        </div>
+
+        <div className={styles.sectionTitle}>Главный приз</div>
+        <div className={styles.mainPrize}>
+          <span className={styles.thumb}>
+            <GiftThumb gift={mainPrize ?? giftData} size="2rem" />
+          </span>
+          <div className={styles.prizeInfo}>
+            <strong>{mainPrize?.name ?? "Приз"}</strong>
+            <small>★ {mainPrize?.price ?? price}</small>
+          </div>
+        </div>
+
+        <div className={styles.sectionTitle}>Остальные призы</div>
+        <div className={styles.prizeList}>
+          {otherPrizes.map((gift) => (
+            <div className={styles.prizeRow} key={gift.id}>
+              <span className={styles.thumbSmall}>
+                <GiftThumb gift={gift} size="1.7rem" />
+              </span>
+              <div className={styles.prizeInfo}>
+                <strong>{gift.name}</strong>
+                <small>★ {gift.price}</small>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
