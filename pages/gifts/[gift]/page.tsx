@@ -39,7 +39,6 @@ const SingleGift: React.FC = () => {
   const [stars, setStars] = useState(0);
   const rowRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
-  const revealRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
 
   useLoadPage();
@@ -47,7 +46,6 @@ const SingleGift: React.FC = () => {
   useEffect(
     () => () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
-      if (revealRef.current) window.clearTimeout(revealRef.current);
     },
     []
   );
@@ -128,16 +126,7 @@ const SingleGift: React.FC = () => {
     timerRef.current = window.setTimeout(() => {
       setSpinning(false);
       setShowResult(true);
-
-      let countShown = 1;
-      setRevealed(1);
-      const revealNext = () => {
-        if (countShown >= picked.length) return;
-        countShown += 1;
-        setRevealed(countShown);
-        revealRef.current = window.setTimeout(revealNext, 420);
-      };
-      revealRef.current = window.setTimeout(revealNext, 420);
+      setRevealed(picked.length);
     }, fast ? 1800 : 3900);
   };
 
