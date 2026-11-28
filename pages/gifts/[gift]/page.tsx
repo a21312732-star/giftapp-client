@@ -4,7 +4,7 @@ import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
-import { poolFor, prizes as allPrizes } from "@/lib/demo/prizes";
+import { poolFor, prizes as allPrizes, starPrizes } from "@/lib/demo/prizes";
 import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
 
 interface Item {
@@ -72,22 +72,26 @@ const SingleGift: React.FC = () => {
     []
   );
 
-  const pickPrize = (): Item => {
-    const pool = itemPool.length ? itemPool : prizes;
+  const starPool = useMemo(
+    () => [...starPrizes].sort((a, b) => a.price - b.price),
+    []
+  );
 
+  const pickPrize = (): Item => {
     // 1 in 1000 — jackpot from the most expensive items
     if (Math.random() < 0.001) {
-      const top = pool.slice(-8);
+      const top = itemPool.slice(-8);
       return top[Math.floor(Math.random() * top.length)];
     }
 
-    // otherwise a cheap NFT is much more likely
+    const pool = Math.random() < 0.45 && starPool.length ? starPool : itemPool;
     const index = Math.floor(Math.pow(Math.random(), 2.2) * pool.length);
     return pool[Math.min(pool.length - 1, index)];
   };
 
   const buildCells = (total: number) => {
-    const source = itemPool.length ? itemPool : allPrizes.length ? allPrizes : prizes;
+    const all = [...itemPool, ...starPool];
+    const source = all.length ? all : allPrizes.length ? allPrizes : prizes;
     const out: Item[] = [];
     while (out.length < total) {
       const deck = [...source];

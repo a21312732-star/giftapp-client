@@ -173,7 +173,9 @@ export const starName = (value: number) => {
   return `${value} звёзд`;
 };
 
-export const starPrizes: Prize[] = [1, 2, 3, 4, 5, 10, 50, 100, 200, 400, 500]
+export const starPrizes: Prize[] = [
+  1, 2, 3, 4, 5, 7, 10, 20, 40, 50, 100, 200, 300, 450, 500, 700, 1000,
+]
   .sort((a, b) => b - a)
   .map((value) => ({
     id: `star_${value}`,
@@ -186,8 +188,9 @@ export const poolFor = (slug: string): Prize[] => {
   const range = ranges[slug];
   if (!range) return [];
   const [min, max] = range;
-  return prizes
+  const items = prizes
     .filter((prize) => prize.price >= min && prize.price <= max)
     .sort((a, b) => b.price - a.price)
     .slice(0, 10);
+  return [...items, ...starPrizes];
 };
