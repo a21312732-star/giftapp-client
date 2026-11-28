@@ -7,46 +7,26 @@ import {
 } from "@/types/types";
 import { DEMO_USER_ID } from "@/lib/telegram";
 import WebApp from "@/lib/telegram";
-import teddyImg from "@/assets/gifts/teddy.png";
-import heartImg from "@/assets/gifts/heart.png";
-import lucky_starImg from "@/assets/gifts/lucky-star.png";
-import birthday_cakeImg from "@/assets/gifts/birthday-cake.png";
-import rocketImg from "@/assets/gifts/rocket.png";
-import bouquetImg from "@/assets/gifts/bouquet.png";
-import love_potionImg from "@/assets/gifts/love-potion.png";
-import crystal_ballImg from "@/assets/gifts/crystal-ball.png";
-import snow_globeImg from "@/assets/gifts/snow-globe.png";
-import golden_ringImg from "@/assets/gifts/golden-ring.png";
-import handbagImg from "@/assets/gifts/handbag.png";
-import trophyImg from "@/assets/gifts/trophy.png";
-import perfumeImg from "@/assets/gifts/perfume.png";
-import top_hatImg from "@/assets/gifts/top-hat.png";
-import bow_tieImg from "@/assets/gifts/bow-tie.png";
-import cloverImg from "@/assets/gifts/clover.png";
-import pot_of_goldImg from "@/assets/gifts/pot-of-gold.png";
-import roseImg from "@/assets/gifts/rose.png";
-import lollipopImg from "@/assets/gifts/lollipop.png";
-import diamondImg from "@/assets/gifts/diamond.png";
-import teddy_bearCaseImg from "@/assets/cases/teddy-bear.png";
-import heartCaseImg from "@/assets/cases/heart.png";
-import lucky_starCaseImg from "@/assets/cases/lucky-star.png";
-import birthday_cakeCaseImg from "@/assets/cases/birthday-cake.png";
-import rocketCaseImg from "@/assets/cases/rocket.png";
-import bouquetCaseImg from "@/assets/cases/bouquet.png";
-import love_potionCaseImg from "@/assets/cases/love-potion.png";
-import crystal_ballCaseImg from "@/assets/cases/crystal-ball.png";
-import snow_globeCaseImg from "@/assets/cases/snow-globe.png";
-import golden_ringCaseImg from "@/assets/cases/golden-ring.png";
-import handbagCaseImg from "@/assets/cases/handbag.png";
-import trophyCaseImg from "@/assets/cases/trophy.png";
-import perfumeCaseImg from "@/assets/cases/perfume.png";
-import top_hatCaseImg from "@/assets/cases/top-hat.png";
-import bow_tieCaseImg from "@/assets/cases/bow-tie.png";
-import cloverCaseImg from "@/assets/cases/clover.png";
-import pot_of_goldCaseImg from "@/assets/cases/pot-of-gold.png";
-import roseCaseImg from "@/assets/cases/rose.png";
-import lollipopCaseImg from "@/assets/cases/lollipop.png";
-import diamondCaseImg from "@/assets/cases/diamond.png";
+import promo_caseCaseImg from "@/assets/cases-cropped/promo-case.png";
+import promo_caseItemImg from "@/assets/gifts/teddy.png";
+import farm_caseCaseImg from "@/assets/cases-cropped/farm-case.png";
+import farm_caseItemImg from "@/assets/gifts/birthday-cake.png";
+import flex_caseCaseImg from "@/assets/cases-cropped/flex-case.png";
+import flex_caseItemImg from "@/assets/gifts/trophy.png";
+import fresh_caseCaseImg from "@/assets/cases-cropped/fresh-case.png";
+import fresh_caseItemImg from "@/assets/gifts/rose.png";
+import regular_caseCaseImg from "@/assets/cases-cropped/regular-case.png";
+import regular_caseItemImg from "@/assets/gifts/golden-ring.png";
+import elite_caseCaseImg from "@/assets/cases-cropped/elite-case.png";
+import elite_caseItemImg from "@/assets/gifts/top-hat.png";
+import pride_caseCaseImg from "@/assets/cases-cropped/pride-case.png";
+import pride_caseItemImg from "@/assets/gifts/pot-of-gold.png";
+import vision_caseCaseImg from "@/assets/cases-cropped/vision-case.png";
+import vision_caseItemImg from "@/assets/gifts/crystal-ball.png";
+import star_caseCaseImg from "@/assets/cases-cropped/star-case.png";
+import star_caseItemImg from "@/assets/gifts/lucky-star.png";
+import rgb_castle_caseCaseImg from "@/assets/cases-cropped/rgb-castle-case.png";
+import rgb_castle_caseItemImg from "@/assets/gifts/diamond.png";
 
 /**
  * Deterministic demo data used when the app runs outside Telegram
@@ -60,284 +40,144 @@ const daysAgo = (days: number, hours = 0) =>
 
 export const gifts: Gift[] = [
   {
-    id: "gift_teddy",
-    name: "Teddy Bear",
-    slug: "teddy-bear",
+    id: "gift_promo_case",
+    name: "Promo Case",
+    slug: "promo-case",
     price: 5,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 25,
-    sold: 11,
-    color: "#e0a86a",
-    image: teddyImg,
-    caseImage: teddy_bearCaseImg,
+    totalAvailable: 300,
+    sold: 142,
+    color: "#f2547d",
+    image: promo_caseItemImg,
+    caseImage: promo_caseCaseImg,
   },
   {
-    id: "gift_heart",
-    name: "Heart",
-    slug: "heart",
-    price: 8,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 62,
-    sold: 35,
-    color: "#ec5b7a",
-    image: heartImg,
-    caseImage: heartCaseImg,
-  },
-  {
-    id: "gift_lucky_star",
-    name: "Lucky Star",
-    slug: "lucky-star",
-    price: 10,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 99,
-    sold: 70,
-    color: "#f2c94c",
-    image: lucky_starImg,
-    caseImage: lucky_starCaseImg,
-  },
-  {
-    id: "gift_birthday_cake",
-    name: "Birthday Cake",
-    slug: "birthday-cake",
-    price: 12,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 136,
-    sold: 114,
-    color: "#f2994a",
-    image: birthday_cakeImg,
-    caseImage: birthday_cakeCaseImg,
-  },
-  {
-    id: "gift_rocket",
-    name: "Rocket",
-    slug: "rocket",
+    id: "gift_farm_case",
+    name: "Farm Case",
+    slug: "farm-case",
     price: 15,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 173,
-    sold: 81,
-    color: "#5b8def",
-    image: rocketImg,
-    caseImage: rocketCaseImg,
+    totalAvailable: 250,
+    sold: 96,
+    color: "#f2b01e",
+    image: farm_caseItemImg,
+    caseImage: farm_caseCaseImg,
   },
   {
-    id: "gift_bouquet",
-    name: "Bouquet",
-    slug: "bouquet",
-    price: 20,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 210,
-    sold: 126,
-    color: "#8f6ee6",
-    image: bouquetImg,
-    caseImage: bouquetCaseImg,
-  },
-  {
-    id: "gift_love_potion",
-    name: "Love Potion",
-    slug: "love-potion",
+    id: "gift_flex_case",
+    name: "Flex Case",
+    slug: "flex-case",
     price: 25,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 247,
-    sold: 180,
-    color: "#f2547d",
-    image: love_potionImg,
-    caseImage: love_potionCaseImg,
+    totalAvailable: 200,
+    sold: 74,
+    color: "#8f6ee6",
+    image: flex_caseItemImg,
+    caseImage: flex_caseCaseImg,
   },
   {
-    id: "gift_crystal_ball",
-    name: "Crystal Ball",
-    slug: "crystal-ball",
-    price: 30,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 284,
-    sold: 244,
-    color: "#56ccf2",
-    image: crystal_ballImg,
-    caseImage: crystal_ballCaseImg,
-  },
-  {
-    id: "gift_snow_globe",
-    name: "Snow Globe",
-    slug: "snow-globe",
-    price: 35,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 321,
-    sold: 157,
-    color: "#dbe6f2",
-    image: snow_globeImg,
-    caseImage: snow_globeCaseImg,
-  },
-  {
-    id: "gift_golden_ring",
-    name: "Golden Ring",
-    slug: "golden-ring",
+    id: "gift_fresh_case",
+    name: "Fresh Case",
+    slug: "fresh-case",
     price: 50,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 358,
-    sold: 221,
-    color: "#f2b01e",
-    image: golden_ringImg,
-    caseImage: golden_ringCaseImg,
-  },
-  {
-    id: "gift_handbag",
-    name: "Handbag",
-    slug: "handbag",
-    price: 75,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 395,
-    sold: 296,
-    color: "#f2994a",
-    image: handbagImg,
-    caseImage: handbagCaseImg,
-  },
-  {
-    id: "gift_trophy",
-    name: "Trophy",
-    slug: "trophy",
-    price: 150,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 432,
-    sold: 380,
-    color: "#f2c94c",
-    image: trophyImg,
-    caseImage: trophyCaseImg,
-  },
-  {
-    id: "gift_perfume",
-    name: "Perfume",
-    slug: "perfume",
-    price: 200,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 469,
-    sold: 239,
-    color: "#f2a3c0",
-    image: perfumeImg,
-    caseImage: perfumeCaseImg,
-  },
-  {
-    id: "gift_top_hat",
-    name: "Top Hat",
-    slug: "top-hat",
-    price: 250,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 506,
-    sold: 323,
-    color: "#6b7a8f",
-    image: top_hatImg,
-    caseImage: top_hatCaseImg,
-  },
-  {
-    id: "gift_bow_tie",
-    name: "Bow Tie",
-    slug: "bow-tie",
-    price: 300,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 543,
-    sold: 418,
-    color: "#5b6ee0",
-    image: bow_tieImg,
-    caseImage: bow_tieCaseImg,
-  },
-  {
-    id: "gift_clover",
-    name: "Clover",
-    slug: "clover",
-    price: 500,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 580,
-    sold: 522,
+    totalAvailable: 150,
+    sold: 51,
     color: "#6fcf97",
-    image: cloverImg,
-    caseImage: cloverCaseImg,
+    image: fresh_caseItemImg,
+    caseImage: fresh_caseCaseImg,
   },
   {
-    id: "gift_pot_of_gold",
-    name: "Pot of Gold",
-    slug: "pot-of-gold",
-    price: 1000,
+    id: "gift_regular_case",
+    name: "Regular Case",
+    slug: "regular-case",
+    price: 99,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 617,
-    sold: 327,
+    totalAvailable: 120,
+    sold: 47,
+    color: "#8b97a5",
+    image: regular_caseItemImg,
+    caseImage: regular_caseCaseImg,
+  },
+  {
+    id: "gift_elite_case",
+    name: "Elite Case",
+    slug: "elite-case",
+    price: 99,
+    currency: "STARS",
+    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
+    patternID: "2da562330154b75d2212a2554cd1f754",
+    totalAvailable: 120,
+    sold: 38,
     color: "#f2c94c",
-    image: pot_of_goldImg,
-    caseImage: pot_of_goldCaseImg,
+    image: elite_caseItemImg,
+    caseImage: elite_caseCaseImg,
   },
   {
-    id: "gift_rose",
-    name: "Rose",
-    slug: "rose",
-    price: 2000,
+    id: "gift_pride_case",
+    name: "Pride Case",
+    slug: "pride-case",
+    price: 99,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 654,
-    sold: 431,
-    color: "#ec5b7a",
-    image: roseImg,
-    caseImage: roseCaseImg,
+    totalAvailable: 120,
+    sold: 29,
+    color: "#dbe6f2",
+    image: pride_caseItemImg,
+    caseImage: pride_caseCaseImg,
   },
   {
-    id: "gift_lollipop",
-    name: "Lollipop",
-    slug: "lollipop",
-    price: 3000,
+    id: "gift_vision_case",
+    name: "Vision Case",
+    slug: "vision-case",
+    price: 299,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 691,
-    sold: 545,
-    color: "#f277c9",
-    image: lollipopImg,
-    caseImage: lollipopCaseImg,
-  },
-  {
-    id: "gift_diamond",
-    name: "Diamond",
-    slug: "diamond",
-    price: 5000,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 728,
-    sold: 669,
+    totalAvailable: 80,
+    sold: 22,
     color: "#56ccf2",
-    image: diamondImg,
-    caseImage: diamondCaseImg,
+    image: vision_caseItemImg,
+    caseImage: vision_caseCaseImg,
+  },
+  {
+    id: "gift_star_case",
+    name: "Star Case",
+    slug: "star-case",
+    price: 299,
+    currency: "STARS",
+    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
+    patternID: "2da562330154b75d2212a2554cd1f754",
+    totalAvailable: 80,
+    sold: 19,
+    color: "#f2c94c",
+    image: star_caseItemImg,
+    caseImage: star_caseCaseImg,
+  },
+  {
+    id: "gift_rgb_castle_case",
+    name: "RGB Castle Case",
+    slug: "rgb-castle-case",
+    price: 499,
+    currency: "STARS",
+    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
+    patternID: "2da562330154b75d2212a2554cd1f754",
+    totalAvailable: 50,
+    sold: 11,
+    color: "#8f6ee6",
+    image: rgb_castle_caseItemImg,
+    caseImage: rgb_castle_caseCaseImg,
   },
 ];
 

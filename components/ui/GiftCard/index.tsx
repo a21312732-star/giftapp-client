@@ -110,7 +110,7 @@ export const GiftCard = memo(
                   alt={gift.name}
                   style={{
                     width: "100%",
-                    height: "5.1rem",
+                    height: "8rem",
                     objectFit: "contain",
                   }}
                 />
