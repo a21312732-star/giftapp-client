@@ -4,9 +4,8 @@ import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
-import { poolFor, prizes as allPrizes, starName } from "@/lib/demo/prizes";
+import { poolFor, prizes as allPrizes } from "@/lib/demo/prizes";
 import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
-import starImg from "@/assets/market/star.png";
 
 interface Item {
   id: string;
@@ -65,43 +64,30 @@ const SingleGift: React.FC = () => {
   const CELL = 72;
   const GAP = 4;
 
+  const itemPool = useMemo(
+    () =>
+      allPrizes
+        .filter((prize) => !prize.id.startsWith("star_"))
+        .sort((a, b) => a.price - b.price),
+    []
+  );
+
   const pickPrize = (): Item => {
-    const cost = Math.max(1, price);
-    const roll = Math.random();
-    let target: number;
-    if (roll < 0.001) {
-      target = cost * (20 + Math.random() * 80);
-    } else if (roll < 0.701) {
-      target = cost * (0.05 + Math.random() * 0.6);
-    } else if (roll < 0.901) {
-      target = cost * (Math.random() * 0.85);
-    } else {
-      target = cost * (1 + Math.random() * 0.5);
+    const pool = itemPool.length ? itemPool : prizes;
+
+    // 1 in 1000 — jackpot from the most expensive items
+    if (Math.random() < 0.001) {
+      const top = pool.slice(-8);
+      return top[Math.floor(Math.random() * top.length)];
     }
-    const payout = Math.max(1, Math.round(target));
 
-    const star = allPrizes.find((prize) => prize.id.startsWith("star_"));
-    const items = allPrizes.filter((prize) => !prize.id.startsWith("star_"));
-    const match = items
-      .filter(
-        (prize) => prize.price >= payout * 0.9 && prize.price <= payout * 1.1
-      )
-      .sort(
-        (a, b) =>
-          Math.abs(a.price - payout) - Math.abs(b.price - payout)
-      )[0];
-
-    if (match) return match;
-    return {
-      id: `star_${payout}`,
-      name: starName(payout),
-      price: payout,
-      image: starImg ?? star?.image,
-    };
+    // otherwise a cheap NFT is much more likely
+    const index = Math.floor(Math.pow(Math.random(), 2.2) * pool.length);
+    return pool[Math.min(pool.length - 1, index)];
   };
 
   const buildCells = (total: number) => {
-    const source = allPrizes.length ? allPrizes : prizes;
+    const source = itemPool.length ? itemPool : allPrizes.length ? allPrizes : prizes;
     const out: Item[] = [];
     while (out.length < total) {
       const deck = [...source];

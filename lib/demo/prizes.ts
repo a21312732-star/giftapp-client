@@ -186,9 +186,8 @@ export const poolFor = (slug: string): Prize[] => {
   const range = ranges[slug];
   if (!range) return [];
   const [min, max] = range;
-  const items = prizes
+  return prizes
     .filter((prize) => prize.price >= min && prize.price <= max)
     .sort((a, b) => b.price - a.price)
     .slice(0, 10);
-  return [...items, ...starPrizes];
 };
