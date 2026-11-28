@@ -143,10 +143,12 @@ const raw: Array<[string, number]> = [
   ["Ring", 100],
 ];
 
-export const prizes: Prize[] = raw.map(([name, price], index) => {
-  const id = String(index).padStart(3, "0");
-  return { id, name, price, image: ctx(`./${id}.png`) as string };
-});
+export const prizes: Prize[] = raw
+  .map(([name, price], index) => {
+    const id = String(index).padStart(3, "0");
+    return { id, name, price, image: ctx(`./${id}.png`) as string };
+  })
+  .filter((prize) => !["Silver Hat", "RIP Tombstone"].includes(prize.name));
 
 const ranges: Record<string, [number, number]> = {
   "promo-case": [0, 900],
