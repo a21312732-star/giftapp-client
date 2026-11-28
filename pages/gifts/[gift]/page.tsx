@@ -208,19 +208,6 @@ const SingleGift: React.FC = () => {
           ))}
         </div>
 
-        <div className={styles.pickedRow}>
-          {!spinning &&
-            (winners.length ? winners : rows[0]?.cells ?? [])
-              .slice(0, 3)
-              .map((gift, index) => (
-              <div className={styles.pickedCard} key={`${gift.id}-${index}`}>
-                <span className={styles.pickedCheck} />
-                <GiftThumb gift={gift} size="2.6rem" />
-                <span className={styles.pickedPrice}>★ {gift.price}</span>
-              </div>
-            ))}
-        </div>
-
         {showResult && !spinning ? (
           <div className={styles.resultBar}>
             <div className={styles.resultList}>
