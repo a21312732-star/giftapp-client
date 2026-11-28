@@ -16,13 +16,23 @@ export interface PlayerState {
 const KEY = "gifter_player_v2";
 const START_BALANCE = 1000;
 
+const PRICE_FIX: Record<string, number> = {
+  Heart: 15,
+  Champagne: 50,
+};
+
 const load = (): PlayerState => {
   try {
     const raw = window.localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as PlayerState;
       if (typeof parsed.balance === "number" && Array.isArray(parsed.items)) {
-        return parsed;
+        return {
+          ...parsed,
+          items: parsed.items.map((item) =>
+            PRICE_FIX[item.name] ? { ...item, price: PRICE_FIX[item.name] } : item
+          ),
+        };
       }
     }
   } catch {
