@@ -4,7 +4,7 @@ import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
-import { poolFor } from "@/lib/demo/prizes";
+import { poolFor, prizes as allPrizes } from "@/lib/demo/prizes";
 
 interface Item {
   id: string;
@@ -73,17 +73,23 @@ const SingleGift: React.FC = () => {
     return prizes[Math.max(0, index)];
   };
 
-  const fillCell = () => {
-    const items = prizes.filter((prize) => !prize.id.startsWith("star_"));
-    const stars = prizes.filter((prize) => prize.id.startsWith("star_"));
-    const pool =
-      Math.random() < 0.72 && items.length ? items : stars.length ? stars : prizes;
-    return pool[Math.floor(Math.random() * pool.length)];
+  const buildCells = (total: number) => {
+    const source = allPrizes.length ? allPrizes : prizes;
+    const out: Item[] = [];
+    while (out.length < total) {
+      const deck = [...source];
+      for (let i = deck.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      out.push(...deck);
+    }
+    return out.slice(0, total);
   };
 
   useEffect(() => {
     if (!prizes.length) return;
-    setCells(Array.from({ length: COLS * ROWS }, fillCell));
+    setCells(buildCells(COLS * ROWS));
     setWinIndexes([]);
   }, [prizes]);
 
@@ -91,7 +97,7 @@ const SingleGift: React.FC = () => {
     if (!prizes.length || spinning) return;
 
     const picked = Array.from({ length: Math.max(1, count) }, randomPrize);
-    const nextCells = Array.from({ length: COLS * ROWS }, fillCell);
+    const nextCells = buildCells(COLS * ROWS);
     const startCol = Math.max(
       0,
       Math.min(COLS - picked.length, 3 - Math.floor((picked.length - 1) / 2))
