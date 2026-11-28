@@ -40,11 +40,6 @@ const dailyTasks = [
   { emoji: "⚔️", title: "Сыграй 5 раз в PvP", progress: 0, total: 5 },
 ];
 
-const achievements = [
-  { emoji: "🌱", title: "Вылупи питомца", progress: 1, total: 1, ready: true },
-  { emoji: "🐸", title: "Вырасти питомца до лягушонка", progress: 0, total: 2, reward: 100 },
-];
-
 const Progress: React.FC<{ value: number; total: number }> = ({
   value,
   total,
@@ -111,31 +106,6 @@ const Tasks: React.FC = () => {
                   </small>
                 </div>
                 <span className={styles.reward}>★ +1</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2>Достижения</h2>
-          <div className={styles.panel}>
-            {achievements.map((item) => (
-              <div className={styles.row} key={item.title}>
-                <span className={styles.rowIconGreen}>{item.emoji}</span>
-                <div className={styles.rowBody}>
-                  <strong>{item.title}</strong>
-                  <Progress value={item.progress} total={item.total} />
-                  <small>
-                    {item.progress}/{item.total}
-                  </small>
-                </div>
-                {item.ready ? (
-                  <button className={styles.claim} type="button">
-                    Забрать
-                  </button>
-                ) : (
-                  <span className={styles.reward}>★ +{item.reward}</span>
-                )}
               </div>
             ))}
           </div>

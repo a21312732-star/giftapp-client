@@ -11,8 +11,6 @@ import TopBar from "@/components/layout/TopBar";
 import SegmentedNav from "@/components/layout/SegmentedNav";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
-import { useToggleTheme } from "./hooks/useToggleTheme";
-import { getRankColor } from "./parts/getRankColor";
 
 const Profile: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -21,7 +19,6 @@ const Profile: React.FC = () => {
   const [checkLoading, setCheckLoading] = useState(false);
 
   const { t } = useTranslation();
-  const { colors } = useToggleTheme();
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -57,16 +54,6 @@ const Profile: React.FC = () => {
         <div className={styles.userCard}>
           <div className={styles.userAvatar}>
             <Avatar user={userData} size={2.5} />
-            {userData.rank ? (
-              <span
-                className={styles.rankBadge}
-                style={{
-                  backgroundColor: getRankColor(userData.rank) || colors.button,
-                }}
-              >
-                #{userData.rank}
-              </span>
-            ) : null}
           </div>
           <div className={styles.userInfo}>
             <div className={styles.userName}>
@@ -74,11 +61,9 @@ const Profile: React.FC = () => {
               {userData.isPremium && <PremiumBadge />}
             </div>
             <span className={styles.userRank}>
-              {userData.rank
-                ? `вы на ${userData.rank} месте`
-                : t("profile.giftsReceived", {
-                    count: userData.totalGiftsCount,
-                  })}
+              {t("profile.giftsReceived", {
+                count: userData.totalGiftsCount,
+              })}
             </span>
           </div>
           <div className={styles.giftCount}>

@@ -8,7 +8,6 @@ import CrashIcon from "@/components/icons/tabs/Crash";
 import PvPIcon from "@/components/icons/tabs/PvP";
 import SearchTabIcon from "@/components/icons/tabs/SearchTab";
 import { useTabBarVisible } from "./useTabBarVisible";
-import WebApp from "@/lib/telegram";
 
 export const tabConfigs = [
   { label: "Главная", route: "store" },
@@ -51,15 +50,5 @@ export const useTabBarLogic = (
 
 // Helper function to check if a tab is active
 export const isTabActive = (route: string, currentPath: string = "") => {
-  const routeArr = currentPath.split("/");
-  if (routeArr.length > 1) {
-    if (routeArr[0] === "profile") {
-      const userId = parseInt(routeArr[1]);
-      if (userId === WebApp.initDataUnsafe?.user?.id) {
-        return route === "profile";
-      }
-      return route === "leaderboard";
-    }
-  }
   return route === currentPath.replace("/", "");
 };

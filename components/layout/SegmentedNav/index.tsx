@@ -2,12 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import styles from "./styles.module.scss";
 
-type Tab = "profile" | "history" | "rating";
+type Tab = "profile" | "history";
 
 const items: { id: Tab; label: string; to: string }[] = [
   { id: "profile", label: "Профиль", to: "/profile" },
   { id: "history", label: "История", to: "/recent" },
-  { id: "rating", label: "Рейтинг", to: "/leaderboard" },
 ];
 
 export const SegmentedNav: React.FC<{ active: Tab }> = ({ active }) => (
