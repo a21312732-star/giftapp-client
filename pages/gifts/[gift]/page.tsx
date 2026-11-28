@@ -29,7 +29,6 @@ const SingleGift: React.FC = () => {
   const { giftData, isLoading } = useLoadGift();
   const [count, setCount] = useState(1);
   const [fast, setFast] = useState(false);
-  const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
   const [cells, setCells] = useState<Item[]>([]);
   const [winIndexes, setWinIndexes] = useState<number[]>([]);
@@ -59,9 +58,6 @@ const SingleGift: React.FC = () => {
     const pool = poolFor(giftData.slug);
     return pool.length ? pool : [giftData];
   }, [giftData]);
-
-  const mainPrize = prizes[0];
-  const otherPrizes = prizes.slice(1);
 
   const COLS = 7;
   const ROWS = 30;
@@ -175,7 +171,7 @@ const SingleGift: React.FC = () => {
     );
   }
 
-  const { name, price, totalAvailable, sold } = giftData;
+  const { price, totalAvailable, sold } = giftData;
   const progress = Math.min(100, (sold / Math.max(totalAvailable, 1)) * 100);
 
   return (
@@ -205,7 +201,7 @@ const SingleGift: React.FC = () => {
                 }`}
                 key={index}
               >
-                <GiftThumb gift={gift} size="2rem" />
+                <GiftThumb gift={gift} size="2.4rem" />
                 <span>★ {gift.price}</span>
               </div>
             ))}
@@ -281,44 +277,6 @@ const SingleGift: React.FC = () => {
             <input type="checkbox" checked={fast} onChange={(event) => setFast(event.target.checked)} />
             <span>Быстро</span>
           </label>
-        </div>
-
-        <div className={styles.demoRow}>
-          <button
-            type="button"
-            className={demoMode ? styles.switchOn : styles.switchOff}
-            onClick={() => setDemoMode((value) => !value)}
-            aria-label="Демо режим"
-          >
-            <span />
-          </button>
-          <span>Демо режим</span>
-        </div>
-
-        <div className={styles.sectionTitle}>Главный приз</div>
-        <div className={styles.mainPrize}>
-          <span className={styles.thumb}>
-            <GiftThumb gift={mainPrize ?? giftData} size="2rem" />
-          </span>
-          <div className={styles.prizeInfo}>
-            <strong>{mainPrize?.name ?? name}</strong>
-            <small>★ {mainPrize?.price ?? price}</small>
-          </div>
-        </div>
-
-        <div className={styles.sectionTitle}>Остальные призы</div>
-        <div className={styles.prizeList}>
-          {otherPrizes.map((gift) => (
-            <div className={styles.prizeRow} key={gift.id}>
-              <span className={styles.thumbSmall}>
-                <GiftThumb gift={gift} size="1.7rem" />
-              </span>
-              <div className={styles.prizeInfo}>
-                <strong>{gift.name}</strong>
-                <small>★ {gift.price}</small>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </div>
