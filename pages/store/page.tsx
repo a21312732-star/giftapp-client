@@ -8,13 +8,8 @@ import { motion } from "framer-motion";
 import TopBar from "@/components/layout/TopBar";
 import { poolFor } from "@/lib/demo/prizes";
 
-type Filter = "all" | "cheap" | "mid" | "premium";
-
 const App: React.FC = () => {
   const [cardsData, setCardsData] = useState<Gift[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
 
   WebApp.BackButton.hide();
   WebApp.SecondaryButton.hide();
@@ -32,33 +27,17 @@ const App: React.FC = () => {
             ),
           }))
         );
-        setLoading(false);
       });
     })();
   }, []);
 
-  const visible = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    return cardsData.filter((gift) => {
-      if (term && !gift.name.toLowerCase().includes(term)) return false;
-      return true;
-    });
-  }, [cardsData, query]);
-
   const paid = useMemo(
-    () =>
-      visible.filter((gift) => {
-        if (gift.unlock) return false;
-        if (filter === "cheap") return gift.price <= 50;
-        if (filter === "mid") return gift.price > 50 && gift.price < 299;
-        if (filter === "premium") return gift.price >= 299;
-        return true;
-      }),
-    [visible, filter]
+    () => cardsData.filter((gift) => !gift.unlock),
+    [cardsData]
   );
 
-  const free = visible.filter((gift) => gift.unlock === "subscribe");
-  const promo = visible.filter((gift) => gift.unlock === "promo");
+  const free = cardsData.filter((gift) => gift.unlock === "subscribe");
+  const promo = cardsData.filter((gift) => gift.unlock === "promo");
 
   const renderGrid = (list: Gift[]) => (
     <div className={styles.giftsGrid}>
@@ -77,40 +56,11 @@ const App: React.FC = () => {
       <div className={styles.content}>
         <TopBar />
 
-        <div className={styles.searchRow}>
-          <input
-            className={styles.searchInput}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Кейс или подарок"
-          />
-        </div>
-
         <div className={styles.sectionHead}>
           <span>Бесплатные · за подписку</span>
           <span className={styles.chevron}>{free.length}</span>
         </div>
         {renderGrid(free)}
-
-        <div className={styles.chips}>
-          {(
-            [
-              ["all", "Все"],
-              ["cheap", "Дешевле"],
-              ["mid", "Средние"],
-              ["premium", "Премиум"],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              className={filter === value ? styles.chipActive : styles.chip}
-              onClick={() => setFilter(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
 
         <div className={styles.sectionHead}>
           <span>Кейсы</span>
@@ -125,9 +75,6 @@ const App: React.FC = () => {
         </div>
         {renderGrid(promo)}
 
-        {!loading && visible.length === 0 && (
-          <div className={styles.empty}>Ничего не найдено</div>
-        )}
         {cardsData.length === 0 &&
           Array.from({ length: 9 }).map((_, index) => (
             <div key={index} className={styles.loadingCard} />

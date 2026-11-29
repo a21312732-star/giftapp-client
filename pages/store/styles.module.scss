@@ -2,17 +2,10 @@
   position: relative;
   margin: 0 auto;
   background:
-    linear-gradient(
-      180deg,
-      rgba(7, 20, 34, 0.34) 0%,
-      rgba(8, 23, 38, 0.1) 16%,
-      rgba(9, 24, 38, 0.5) 38%,
-      rgba(11, 22, 34, 0.9) 60%,
-      #0b1622 76%
-    ),
-    url("../../assets/winter-bg.svg") center 12% / cover no-repeat,
+    radial-gradient(46rem 26rem at 10% -10%, rgba(127, 212, 255, 0.14), transparent 62%),
+    radial-gradient(40rem 24rem at 105% 4%, rgba(47, 140, 240, 0.16), transparent 60%),
+    radial-gradient(36rem 22rem at 50% 108%, rgba(127, 212, 255, 0.07), transparent 65%),
     var(--theme-main-bg);
-  background-attachment: local;
   height: calc(var(--tg-viewport-height) + 2.5rem);
   overflow-y: auto;
   overflow-x: hidden;
@@ -421,35 +414,6 @@
 
 
 /* Frosty snow layer */
-.container::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.5;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
-    radial-gradient(1px 1px at 32% 42%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-    radial-gradient(2px 2px at 58% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 76% 34%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 88% 62%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 22% 72%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 44% 88%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-    radial-gradient(1px 1px at 68% 80%, rgba(255, 255, 255, 0.6) 50%, transparent 51%);
-  background-size: 22rem 22rem;
-  animation: snowfall 26s linear infinite;
-}
-
-@keyframes snowfall {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 0 22rem;
-  }
-}
-
 .content {
   position: relative;
   z-index: 1;
