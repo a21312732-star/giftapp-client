@@ -2,8 +2,6 @@ import React, { useState } from "react";
 import styles from "./styles.module.scss";
 import PremiumBadge from "@/components/icons/general/PremiumBadge";
 import Avatar from "@/components/ui/Avatar";
-import GiftsIcon from "@/components/icons/tabs/Gifts";
-import { useTranslation } from "react-i18next";
 import { InfiniteScrollContainer } from "@/components/ui/InfiniteScroll/InfiniteScrollContainer";
 import TopBar from "@/components/layout/TopBar";
 import {
@@ -32,8 +30,7 @@ const Profile: React.FC = () => {
   const [withdrawOpen, setWithdrawOpen] = useState(false);
   const [withdrawUid, setWithdrawUid] = useState<string | null>(null);
 
-  const { t } = useTranslation();
-  const { items, invites, received } = usePlayer();
+  const { items, invites } = usePlayer();
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -73,15 +70,6 @@ const Profile: React.FC = () => {
               <span>{userData.firstName}</span>
               {userData.isPremium && <PremiumBadge />}
             </div>
-            <span className={styles.userRank}>
-              {t("profile.giftsReceived", {
-                count: received,
-              })}
-            </span>
-          </div>
-          <div className={styles.giftCount}>
-            <GiftsIcon />
-            <span>{received}</span>
           </div>
         </div>
 
