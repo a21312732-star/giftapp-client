@@ -20,6 +20,7 @@ export interface Gift {
   lottieData?: LottieData;
   image?: string;
   caseImage?: string;
+  maxPrize?: number;
 }
 
 export interface User {

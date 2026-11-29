@@ -30,8 +30,13 @@ const SingleGift: React.FC = () => {
   const { giftData, isLoading } = useLoadGift();
   const [count, setCount] = useState(1);
   const [fast, setFast] = useState(false);
-  const [demoMode, setDemoMode] = useState(true);
   const [spinning, setSpinning] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [demoRows, setDemoRows] = useState<Item[]>([]);
+  const [demoOffset, setDemoOffset] = useState(0);
+  const [demoWinner, setDemoWinner] = useState<Item | null>(null);
+  const [demoBusy, setDemoBusy] = useState(false);
   const [rows, setRows] = useState<{ cells: Item[]; offset: number }[]>([]);
   const [wonItems, setWonItems] = useState<PlayerItem[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -168,6 +173,34 @@ const SingleGift: React.FC = () => {
     }, fast ? 1800 : 3900);
   };
 
+  const startDemo = () => {
+    setDemoOpen(true);
+    runDemo();
+  };
+
+  const runDemo = () => {
+    const winner = pickPrize();
+    const cells = buildCells(40);
+    cells[WIN_INDEX] = winner;
+    setDemoRows(cells);
+    setDemoOffset(0);
+    setDemoWinner(null);
+    setDemoBusy(true);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const width = rowRef.current?.clientWidth ?? 360;
+        const base = WIN_INDEX * (CELL + GAP) + 5 + CELL / 2 - width / 2;
+        setDemoOffset(-base);
+      });
+    });
+
+    window.setTimeout(() => {
+      setDemoBusy(false);
+      setDemoWinner(winner);
+    }, 3400);
+  };
+
   if (isLoading) {
     return (
       <div className={styles.container}>
@@ -197,6 +230,36 @@ const SingleGift: React.FC = () => {
           <TopBar />
         </div>
 
+        {!started ? (
+          <div className={styles.heroCase}>
+            <img
+              className={styles.heroImg}
+              src={giftData.caseImage}
+              alt={giftData.name}
+            />
+            <h1 className={styles.heroTitle}>{giftData.name}</h1>
+            <div className={styles.heroActions}>
+              <button className={styles.demoBtn} type="button" onClick={startDemo}>
+                Демо
+              </button>
+              <a className={styles.compBtn} href="#pool">
+                Состав
+              </a>
+              <button
+                className={styles.openBtn}
+                type="button"
+                onClick={() => {
+                  setStarted(true);
+                  spin();
+                }}
+              >
+                Открыть за {giftData.price} ★
+              </button>
+            </div>
+            {notice && <div className={styles.notice}>{notice}</div>}
+          </div>
+        ) : (
+          <>
         <div className={styles.rowsWrap}>
           {rows.map((row, rowIndex) => (
             <div
@@ -285,8 +348,6 @@ const SingleGift: React.FC = () => {
             <span>
               {spinning
                 ? "Открываем..."
-                : demoMode
-                ? `Продолжить в демо · ★ ${price * count}`
                 : `Испытай удачу · ★ ${price * count}`}
             </span>
             <small>
@@ -331,53 +392,80 @@ const SingleGift: React.FC = () => {
             <span>Быстро</span>
           </label>
         </div>
+          </>
+        )}
 
-        <div className={styles.demoRow}>
-          <button
-            type="button"
-            className={demoMode ? styles.switchOn : styles.switchOff}
-            onClick={() => setDemoMode((value) => !value)}
-            aria-label="Демо режим"
-          >
-            <span />
-          </button>
-          <span>Демо режим</span>
+        <div id="pool" className={styles.sectionTitle}>
+          Что может выпасть
         </div>
-
-        <div className={styles.sectionTitle}>Звёзды</div>
-        <div className={styles.prizeList}>
-          {[...starPool]
+        <div className={styles.poolGrid}>
+          {[...itemPool, ...starPool]
             .sort((a, b) => b.price - a.price)
             .map((gift) => (
-              <div className={styles.prizeRow} key={gift.id}>
-                <span className={styles.thumbSmall}>
-                  <GiftThumb gift={gift} size="1.7rem" />
-                </span>
-                <div className={styles.prizeInfo}>
-                  <strong>{gift.name}</strong>
-                  <small>★ {gift.price}</small>
-                </div>
-              </div>
-            ))}
-        </div>
-
-        <div className={styles.sectionTitle}>NFT-подарки</div>
-        <div className={`${styles.prizeList} ${styles.prizeScroll}`}>
-          {[...itemPool]
-            .sort((a, b) => b.price - a.price)
-            .map((gift) => (
-              <div className={styles.prizeRow} key={gift.id}>
-                <span className={styles.thumbSmall}>
-                  <GiftThumb gift={gift} size="1.7rem" />
-                </span>
-                <div className={styles.prizeInfo}>
-                  <strong>{gift.name}</strong>
-                  <small>★ {gift.price}</small>
-                </div>
+              <div className={styles.poolCard} key={gift.id}>
+                <GiftThumb gift={gift} size="2.2rem" />
+                <span className={styles.poolName}>{gift.name}</span>
+                <span className={styles.poolPrice}>★ {gift.price}</span>
               </div>
             ))}
         </div>
       </div>
+
+      {demoOpen && (
+        <div className={styles.demoOverlay} onClick={() => setDemoOpen(false)}>
+          <div
+            className={styles.demoModal}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.demoHead}>
+              <span>Демо · {giftData.name}</span>
+              <button
+                className={styles.demoClose}
+                type="button"
+                onClick={() => setDemoOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className={styles.rowViewport} ref={rowRef}>
+              <div
+                className={styles.rowTrack}
+                style={{
+                  transform: `translateX(${demoOffset}px)`,
+                  transitionDuration: "3.2s",
+                }}
+              >
+                {demoRows.map((gift, index) => (
+                  <div className={styles.rowCell} key={index}>
+                    <GiftThumb gift={gift} size="2.2rem" />
+                    <span>★ {gift.price}</span>
+                  </div>
+                ))}
+              </div>
+              <div className={styles.rowMarker} />
+            </div>
+
+            <div className={styles.demoBottom}>
+              <span className={styles.demoResult}>
+                {demoWinner
+                  ? `${demoWinner.name} · ★ ${demoWinner.price}`
+                  : demoBusy
+                  ? "Крутим..."
+                  : ""}
+              </span>
+              <button
+                className={styles.demoAgain}
+                type="button"
+                onClick={runDemo}
+                disabled={demoBusy}
+              >
+                Ещё раз
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

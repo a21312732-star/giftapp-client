@@ -143,7 +143,7 @@
     justify-content: flex-start;
 
     .cardInfo {
-      order: 2;
+      order: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -170,7 +170,7 @@
     }
 
     & .price {
-      order: 3;
+      order: 4;
       width: 100%;
       height: 1.7rem;
       padding: 0 0.4rem;
@@ -187,4 +187,13 @@
       }
     }
   }
+}
+
+
+.maxPrize {
+  order: 2;
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: #9fb0c3;
+  white-space: nowrap;
 }

@@ -145,6 +145,9 @@ export const GiftCard = memo(
               {gift.name}
             </h3>
           )}
+          {isStore && gift.maxPrize ? (
+            <span className={styles.maxPrize}>до {gift.maxPrize} ★</span>
+          ) : null}
           {!senderId && (
             <GiftCardButton
               isStore={isStore}

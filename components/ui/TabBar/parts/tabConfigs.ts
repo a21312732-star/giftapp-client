@@ -1,15 +1,13 @@
 import { useMemo } from "react";
 
 /**
- * Bottom navigation tabs. Labels follow the reference design.
+ * Bottom navigation tabs — case-only build.
  */
 export const useTabConfigs = () => {
   return useMemo(
     () => [
       { label: "Главная", route: "store" },
       { label: "Задания", route: "tasks" },
-      { label: "Краш", route: "crash" },
-      { label: "PvP", route: "pvp" },
       { label: "Профиль", route: "profile" },
     ],
     []

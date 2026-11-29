@@ -1,29 +1,19 @@
 import type { ComponentType } from "react";
 import StoreIcon from "@/components/icons/tabs/Store";
-import GiftsIcon from "@/components/icons/tabs/Gifts";
-import LeaderboardIcon from "@/components/icons/tabs/Leaderboard";
 import ProfileIcon from "@/components/icons/tabs/Profile";
 import TasksIcon from "@/components/icons/tabs/Tasks";
-import CrashIcon from "@/components/icons/tabs/Crash";
-import PvPIcon from "@/components/icons/tabs/PvP";
 import { useTabBarVisible } from "./useTabBarVisible";
 
 export const tabConfigs = [
   { label: "Главная", route: "store" },
   { label: "Задания", route: "tasks" },
-  { label: "Краш", route: "crash" },
-  { label: "PvP", route: "pvp" },
   { label: "Профиль", route: "profile" },
 ];
 
 const routeIcons: Record<string, ComponentType> = {
   store: StoreIcon,
-  gifts: GiftsIcon,
-  leaderboard: LeaderboardIcon,
   profile: ProfileIcon,
   tasks: TasksIcon,
-  crash: CrashIcon,
-  pvp: PvPIcon,
 };
 
 export const useTabBarLogic = (
@@ -45,7 +35,6 @@ export const useTabBarLogic = (
   };
 };
 
-// Helper function to check if a tab is active
 export const isTabActive = (route: string, currentPath: string = "") => {
   return route === currentPath.replace("/", "");
 };
