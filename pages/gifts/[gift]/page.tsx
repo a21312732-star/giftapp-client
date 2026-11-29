@@ -267,6 +267,21 @@ const SingleGift: React.FC = () => {
     return true;
   };
 
+  const toggleDemo = (checked: boolean) => {
+    if (spinning) return;
+    setDemoMode(checked);
+    setWonItems([]);
+    setShowResult(false);
+    setRevealed(0);
+    setNotice("");
+    setRows(
+      Array.from({ length: Math.max(1, count) }, () => ({
+        cells: buildCells(50),
+        offset: 0,
+      }))
+    );
+  };
+
   const handleOpen = () => {
     if (!giftData || spinning) return;
     if (!demoMode && giftData.unlock && !isCaseUnlocked(giftData.slug)) {
@@ -347,7 +362,7 @@ const SingleGift: React.FC = () => {
                 <input
                   type="checkbox"
                   checked={demoMode}
-                  onChange={(event) => setDemoMode(event.target.checked)}
+                  onChange={(event) => toggleDemo(event.target.checked)}
                 />
                 <span>Демо</span>
               </label>
@@ -527,10 +542,23 @@ const SingleGift: React.FC = () => {
             ))}
             </div>
           )}
-          <label className={styles.check}>
-            <input type="checkbox" checked={fast} onChange={(event) => setFast(event.target.checked)} />
-            <span>Быстро</span>
-          </label>
+          <div className={styles.controlToggles}>
+            <label className={styles.check}>
+              <input type="checkbox" checked={fast} onChange={(event) => setFast(event.target.checked)} />
+              <span>Быстро</span>
+            </label>
+            {!giftData.unlock && (
+              <label className={styles.demoToggleSmall}>
+                <input
+                  type="checkbox"
+                  checked={demoMode}
+                  disabled={spinning}
+                  onChange={(event) => toggleDemo(event.target.checked)}
+                />
+                <span>Демо</span>
+              </label>
+            )}
+          </div>
         </div>
           </>
         )}

@@ -1152,3 +1152,55 @@
   color: #f2c94c;
   flex: 0 0 auto;
 }
+
+
+.controlToggles {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.demoToggleSmall {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.65rem;
+  color: var(--theme-subtitle);
+  cursor: pointer;
+}
+
+.demoToggleSmall:has(input:checked) {
+  color: #bfe9ff;
+}
+
+.demoToggleSmall input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin: 0;
+  border-radius: 0.25rem;
+  border: 1px solid #4a6c85;
+  background: rgba(11, 22, 34, 0.75);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.demoToggleSmall input:checked {
+  background: #2f8cf0;
+  border-color: #7fd4ff;
+  box-shadow: 0 0 8px rgba(127, 212, 255, 0.5);
+}
+
+.demoToggleSmall input:checked::after {
+  content: "";
+  position: absolute;
+  left: 0.26rem;
+  top: 0.08rem;
+  width: 0.22rem;
+  height: 0.44rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
