@@ -91,19 +91,9 @@ export const useGiftCard = ({
 
   const handleNavigate = () => {
     navigate(`/gifts/${gift.slug}`, {
-      state: {
-        id: gift.id,
-        transactionId,
-        name: gift.name,
-        slug: gift.slug,
-        price: gift.price,
-        currency: gift.currency,
-        totalAvailable: gift.totalAvailable,
-        sold: gift.sold,
-        color: gift.color,
-        patternID: gift.patternID,
-        lottieID: gift.lottieID,
-      },
+      // Pass the full gift: the case screen needs caseImage, maxPrize and
+      // unlock flags, not just the card price.
+      state: gift,
     });
   };
 

@@ -1011,9 +1011,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 1rem;
   border-radius: 1.25rem;
-  background: radial-gradient(circle at 50% 35%, rgba(127, 212, 255, 0.18), rgba(11, 22, 34, 0.9));
-  border: 1px solid rgba(127, 212, 255, 0.18);
-  font-size: 4rem;
+  background: radial-gradient(circle at 50% 35%, rgba(127, 212, 255, 0.2), rgba(11, 22, 34, 0.92));
+  border: 1px solid rgba(127, 212, 255, 0.2);
   filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.45));
+
+  span {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    color: #dff4ff;
+  }
 }

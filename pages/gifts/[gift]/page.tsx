@@ -60,7 +60,7 @@ const SingleGift: React.FC = () => {
   const [showResult, setShowResult] = useState(false);
   const [notice, setNotice] = useState("");
   const [gate, setGate] = useState<null | "subscribe" | "promo">(null);
-  const [heroBroken, setHeroBroken] = useState(false);
+  const [heroSrc, setHeroSrc] = useState<string | null>(null);
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState("");
   const [, setUnlockTick] = useState(0);
@@ -85,6 +85,58 @@ const SingleGift: React.FC = () => {
     },
     []
   );
+
+  const heroCandidates = useMemo(() => {
+    if (!giftData) return [];
+    const list = [
+      giftData.caseImage,
+      giftData.image,
+      ...poolFor(giftData.slug)
+        .slice(0, 3)
+        .map((prize) => prize.image),
+    ].filter(Boolean) as string[];
+    return [...new Set(list)];
+  }, [giftData]);
+
+  useEffect(() => {
+    if (!heroCandidates.length) return;
+    let cancelled = false;
+    const timers: number[] = [];
+
+    const load = (index: number, attempt: number) => {
+      if (cancelled) return;
+      if (index >= heroCandidates.length) {
+        setHeroSrc(null);
+        return;
+      }
+      const base = heroCandidates[index];
+      const url =
+        attempt === 0
+          ? base
+          : `${base}${base.includes("?") ? "&" : "?"}retry=${attempt}`;
+      const probe = new Image();
+      probe.onload = () => {
+        if (!cancelled) setHeroSrc(url);
+      };
+      probe.onerror = () => {
+        if (cancelled) return;
+        if (attempt < 3) {
+          timers.push(
+            window.setTimeout(() => load(index, attempt + 1), 250 * (attempt + 1))
+          );
+        } else {
+          load(index + 1, 0);
+        }
+      };
+      probe.src = url;
+    };
+
+    load(0, 0);
+    return () => {
+      cancelled = true;
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, [heroCandidates]);
 
   const casePool = useMemo<Item[]>(() => {
     if (!giftData) return [];
@@ -290,15 +342,17 @@ const SingleGift: React.FC = () => {
 
         {!started ? (
           <div className={styles.heroCase}>
-            {giftData.caseImage && !heroBroken ? (
+            {heroSrc ? (
               <img
                 className={styles.heroImg}
-                src={giftData.caseImage}
+                src={heroSrc}
                 alt={giftData.name}
-                onError={() => setHeroBroken(true)}
+                decoding="sync"
               />
             ) : (
-              <div className={styles.heroFallback}>🎁</div>
+              <div className={styles.heroFallback}>
+                <span>{giftData.name}</span>
+              </div>
             )}
             <h1 className={styles.heroTitle}>{giftData.name}</h1>
             {giftData.unlock && (
