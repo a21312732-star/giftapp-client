@@ -16,12 +16,15 @@ import {
 import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
+import constant from "@/constants";
 
 const Profile: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [hasNext] = useState(true);
   const [loadedCount] = useState(0);
   const [checkLoading, setCheckLoading] = useState(false);
+  const [withdrawOpen, setWithdrawOpen] = useState(false);
+  const [withdrawUid, setWithdrawUid] = useState<string | null>(null);
 
   const { t } = useTranslation();
   const { items, invites } = usePlayer();
@@ -110,6 +113,16 @@ const Profile: React.FC = () => {
           <div className={styles.invTitle}>
             <span>Мои подарки</span>
             <div className={styles.invActions}>
+              <button
+                className={styles.invWithdraw}
+                type="button"
+                onClick={() => {
+                  setWithdrawUid(null);
+                  setWithdrawOpen(true);
+                }}
+              >
+                Вывести подарок
+              </button>
               <span className={styles.invCount}>{items.length}</span>
               {items.some((item) => !isItemLocked(item)) && (
                 <button
@@ -170,6 +183,72 @@ const Profile: React.FC = () => {
           )}
         </div>
       </div>
+
+      {withdrawOpen && (
+        <div className={styles.wdOverlay} onClick={() => setWithdrawOpen(false)}>
+          <div className={styles.wdModal} onClick={(event) => event.stopPropagation()}>
+            <div className={styles.wdHead}>
+              <span>Вывести подарок</span>
+              <button
+                className={styles.wdClose}
+                type="button"
+                onClick={() => setWithdrawOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            {items.length ? (
+              <div className={styles.wdList}>
+                {items.map((item) => {
+                  const locked = isItemLocked(item);
+                  return (
+                    <button
+                      key={item.uid}
+                      type="button"
+                      disabled={locked}
+                      className={
+                        withdrawUid === item.uid
+                          ? styles.wdItemActive
+                          : styles.wdItem
+                      }
+                      onClick={() => setWithdrawUid(item.uid)}
+                    >
+                      <span className={styles.wdThumb}>
+                        {item.image ? <img src={item.image} alt={item.name} /> : "🎁"}
+                      </span>
+                      <span className={styles.wdInfo}>
+                        <strong>{item.name}</strong>
+                        <small>★ {item.price}</small>
+                      </span>
+                      {locked && <span className={styles.wdLocked}>🔒 5 друзей</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className={styles.wdEmpty}>Нет подарков для вывода</div>
+            )}
+
+            {withdrawUid && (
+              <div className={styles.wdSupport}>
+                <p>
+                  Для вывода напиши в поддержку:{" "}
+                  <strong>{constant.SUPPORT_USERNAME}</strong>
+                </p>
+                <a
+                  className={styles.wdSupportButton}
+                  href={`https://t.me/${constant.SUPPORT_USERNAME.replace("@", "")}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Написать в поддержку
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </InfiniteScrollContainer>
   );
 };

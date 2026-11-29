@@ -81,6 +81,13 @@ export default (env = {}, argv = {}) => {
           },
         },
         {
+          test: /\.svg$/i,
+          type: "asset/resource",
+          generator: {
+            filename: "gifts/[name].[contenthash:8][ext]",
+          },
+        },
+        {
           test: /animations\/.*\.json$/,
           type: "asset/resource",
           generator: {

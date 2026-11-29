@@ -1217,3 +1217,38 @@
   border: 1px solid rgba(242, 201, 76, 0.35);
   white-space: nowrap;
 }
+
+
+.gateChannel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  margin-bottom: 0.7rem;
+  border-radius: 0.55rem;
+  background: rgba(11, 22, 34, 0.8);
+  border: 1px solid var(--theme-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.gateOpenLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.8rem;
+  border-radius: 0.5rem;
+  background: #2f8cf0;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.openBtn:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+  cursor: default;
+}

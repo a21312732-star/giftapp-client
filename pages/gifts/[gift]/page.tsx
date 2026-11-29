@@ -5,6 +5,12 @@ import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
+import constant from "@/constants";
+import {
+  cooldownLeft,
+  startCooldown,
+  formatCooldown,
+} from "@/lib/demo/cooldowns";
 import {
   addItems,
   sellItem,
@@ -65,6 +71,7 @@ const SingleGift: React.FC = () => {
   const [heroSrc, setHeroSrc] = useState<string | null>(null);
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState("");
+  const [cooldownMs, setCooldownMs] = useState(0);
   const [, setUnlockTick] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
@@ -78,6 +85,17 @@ const SingleGift: React.FC = () => {
       navigate(`/gifts/${LEGACY_SLUGS[giftSlug]}`, { replace: true });
     }
   }, [giftSlug, navigate]);
+
+  useEffect(() => {
+    if (giftData?.unlock !== "subscribe") {
+      setCooldownMs(0);
+      return;
+    }
+    const update = () => setCooldownMs(cooldownLeft(giftData.slug));
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => window.clearInterval(timer);
+  }, [giftData]);
 
   useLoadPage();
 
@@ -200,6 +218,11 @@ const SingleGift: React.FC = () => {
     }
     setNotice("");
 
+    if (giftData?.unlock === "subscribe") {
+      startCooldown(giftData.slug, constant.FREE_CASE_COOLDOWN_HOURS);
+      setCooldownMs(constant.FREE_CASE_COOLDOWN_HOURS * 60 * 60 * 1000);
+    }
+
     const picked = Array.from({ length: spinCount }, pickPrize);
     const nextRows = picked.map((winner) => {
       const cells = buildCells(50);
@@ -247,6 +270,7 @@ const SingleGift: React.FC = () => {
 
   const handleOpen = () => {
     if (!giftData || spinning) return;
+    if (giftData.unlock === "subscribe" && cooldownMs > 0) return;
     if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
       setGate(giftData.unlock);
       setPromoError("");
@@ -325,8 +349,11 @@ const SingleGift: React.FC = () => {
                 className={styles.openBtn}
                 type="button"
                 onClick={handleOpen}
+                disabled={giftData.unlock === "subscribe" && cooldownMs > 0}
               >
-                {giftData.unlock
+                {giftData.unlock === "subscribe" && cooldownMs > 0
+                  ? `Открыть через ${formatCooldown(cooldownMs)}`
+                  : giftData.unlock
                   ? !isCaseUnlocked(giftData.slug)
                     ? giftData.unlock === "promo"
                       ? "Ввести промокод"
@@ -434,13 +461,15 @@ const SingleGift: React.FC = () => {
                   Продать всё
                 </button>
               )}
-              <button
-                className={styles.againButton}
-                type="button"
-                onClick={spin}
-              >
-                Крутить ещё раз
-              </button>
+              {giftData.unlock !== "subscribe" && (
+                <button
+                  className={styles.againButton}
+                  type="button"
+                  onClick={spin}
+                >
+                  Крутить ещё раз
+                </button>
+              )}
             </div>
           </div>
         ) : (
@@ -563,10 +592,22 @@ const SingleGift: React.FC = () => {
                 )}
               </>
             ) : (
-              <p className={styles.gateText}>
-                Подпишись на канал Gifter, чтобы открыть этот кейс бесплатно.
-                После подписки нажми кнопку ниже.
-              </p>
+              <>
+                <p className={styles.gateText}>
+                  Подпишись на канал, чтобы открыть этот кейс бесплатно.
+                </p>
+                <div className={styles.gateChannel}>
+                  <span>GiftStar</span>
+                  <a
+                    className={styles.gateOpenLink}
+                    href={constant.TELEGRAM_CHANNEL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Открыть
+                  </a>
+                </div>
+              </>
             )}
 
             <button
@@ -574,7 +615,7 @@ const SingleGift: React.FC = () => {
               type="button"
               onClick={confirmUnlock}
             >
-              {gate === "promo" ? "Открыть кейс" : "Я подписался"}
+              {gate === "promo" ? "Открыть кейс" : "Проверить подписку"}
             </button>
           </div>
         </div>

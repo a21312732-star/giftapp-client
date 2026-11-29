@@ -157,7 +157,7 @@ export const GiftCard = memo(
               currency={gift.currency}
               label={
                 isStore && gift.unlock === "subscribe"
-                  ? "За подписку"
+                  ? "Бесплатно"
                   : isStore && gift.unlock === "promo"
                   ? "Промокод"
                   : undefined

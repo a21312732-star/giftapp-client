@@ -6,7 +6,7 @@ const starterTasks = [
   {
     emoji: "🎁",
     color: "#f2547d",
-    title: "Открыть Gifter",
+    title: "Открыть GiftStar",
     subtitle: "Откройте приложение и заберите бесплатный кейс",
     reward: 1,
   },

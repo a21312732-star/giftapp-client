@@ -56,24 +56,7 @@ const App: React.FC = () => {
       <div className={styles.content}>
         <TopBar />
 
-        <div className={styles.sectionHead}>
-          <span>Бесплатные · за подписку</span>
-          <span className={styles.chevron}>{free.length}</span>
-        </div>
-        {renderGrid(free)}
-
-        <div className={styles.sectionHead}>
-          <span>Кейсы</span>
-          <span className={styles.chevron}>{paid.length}</span>
-        </div>
-        {renderGrid(paid)}
-
-
-        <div className={styles.sectionHead}>
-          <span>Промокод</span>
-          <span className={styles.chevron}>{promo.length}</span>
-        </div>
-        {renderGrid(promo)}
+        {renderGrid([...promo, ...free, ...paid])}
 
         {cardsData.length === 0 &&
           Array.from({ length: 9 }).map((_, index) => (

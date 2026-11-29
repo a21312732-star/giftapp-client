@@ -5,6 +5,8 @@ import WebApp from "@/lib/telegram";
 import { fetchMe } from "@/lib/fetch/user";
 import { User } from "@/types/types";
 import { usePlayer } from "@/lib/demo/player";
+import { useNavigate } from "react-router-dom";
+import logoIcon from "@/assets/logo-giftstar.svg";
 
 /**
  * RubUP-style top bar: brand + online counter on the left,
@@ -13,6 +15,7 @@ import { usePlayer } from "@/lib/demo/player";
 export const TopBar: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const { balance } = usePlayer();
+  const navigate = useNavigate();
 
   useEffect(() => {
     let mounted = true;
@@ -32,7 +35,8 @@ export const TopBar: React.FC = () => {
     <div className={styles.topBar}>
       <div className={styles.brand}>
         <span className={styles.logo}>
-          <span className={styles.snowflake}>❄</span> Gifter
+          <img className={styles.logoIcon} src={logoIcon} alt="" />
+          GiftStar
         </span>
       </div>
 
@@ -41,7 +45,12 @@ export const TopBar: React.FC = () => {
           <span className={styles.star}>★</span>
           <span>{balance}</span>
         </div>
-        <button className={styles.addButton} type="button" aria-label="Пополнить">
+        <button
+          className={styles.addButton}
+          type="button"
+          aria-label="Пополнить"
+          onClick={() => navigate("/topup")}
+        >
           +
         </button>
         <div className={styles.avatarWrap}>

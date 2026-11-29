@@ -8,6 +8,12 @@ const constant = {
   // The original production API is offline, so the app runs on bundled demo
   // data. Set to false once BASE_URL points to a working backend.
   DEMO_MODE: true,
+  // Public channel opened from the subscription gate.
+  TELEGRAM_CHANNEL: "https://t.me/giftstar_news",
+  // Support account for gift withdrawals.
+  SUPPORT_USERNAME: "@giftstar_support",
+  TOPUP_PRESETS: [5, 10, 50, 100, 500, 1000],
+  FREE_CASE_COOLDOWN_HOURS: 48,
 };
 
 export default constant;

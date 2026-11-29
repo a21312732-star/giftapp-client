@@ -186,3 +186,11 @@
   line-height: 1;
   filter: drop-shadow(0 0 6px rgba(127, 212, 255, 0.8));
 }
+
+
+.logoIcon {
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(127, 212, 255, 0.45));
+}

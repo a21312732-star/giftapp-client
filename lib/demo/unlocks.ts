@@ -23,4 +23,4 @@ export const unlockCase = (slug: string) => {
   }
 };
 
-export const PROMO_CODE = "GIFTER";
+export const PROMO_CODE = "GIFTSTAR";
