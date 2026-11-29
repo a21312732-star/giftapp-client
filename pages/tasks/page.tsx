@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import constant from "@/constants";
-import { claimTask, usePlayer } from "@/lib/demo/player";
+import { claimTask, usePlayer, applyServerState } from "@/lib/demo/player";
+import { checkTask } from "@/lib/serverApi";
 
 type IconName =
   | "gift"
@@ -159,6 +160,21 @@ const Progress: React.FC<{ value: number; total: number }> = ({
 const Tasks: React.FC = () => {
   const { tasks: claimed, invites } = usePlayer();
   const [opened, setOpened] = useState<string[]>([]);
+  const [notice, setNotice] = useState("");
+
+  const claim = async (id: string, reward: number) => {
+    const res = await checkTask(id);
+    if (res) {
+      applyServerState({
+        balance: res.balance,
+        tasks: [...new Set([...claimed, id])],
+      });
+      setNotice("");
+      return;
+    }
+    claimTask(id, reward);
+    setNotice("Не удалось проверить — условие не выполнено");
+  };
 
   const isOpened = (id: string) => opened.includes(id);
   const markOpened = (id: string) =>
@@ -199,7 +215,7 @@ const Tasks: React.FC = () => {
                   <button
                     className={styles.claim}
                     type="button"
-                    onClick={() => claimTask(task.id, task.reward)}
+                    onClick={() => claim(task.id, task.reward)}
                   >
                     Забрать ★ +{task.reward}
                   </button>
@@ -207,7 +223,7 @@ const Tasks: React.FC = () => {
                   <button
                     className={styles.claim}
                     type="button"
-                    onClick={() => claimTask(task.id, task.reward)}
+                    onClick={() => claim(task.id, task.reward)}
                   >
                     Проверить
                   </button>
@@ -226,6 +242,7 @@ const Tasks: React.FC = () => {
               </div>
             ))}
           </div>
+          {notice && <div className={styles.notice}>{notice}</div>}
         </section>
 
         <section className={styles.section}>

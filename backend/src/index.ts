@@ -1,0 +1,398 @@
+export interface Env {
+  DB: D1Database;
+  BOT_TOKEN: string;
+  WEBHOOK_SECRET?: string;
+  CHANNEL_ID: string;
+  CHAT_ID?: string;
+  ADMIN_ID: string;
+  WEBAPP_URL?: string;
+}
+
+const DEFAULT_WEBAPP =
+  "https://a21312732-star.github.io/giftapp-client/?v=26";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "content-type, x-init-data",
+  "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+};
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json", ...CORS },
+  });
+
+const tg = async (env: Env, method: string, payload: Record<string, unknown>) => {
+  const res = await fetch(
+    `https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    }
+  );
+  return res.json();
+};
+
+const hex = (buffer: ArrayBuffer) =>
+  [...new Uint8Array(buffer)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+
+const validateInitData = async (initData: string, botToken: string) => {
+  const params = new URLSearchParams(initData);
+  const hash = params.get("hash");
+  if (!hash) throw new Error("no hash");
+  params.delete("hash");
+
+  const dataCheckString = [...params.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([key, value]) => `${key}=${value}`)
+    .join("\n");
+
+  const enc = new TextEncoder();
+  const secretKey = await crypto.subtle.importKey(
+    "raw",
+    enc.encode("WebAppData"),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const secret = await crypto.subtle.sign("HMAC", secretKey, enc.encode(botToken));
+  const key = await crypto.subtle.importKey(
+    "raw",
+    secret,
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signature = await crypto.subtle.sign("HMAC", key, enc.encode(dataCheckString));
+
+  if (hex(signature) !== hash) throw new Error("bad signature");
+  const user = JSON.parse(params.get("user") || "null");
+  if (!user?.id) throw new Error("no user");
+  return user as {
+    id: number;
+    username?: string;
+    first_name?: string;
+  };
+};
+
+const ensureUser = async (env: Env, tgUser: { id: number; username?: string; first_name?: string }) => {
+  await env.DB.prepare(
+    `INSERT INTO users (id, username, first_name, balance, received, invites, created_at)
+     VALUES (?, ?, ?, 0, 0, 0, ?)
+     ON CONFLICT(id) DO UPDATE SET username = excluded.username, first_name = excluded.first_name`
+  )
+    .bind(tgUser.id, tgUser.username || "", tgUser.first_name || "", Date.now())
+    .run();
+
+  return env.DB.prepare(`SELECT * FROM users WHERE id = ?`)
+    .bind(tgUser.id)
+    .first<{
+      id: number;
+      balance: number;
+      received: number;
+      invites: number;
+    }>();
+};
+
+const authenticate = async (env: Env, initData: string) => {
+  const tgUser = await validateInitData(initData, env.BOT_TOKEN);
+  const user = await ensureUser(env, tgUser);
+  return { tgUser, user };
+};
+
+const isMember = async (env: Env, chatId: string | undefined, userId: number) => {
+  if (!chatId) return false;
+  const data = await tg(env, "getChatMember", {
+    chat_id: chatId,
+    user_id: userId,
+  });
+  if (!data.ok) return false;
+  return ["creator", "administrator", "member"].includes(data.result.status);
+};
+
+const rewards: Record<string, number> = {
+  open: 1,
+  channel: 1,
+  chat: 1,
+  invite: 1,
+};
+
+const handleState = async (env: Env, initData: string) => {
+  const { user } = await authenticate(env, initData);
+  const claims = await env.DB.prepare(
+    `SELECT task FROM task_claims WHERE user_id = ?`
+  )
+    .bind(user.id)
+    .all<{ task: string }>();
+  return json({
+    ok: true,
+    balance: user.balance,
+    received: user.received,
+    invites: user.invites,
+    tasks: claims.results.map((row) => row.task),
+  });
+};
+
+const handleSpend = async (env: Env, body: any) => {
+  const { user } = await authenticate(env, body.initData);
+  const amount = Math.floor(Number(body.amount));
+  if (!Number.isFinite(amount) || amount <= 0) return json({ ok: false, error: "bad amount" }, 400);
+
+  const result = await env.DB.prepare(
+    `UPDATE users SET balance = balance - ? WHERE id = ? AND balance >= ?`
+  )
+    .bind(amount, user.id, amount)
+    .run();
+  if (!result.meta.changes) return json({ ok: false, error: "not enough stars" }, 402);
+  const fresh = await env.DB.prepare(`SELECT balance FROM users WHERE id = ?`)
+    .bind(user.id)
+    .first<{ balance: number }>();
+  return json({ ok: true, balance: fresh?.balance ?? 0 });
+};
+
+const handleCredit = async (env: Env, body: any) => {
+  const { user } = await authenticate(env, body.initData);
+  const amount = Math.floor(Number(body.amount));
+  if (!Number.isFinite(amount) || amount <= 0) return json({ ok: false, error: "bad amount" }, 400);
+  await env.DB.prepare(`UPDATE users SET balance = balance + ? WHERE id = ?`)
+    .bind(amount, user.id)
+    .run();
+  const fresh = await env.DB.prepare(`SELECT balance FROM users WHERE id = ?`)
+    .bind(user.id)
+    .first<{ balance: number }>();
+  return json({ ok: true, balance: fresh?.balance ?? 0 });
+};
+
+const handleTask = async (env: Env, body: any) => {
+  const { tgUser, user } = await authenticate(env, body.initData);
+  const task = String(body.task || "");
+  if (!(task in rewards)) return json({ ok: false, error: "unknown task" }, 400);
+
+  let completed = false;
+  if (task === "open") completed = true;
+  if (task === "channel") completed = await isMember(env, env.CHANNEL_ID, tgUser.id);
+  if (task === "chat") completed = await isMember(env, env.CHAT_ID, tgUser.id);
+  if (task === "invite") completed = user.invites >= 1;
+
+  if (!completed) return json({ ok: false, error: "not completed" }, 409);
+
+  const insert = await env.DB.prepare(
+    `INSERT OR IGNORE INTO task_claims (user_id, task, claimed_at) VALUES (?, ?, ?)`
+  )
+    .bind(user.id, task, Date.now())
+    .run();
+
+  if (insert.meta.changes) {
+    await env.DB.prepare(`UPDATE users SET balance = balance + ? WHERE id = ?`)
+      .bind(rewards[task], user.id)
+      .run();
+  }
+
+  const fresh = await env.DB.prepare(`SELECT balance FROM users WHERE id = ?`)
+    .bind(user.id)
+    .first<{ balance: number }>();
+  return json({
+    ok: true,
+    claimed: Boolean(insert.meta.changes),
+    reward: insert.meta.changes ? rewards[task] : 0,
+    balance: fresh?.balance ?? 0,
+  });
+};
+
+const handleTopup = async (env: Env, body: any) => {
+  const { user } = await authenticate(env, body.initData);
+  const amount = Math.floor(Number(body.amount));
+  if (!Number.isFinite(amount) || amount < 1 || amount > 10000) {
+    return json({ ok: false, error: "bad amount" }, 400);
+  }
+
+  const paymentId = `p_${user.id}_${Date.now()}`;
+  await env.DB.prepare(
+    `INSERT INTO payments (id, user_id, amount, status, created_at) VALUES (?, ?, ?, 'pending', ?)`
+  )
+    .bind(paymentId, user.id, amount, Date.now())
+    .run();
+
+  const invoice = await tg(env, "createInvoiceLink", {
+    title: "Пополнение GiftStar",
+    description: `${amount} звёзд на баланс`,
+    payload: `topup:${user.id}:${amount}:${paymentId}`,
+    currency: "XTR",
+    prices: [{ label: "Звёзды", amount }],
+  });
+
+  if (!invoice.ok) return json({ ok: false, error: invoice.description }, 502);
+  return json({ ok: true, invoice: invoice.result });
+};
+
+const handlePayment = async (env: Env, payment: any) => {
+  const parts = String(payment.invoice_payload || "").split(":");
+  if (parts[0] !== "topup") return;
+  const userId = Number(parts[1]);
+  const amount = Number(parts[2]);
+  const paymentId = parts[3];
+  if (!userId || !amount) return;
+
+  const updated = await env.DB.prepare(
+    `UPDATE payments SET status = 'paid' WHERE id = ? AND status = 'pending'`
+  )
+    .bind(paymentId)
+    .run();
+  if (!updated.meta.changes) return;
+
+  await env.DB.prepare(`UPDATE users SET balance = balance + ? WHERE id = ?`)
+    .bind(amount, userId)
+    .run();
+
+  await tg(env, "sendMessage", {
+    chat_id: userId,
+    text: `Баланс пополнен на ★ ${amount}.`,
+  });
+};
+
+const handleTelegram = async (env: Env, request: Request) => {
+  if (env.WEBHOOK_SECRET) {
+    const secret = request.headers.get("x-telegram-bot-api-secret-token");
+    if (secret !== env.WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
+  }
+
+  const update: any = await request.json();
+  const msg = update.message;
+  const webapp = env.WEBAPP_URL || DEFAULT_WEBAPP;
+
+  if (msg?.text) {
+    const chatId = msg.chat.id;
+    const text = String(msg.text).trim();
+
+    if (text.startsWith("/start")) {
+      const user = msg.from;
+      await tg(env, "sendMessage", {
+        chat_id: chatId,
+        text:
+          "Это GiftStar — кейсы с подарками Telegram и NFT.\n" +
+          "Ежедневный кейс за 1★, бесплатные кейсы и вывод подарков.",
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: "Открыть GiftStar", web_app: { url: webapp } }],
+            [{ text: "Мой ID", callback_data: "my_id" }],
+          ],
+        },
+      });
+      await env.DB.prepare(
+        `INSERT INTO users (id, username, first_name, balance, received, invites, created_at)
+         VALUES (?, ?, ?, 0, 0, 0, ?)
+         ON CONFLICT(id) DO UPDATE SET username = excluded.username`
+      )
+        .bind(user.id, user.username || "", user.first_name || "", Date.now())
+        .run();
+      return new Response("ok");
+    }
+
+    if (text === "/id" || text === "/myid") {
+      await tg(env, "sendMessage", {
+        chat_id: chatId,
+        parse_mode: "HTML",
+        text: `Твой Telegram ID: <code>${msg.from.id}</code>`,
+      });
+      return new Response("ok");
+    }
+
+    if (text === "/admin") {
+      const isAdmin = String(msg.from.id) === env.ADMIN_ID;
+      await tg(env, "sendMessage", {
+        chat_id: chatId,
+        text: isAdmin ? "Ты админ GiftStar." : "Нет доступа.",
+      });
+      return new Response("ok");
+    }
+  }
+
+  if (update.pre_checkout_query) {
+    await tg(env, "answerPreCheckoutQuery", {
+      pre_checkout_query_id: update.pre_checkout_query.id,
+      ok: true,
+    });
+    return new Response("ok");
+  }
+
+  if (msg?.successful_payment) {
+    await handlePayment(env, msg.successful_payment);
+    return new Response("ok");
+  }
+
+  const cb = update.callback_query;
+  if (cb) {
+    if (cb.data === "my_id") {
+      await tg(env, "answerCallbackQuery", { callback_query_id: cb.id });
+      await tg(env, "sendMessage", {
+        chat_id: cb.message.chat.id,
+        parse_mode: "HTML",
+        text: `Твой Telegram ID: <code>${cb.from.id}</code>`,
+      });
+      return new Response("ok");
+    }
+
+    if (cb.data?.startsWith("withdraw:")) {
+      if (String(cb.from.id) !== env.ADMIN_ID) {
+        await tg(env, "answerCallbackQuery", {
+          callback_query_id: cb.id,
+          text: "Нет доступа",
+          show_alert: true,
+        });
+        return new Response("ok");
+      }
+      const [, decision, requestId] = cb.data.split(":");
+      await env.DB.prepare(`UPDATE withdrawals SET status = ? WHERE id = ?`)
+        .bind(decision === "ok" ? "approved" : "rejected", requestId)
+        .run();
+      await tg(env, "answerCallbackQuery", {
+        callback_query_id: cb.id,
+        text: decision === "ok" ? "Вывод подтверждён" : "Заявка отклонена",
+      });
+      await tg(env, "editMessageText", {
+        chat_id: cb.message.chat.id,
+        message_id: cb.message.message_id,
+        text:
+          cb.message.text +
+          `\n\n${decision === "ok" ? "✅ Подтверждено" : "❌ Отклонено"}`,
+      });
+    }
+  }
+
+  return new Response("ok");
+};
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
+    const url = new URL(request.url);
+
+    try {
+      if (url.pathname === "/" || url.pathname === "/health") {
+        return json({ ok: true, service: "giftstar-api" });
+      }
+
+      if (url.pathname === "/telegram" && request.method === "POST") {
+        return await handleTelegram(env, request);
+      }
+
+      if (request.method !== "POST") return json({ ok: false }, 405);
+      const body = await request.json<any>().catch(() => ({}));
+      const initData = body.initData || request.headers.get("x-init-data") || "";
+
+      if (url.pathname === "/api/state") return await handleState(env, initData);
+      if (url.pathname === "/api/spend") return await handleSpend(env, { ...body, initData });
+      if (url.pathname === "/api/credit") return await handleCredit(env, { ...body, initData });
+      if (url.pathname === "/api/tasks/check") return await handleTask(env, { ...body, initData });
+      if (url.pathname === "/api/topup") return await handleTopup(env, { ...body, initData });
+
+      return json({ ok: false, error: "not found" }, 404);
+    } catch (error: any) {
+      return json({ ok: false, error: error?.message || "server error" }, 400);
+    }
+  },
+};

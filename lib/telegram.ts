@@ -138,6 +138,10 @@ const demoWebApp = {
   disableVerticalSwipes: noop,
   openTelegramLink: (url: string) => window.open(url, "_blank"),
   openLink: (url: string) => window.open(url, "_blank"),
+  openInvoice: (url: string, callback?: (status: string) => void) => {
+    window.open(url, "_blank");
+    callback?.("cancelled");
+  },
   switchInlineQuery: noop,
   showConfirm: (
     _message: string,

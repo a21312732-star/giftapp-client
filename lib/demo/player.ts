@@ -1,6 +1,11 @@
 import { useSyncExternalStore } from "react";
 import { prizes, starPrizes } from "./prizes";
 import WebApp from "@/lib/telegram";
+import {
+  getServerState,
+  serverCredit,
+  serverSpend,
+} from "@/lib/serverApi";
 
 export interface PlayerItem {
   uid: string;
@@ -96,14 +101,37 @@ export const getSnapshot = () => state;
 export const usePlayer = () =>
   useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
+export const syncFromServer = async () => {
+  const data = await getServerState();
+  if (!data) return false;
+  update({
+    balance: data.balance,
+    received: data.received,
+    invites: data.invites,
+    tasks: data.tasks,
+  });
+  return true;
+};
+
+export const applyServerState = (patch: Partial<PlayerState>) => {
+  update(patch);
+};
+
 export const addStars = (amount: number) => {
   if (amount <= 0) return;
   update({ balance: state.balance + Math.round(amount) });
+  void serverCredit(amount).then((res) => {
+    if (res) update({ balance: res.balance });
+  });
 };
 
 export const spendStars = (amount: number) => {
   if (amount <= 0 || state.balance < amount) return false;
   update({ balance: state.balance - Math.round(amount) });
+  void serverSpend(amount).then((res) => {
+    if (res) update({ balance: res.balance });
+    else void syncFromServer();
+  });
   return true;
 };
 
@@ -130,6 +158,9 @@ export const sellItem = (uid: string) => {
   update({
     items: state.items.filter((entry) => entry.uid !== uid),
     balance: state.balance + item.price,
+  });
+  void serverCredit(item.price).then((res) => {
+    if (res) update({ balance: res.balance });
   });
   return true;
 };

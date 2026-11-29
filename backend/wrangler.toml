@@ -1,0 +1,15 @@
+﻿name = "giftstar-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+CHANNEL_ID = "-1006058276758"
+ADMIN_ID = "8810633965"
+WEBAPP_URL = "https://a21312732-star.github.io/giftapp-client/?v=26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "giftstar"
+database_id = "fd569745-9c0a-479b-8ee7-ef5ffc6e295e"
+
+

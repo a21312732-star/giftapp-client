@@ -2,7 +2,8 @@ import React, { useMemo, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import constant from "@/constants";
-import { addStars, usePlayer } from "@/lib/demo/player";
+import { addStars, usePlayer, syncFromServer } from "@/lib/demo/player";
+import { createTopup, openInvoice } from "@/lib/serverApi";
 import { useNavigate } from "react-router-dom";
 
 const TopUp: React.FC = () => {
@@ -22,8 +23,22 @@ const TopUp: React.FC = () => {
       setNotice("Укажи сумму больше нуля");
       return;
     }
-    addStars(amount);
-    setNotice(`Баланс пополнен на ${amount} ★`);
+    void (async () => {
+      const res = await createTopup(amount);
+      if (res?.invoice) {
+        openInvoice(res.invoice, (status) => {
+          if (status === "paid") {
+            void syncFromServer();
+            setNotice(`Баланс пополнен на ${amount} ★`);
+          } else {
+            setNotice("Оплата не завершена");
+          }
+        });
+        return;
+      }
+      addStars(amount);
+      setNotice(`Баланс пополнен на ${amount} ★`);
+    })();
   };
 
   return (

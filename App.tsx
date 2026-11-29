@@ -6,6 +6,7 @@ import { useApi } from "./components/hooks/useApi";
 import useTelegramPlatform from "./components/hooks/useTelegramPlatform";
 import { i18nPromise } from "./i18n";
 import { startVersionWatch } from "./lib/appVersion";
+import { syncFromServer } from "./lib/demo/player";
 
 const App: React.FC = () => {
   const { api, isReady } = useApi();
@@ -16,6 +17,9 @@ const App: React.FC = () => {
   }, []);
 
   useEffect(() => startVersionWatch(), []);
+  useEffect(() => {
+    void syncFromServer();
+  }, []);
 
   if (api === null) {
     return (

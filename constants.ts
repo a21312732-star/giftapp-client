@@ -8,6 +8,8 @@ const constant = {
   // The original production API is offline, so the app runs on bundled demo
   // data. Set to false once BASE_URL points to a working backend.
   DEMO_MODE: true,
+  // Cloudflare Worker API. Empty string disables server sync (pure demo).
+  API_URL: "https://giftstar-api.giftstar-api.workers.dev",
   // Public channel opened from the subscription gate.
   TELEGRAM_CHANNEL: "https://t.me/GiftsStarchannel",
   TELEGRAM_CHANNEL_ID: "-1006058276758",
