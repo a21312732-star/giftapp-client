@@ -47,4 +47,3 @@ export const markPromoUsed = (slug: string) => {
   }
 };
 
-export const PROMO_CODE = "GIFTSTAR";

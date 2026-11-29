@@ -1287,3 +1287,19 @@
   color: #bfe9ff;
   margin-bottom: 0.6rem;
 }
+
+
+.resultStatus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.6rem;
+  border-radius: 0.7rem;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+  color: #bfe9ff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+}

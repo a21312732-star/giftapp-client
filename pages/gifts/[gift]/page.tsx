@@ -503,6 +503,15 @@ const SingleGift: React.FC = () => {
         </div>
 
         {showResult && !spinning ? (
+          wonItems.length === 0 && (giftData.unlock || giftData.daily) ? (
+            <div className={styles.resultStatus}>
+              {cooldownHours > 0 && cooldownMs > 0
+                ? `Следующее открытие через ${formatCooldown(cooldownMs)}`
+                : promoUsed
+                ? "Промокод использован"
+                : "Готово"}
+            </div>
+          ) : (
           <div className={styles.resultBar}>
             <div className={styles.resultList}>
               {wonItems.map((gift) => (
@@ -538,7 +547,9 @@ const SingleGift: React.FC = () => {
               ))}
             </div>
             <div className={styles.resultButtons}>
-              {wonItems.some((gift) => !isItemLocked(gift)) && (
+              {!giftData.unlock &&
+                !giftData.daily &&
+                wonItems.some((gift) => !isItemLocked(gift)) && (
                 <button
                   className={styles.sellAllButton}
                   type="button"
@@ -565,6 +576,7 @@ const SingleGift: React.FC = () => {
               )}
             </div>
           </div>
+          )
         ) : (
           <button
             className={styles.spinButton}
