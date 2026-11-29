@@ -521,6 +521,18 @@ const SingleGift: React.FC = () => {
           </>
         )}
 
+        <div className={styles.sectionTitle}>Что может выпасть</div>
+        <div className={styles.poolGrid}>
+          {[...casePool]
+            .sort((a, b) => b.price - a.price)
+            .map((gift) => (
+              <div className={styles.poolCard} key={gift.id}>
+                <GiftThumb gift={gift} size="2.2rem" />
+                <span className={styles.poolName}>{gift.name}</span>
+                <span className={styles.poolPrice}>★ {gift.price}</span>
+              </div>
+            ))}
+        </div>
       </div>
 
       {gate && (

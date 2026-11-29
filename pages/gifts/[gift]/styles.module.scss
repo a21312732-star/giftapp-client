@@ -827,9 +827,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.4rem;
-  max-height: 20rem;
-  overflow-y: auto;
-  padding-right: 0.15rem;
 }
 
 .poolCard {
