@@ -3,7 +3,7 @@ import styles from "./styles.module.scss";
 import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
 import {
@@ -31,6 +31,19 @@ const GiftThumb: React.FC<{ gift: Item; size: string }> = ({ gift, size }) =>
     <span>🎁</span>
   );
 
+// Old bookmarks/links from the previous catalog.
+const LEGACY_SLUGS: Record<string, string> = {
+  "farm-case": "kakashki",
+  "flex-case": "meloch",
+  "fresh-case": "vice-city",
+  "regular-case": "nuar",
+  "elite-case": "babakh",
+  "pride-case": "chernaya-pyatnitsa",
+  "vision-case": "ulybki",
+  "star-case": "emodzi",
+  "rgb-castle-case": "cirk",
+};
+
 const SingleGift: React.FC = () => {
   const { giftData, isLoading } = useLoadGift();
   const [count, setCount] = useState(1);
@@ -47,6 +60,7 @@ const SingleGift: React.FC = () => {
   const [showResult, setShowResult] = useState(false);
   const [notice, setNotice] = useState("");
   const [gate, setGate] = useState<null | "subscribe" | "promo">(null);
+  const [heroBroken, setHeroBroken] = useState(false);
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState("");
   const [, setUnlockTick] = useState(0);
@@ -55,6 +69,13 @@ const SingleGift: React.FC = () => {
   const rowRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
+  const { gift: giftSlug } = useParams<{ gift: string }>();
+
+  useEffect(() => {
+    if (giftSlug && LEGACY_SLUGS[giftSlug]) {
+      navigate(`/gifts/${LEGACY_SLUGS[giftSlug]}`, { replace: true });
+    }
+  }, [giftSlug, navigate]);
 
   useLoadPage();
 
@@ -269,11 +290,16 @@ const SingleGift: React.FC = () => {
 
         {!started ? (
           <div className={styles.heroCase}>
-            <img
-              className={styles.heroImg}
-              src={giftData.caseImage}
-              alt={giftData.name}
-            />
+            {giftData.caseImage && !heroBroken ? (
+              <img
+                className={styles.heroImg}
+                src={giftData.caseImage}
+                alt={giftData.name}
+                onError={() => setHeroBroken(true)}
+              />
+            ) : (
+              <div className={styles.heroFallback}>🎁</div>
+            )}
             <h1 className={styles.heroTitle}>{giftData.name}</h1>
             {giftData.unlock && (
               <span className={styles.unlockBadge}>

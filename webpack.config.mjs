@@ -9,9 +9,21 @@ import loaderUtils from "loader-utils";
 // import { BundleAnalyzerPlugin } from "webpack-bundle-analyzer";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
 import ESLintWebpackPlugin from "eslint-webpack-plugin";
+import { execSync } from "child_process";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+const appVersion =
+  process.env.APP_VERSION ||
+  (() => {
+    try {
+      return execSync("git rev-parse --short HEAD").toString().trim();
+    } catch {
+      return String(Date.now());
+    }
+  })();
+
 export default (env = {}, argv = {}) => {
   const isDevelopment = argv.mode === "development";
   // Base path of the deployed app. Set PUBLIC_PATH=/repo-name/ for GitHub Pages
@@ -160,12 +172,14 @@ export default (env = {}, argv = {}) => {
     plugins: [
       new HtmlWebpackPlugin({
         template: "./index.html",
+        appVersion,
       }),
       new Webpack.ProvidePlugin({
         React: "react",
       }),
       new Webpack.DefinePlugin({
         "process.env.PUBLIC_URL": JSON.stringify(publicPath),
+        "process.env.APP_VERSION": JSON.stringify(appVersion),
       }),
       new MiniCssExtractPlugin({
         filename: "style.css",

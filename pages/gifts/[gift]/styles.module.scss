@@ -1003,3 +1003,17 @@
   font-weight: 800;
   box-shadow: 0 8px 22px rgba(47, 140, 240, 0.4);
 }
+
+
+.heroFallback {
+  width: 11rem;
+  height: 11rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.25rem;
+  background: radial-gradient(circle at 50% 35%, rgba(127, 212, 255, 0.18), rgba(11, 22, 34, 0.9));
+  border: 1px solid rgba(127, 212, 255, 0.18);
+  font-size: 4rem;
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.45));
+}

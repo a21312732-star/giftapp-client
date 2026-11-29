@@ -5,6 +5,7 @@ import AppProviders from "./components/providers";
 import { useApi } from "./components/hooks/useApi";
 import useTelegramPlatform from "./components/hooks/useTelegramPlatform";
 import { i18nPromise } from "./i18n";
+import { startVersionWatch } from "./lib/appVersion";
 
 const App: React.FC = () => {
   const { api, isReady } = useApi();
@@ -13,6 +14,8 @@ const App: React.FC = () => {
   useEffect(() => {
     i18nPromise.then(() => setI18nReady(true));
   }, []);
+
+  useEffect(() => startVersionWatch(), []);
 
   if (api === null) {
     return (
