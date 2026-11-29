@@ -1,31 +1,30 @@
 import { PlatformSpecificColors, ThemeColors } from "./types";
 
-// Palette matched to the Easy Gift reference design (dark blue-grey surfaces,
-// bright blue accents, green/purple/orange highlights).
+// Winter palette: deep night-blue surfaces with icy accents.
 export const darkColors: ThemeColors & PlatformSpecificColors = {
-  hint: "#8a97a7",
-  headerBg: "#14181e",
-  secondaryBg: "#1b2027",
-  bottomBarBg: "#171c22",
-  text: "#eef2f6",
-  separator: "#2a323d",
+  hint: "#8fb3cc",
+  headerBg: "#0b1622",
+  secondaryBg: "#101f2e",
+  bottomBarBg: "#0e1c2a",
+  text: "#eaf6ff",
+  separator: "#23384a",
   buttonText: "#ffffff",
-  link: "#4aa3ff",
-  accent: "#4aa3ff",
-  sectionBg: "#1b2027",
-  destructive: "#ef4444",
-  bg: "#14181e",
+  link: "#7fd4ff",
+  accent: "#7fd4ff",
+  sectionBg: "#152838",
+  destructive: "#ef6b6b",
+  bg: "#0b1622",
   button: "#2f8cf0",
-  subtitle: "#8a97a7",
-  sectionHeader: "#9aa7b6",
+  subtitle: "#8fb3cc",
+  sectionHeader: "#9fc4dc",
 
-  tabbarBg: "#171c22",
-  mainBg: "#14181e",
-  modalBg: "#1b2027",
-  tilesBg: "#1c232b",
-  tableBg: "#1b2027",
-  sectionSeparatorBg: "#14181e",
-  searchBg: "#1d242d",
+  tabbarBg: "#0e1c2a",
+  mainBg: "#0b1622",
+  modalBg: "#101f2e",
+  tilesBg: "#152838",
+  tableBg: "#101f2e",
+  sectionSeparatorBg: "#0b1622",
+  searchBg: "#132534",
 };
 
 export const lightColors: ThemeColors & PlatformSpecificColors = {

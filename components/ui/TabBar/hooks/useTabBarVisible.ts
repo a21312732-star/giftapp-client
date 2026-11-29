@@ -7,7 +7,7 @@ export const useTabBarVisible = () => {
 
   useEffect(() => {
     setIsVisible(
-      ["store", "gifts", "tasks"].includes(
+      ["store", "gifts", "tasks", "crash"].includes(
         currentPath.replace("/", "")
       ) || currentPath.startsWith("profile")
     );

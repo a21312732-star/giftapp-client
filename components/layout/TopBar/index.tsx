@@ -31,7 +31,9 @@ export const TopBar: React.FC = () => {
   return (
     <div className={styles.topBar}>
       <div className={styles.brand}>
-        <span className={styles.logo}>Gifter</span>
+        <span className={styles.logo}>
+          <span className={styles.snowflake}>❄</span> Gifter
+        </span>
         <span className={styles.online}>
           <span className={styles.onlineDot} />
           2 899

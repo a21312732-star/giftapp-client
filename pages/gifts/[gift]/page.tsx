@@ -4,7 +4,7 @@ import { useLoadGift } from "./hooks/useLoadGift";
 import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
-import { poolFor, prizes as allPrizes, starPrizes } from "@/lib/demo/prizes";
+import { poolFor } from "@/lib/demo/prizes";
 import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
 
 interface Item {
@@ -56,7 +56,7 @@ const SingleGift: React.FC = () => {
     []
   );
 
-  const prizes = useMemo<Item[]>(() => {
+  const casePool = useMemo<Item[]>(() => {
     if (!giftData) return [];
     const pool = poolFor(giftData.slug);
     return pool.length ? pool : [giftData];
@@ -68,15 +68,18 @@ const SingleGift: React.FC = () => {
 
   const itemPool = useMemo(
     () =>
-      allPrizes
+      casePool
         .filter((prize) => !prize.id.startsWith("star_"))
         .sort((a, b) => a.price - b.price),
-    []
+    [casePool]
   );
 
   const starPool = useMemo(
-    () => [...starPrizes].sort((a, b) => a.price - b.price),
-    []
+    () =>
+      casePool
+        .filter((prize) => prize.id.startsWith("star_"))
+        .sort((a, b) => a.price - b.price),
+    [casePool]
   );
 
   const pickPrize = (): Item => {
@@ -95,8 +98,7 @@ const SingleGift: React.FC = () => {
   };
 
   const buildCells = (total: number) => {
-    const all = [...itemPool, ...starPool];
-    const source = all.length ? all : allPrizes.length ? allPrizes : prizes;
+    const source = casePool.length ? casePool : [giftData as Item];
     const out: Item[] = [];
     while (out.length < total) {
       const deck = [...source];
@@ -110,17 +112,17 @@ const SingleGift: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!prizes.length) return;
+    if (!casePool.length) return;
     setRows(
       Array.from({ length: Math.max(1, count) }, () => ({
         cells: buildCells(50),
         offset: 0,
       }))
     );
-  }, [prizes]);
+  }, [casePool]);
 
   const spin = () => {
-    if (!prizes.length || spinning) return;
+    if (!casePool.length || spinning) return;
 
     const cost = price * Math.max(1, count);
     if (!spendStars(cost)) {
@@ -399,7 +401,7 @@ const SingleGift: React.FC = () => {
           Что может выпасть
         </div>
         <div className={styles.poolGrid}>
-          {[...itemPool, ...starPool]
+          {[...casePool]
             .sort((a, b) => b.price - a.price)
             .map((gift) => (
               <div className={styles.poolCard} key={gift.id}>

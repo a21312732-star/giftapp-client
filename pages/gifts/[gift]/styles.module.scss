@@ -55,7 +55,7 @@
   overflow: hidden;
   border-radius: 0.7rem;
   border: 1px solid var(--theme-border);
-  background: #12161b;
+  background: #0b1622;
   aspect-ratio: 7 / 5;
   width: 100%;
 }
@@ -71,7 +71,7 @@
   overflow: hidden;
   border-radius: 0.6rem;
   border: 1px solid var(--theme-border);
-  background: #12161b;
+  background: #0b1622;
   height: 5.2rem;
 }
 
@@ -88,7 +88,7 @@
   width: 4.5rem;
   height: 4.3rem;
   border-radius: 0.45rem;
-  background: #2a323c;
+  background: #1a3247;
   border: 1px solid #36404c;
   display: flex;
   flex-direction: column;
@@ -107,7 +107,7 @@
 
 .rowCellWin {
   border: 2px solid #4aa3ff;
-  background: #26313d;
+  background: #16304a;
   box-shadow:
     0 0 10px rgba(74, 163, 255, 0.6),
     inset 0 0 8px rgba(74, 163, 255, 0.25);
@@ -162,7 +162,7 @@
   flex: 0 0 5.4rem;
   height: 5.6rem;
   border-radius: 0.55rem;
-  background: #232a33;
+  background: #152838;
   border: 1px solid #333d48;
   display: flex;
   flex-direction: column;
@@ -203,7 +203,7 @@
 .cell {
   aspect-ratio: 1;
   border-radius: 0.5rem;
-  background: #2a323c;
+  background: #1a3247;
   border: 1px solid #36404c;
   display: flex;
   flex-direction: column;
@@ -222,7 +222,7 @@
 
 .cellWin {
   border: 2px solid #4aa3ff;
-  background: #26313d;
+  background: #16304a;
   box-shadow:
     0 0 12px rgba(74, 163, 255, 0.55),
     inset 0 0 10px rgba(74, 163, 255, 0.25);
@@ -466,7 +466,7 @@
   max-width: 26rem;
   padding: 1rem 0.85rem 0.9rem;
   border-radius: 1rem;
-  background: #1b2027;
+  background: #101f2e;
   border: 1px solid var(--theme-border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
@@ -484,7 +484,7 @@
   overflow: hidden;
   border-radius: 0.6rem;
   border: 1px solid var(--theme-border);
-  background: #12161b;
+  background: #0b1622;
   padding: 0.55rem 0;
 }
 
@@ -501,12 +501,12 @@
 
 .reelViewport::before {
   left: 0;
-  background: linear-gradient(90deg, #12161b, transparent);
+  background: linear-gradient(90deg, #0b1622, transparent);
 }
 
 .reelViewport::after {
   right: 0;
-  background: linear-gradient(270deg, #12161b, transparent);
+  background: linear-gradient(270deg, #0b1622, transparent);
 }
 
 .reelTrack {
@@ -776,7 +776,10 @@
   width: 11rem;
   height: 11rem;
   object-fit: contain;
+  border-radius: 1.25rem;
   filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.45));
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 100%);
 }
 
 .heroTitle {
@@ -813,11 +816,11 @@
   height: 2.5rem;
   padding: 0 0.9rem;
   border-radius: 0.6rem;
-  background: linear-gradient(180deg, #7a5cff 0%, #5a3ce8 100%);
+  background: linear-gradient(180deg, #6fd0ff 0%, #2f8cf0 55%, #1d63b8 100%);
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
-  box-shadow: 0 8px 20px rgba(90, 60, 232, 0.35);
+  box-shadow: 0 8px 22px rgba(47, 140, 240, 0.4);
 }
 
 .poolGrid {
@@ -874,7 +877,7 @@
   max-width: 26rem;
   padding: 0.75rem;
   border-radius: 0.9rem;
-  background: #1b2027;
+  background: #101f2e;
   border: 1px solid var(--theme-border);
 }
 

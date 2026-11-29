@@ -37,7 +37,7 @@ const dailyTasks = [
   { emoji: "📅", title: "Заходи 7 дней подряд", progress: 1, total: 7 },
   { emoji: "🎁", title: "Открой 15 кейсов", progress: 0, total: 15 },
   { emoji: "🚀", title: "Сыграй в краш 10 раз", progress: 0, total: 10 },
-  { emoji: "⚔️", title: "Сыграй 5 раз в PvP", progress: 0, total: 5 },
+  { emoji: "❄️", title: "Собери 5 звёзд в Краше", progress: 0, total: 5 },
 ];
 
 const Progress: React.FC<{ value: number; total: number }> = ({
