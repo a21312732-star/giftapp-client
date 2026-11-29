@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { prizes, starPrizes } from "./prizes";
 
 export interface PlayerItem {
   uid: string;
@@ -21,6 +22,11 @@ const PRICE_FIX: Record<string, number> = {
   Champagne: 50,
 };
 
+// Asset URLs are hashed on every build, so resolve inventory images by name.
+const IMAGE_BY_NAME = new Map(
+  [...prizes, ...starPrizes].map((prize) => [prize.name, prize.image])
+);
+
 const load = (): PlayerState => {
   try {
     const raw = window.localStorage.getItem(KEY);
@@ -29,9 +35,11 @@ const load = (): PlayerState => {
       if (typeof parsed.balance === "number" && Array.isArray(parsed.items)) {
         return {
           ...parsed,
-          items: parsed.items.map((item) =>
-            PRICE_FIX[item.name] ? { ...item, price: PRICE_FIX[item.name] } : item
-          ),
+          items: parsed.items.map((item) => ({
+            ...item,
+            price: PRICE_FIX[item.name] ?? item.price,
+            image: IMAGE_BY_NAME.get(item.name) ?? item.image,
+          })),
         };
       }
     }

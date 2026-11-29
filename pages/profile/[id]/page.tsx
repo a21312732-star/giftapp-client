@@ -95,6 +95,9 @@ const Profile: React.FC = () => {
                       <img
                         src={item.image ?? starImg}
                         alt={item.name}
+                        onError={(event) => {
+                          event.currentTarget.style.visibility = "hidden";
+                        }}
                       />
                     ) : (
                       "🎁"
