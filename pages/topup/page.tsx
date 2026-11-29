@@ -27,12 +27,19 @@ const TopUp: React.FC = () => {
       const res = await createTopup(amount);
       if (res?.invoice) {
         openInvoice(res.invoice, (status) => {
-          if (status === "paid") {
-            void syncFromServer();
-            setNotice(`Баланс пополнен на ${amount} ★`);
-          } else {
+          if (status !== "paid") {
             setNotice("Оплата не завершена");
+            return;
           }
+          setNotice("Оплата прошла, зачисляем звёзды…");
+          void (async () => {
+            for (let attempt = 0; attempt < 8; attempt += 1) {
+              const ok = await syncFromServer();
+              if (ok) await new Promise((resolve) => setTimeout(resolve, 600));
+              else await new Promise((resolve) => setTimeout(resolve, 900));
+            }
+            setNotice(`Баланс пополнен на ${amount} ★`);
+          })();
         });
         return;
       }
