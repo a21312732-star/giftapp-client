@@ -1,6 +1,6 @@
 import { usePreloader } from "..";
 import styles from "./styles.module.scss";
-import logoIcon from "@/assets/logo-giftstar.svg";
+import logoIcon from "@/assets/brand/giftstar-logo-exact-512.png";
 
 export const LoadingScreen = () => {
   const { progress } = usePreloader();

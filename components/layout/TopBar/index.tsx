@@ -6,7 +6,7 @@ import { fetchMe } from "@/lib/fetch/user";
 import { User } from "@/types/types";
 import { usePlayer } from "@/lib/demo/player";
 import { useNavigate } from "react-router-dom";
-import logoIcon from "@/assets/logo-giftstar.svg";
+import logoIcon from "@/assets/brand/giftstar-logo-exact-512.png";
 
 /**
  * RubUP-style top bar: brand + online counter on the left,
