@@ -46,7 +46,7 @@ const mainKeyboard = {
     [{ text: "Открыть GiftStar", web_app: { url: WEBAPP_URL } }],
     [
       { text: "Мой ID", callback_data: "my_id" },
-      { text: "Поддержка", url: "https://t.me/giftstar_support" },
+      { text: "Поддержка", url: "https://t.me/GiftStar_manager" },
     ],
   ],
 };

@@ -12,7 +12,7 @@ const constant = {
   TELEGRAM_CHANNEL: "https://t.me/giftstar_news",
   TELEGRAM_CHAT: "https://t.me/giftstar_chat",
   // Support account for gift withdrawals.
-  SUPPORT_USERNAME: "@giftstar_support",
+  SUPPORT_USERNAME: "@GiftStar_manager",
   BOT_USERNAME: "testludkabot",
   TOPUP_PRESETS: [5, 10, 50, 100, 500, 1000],
   FREE_CASE_COOLDOWN_HOURS: 48,
