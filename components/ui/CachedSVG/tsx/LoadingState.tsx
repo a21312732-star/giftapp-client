@@ -1,1 +1,1 @@
-export const LoadingState: React.FC = () => <span>Loading...</span>;
+export const LoadingState: React.FC = () => <span>Загрузка...</span>;

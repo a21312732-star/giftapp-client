@@ -44,9 +44,9 @@
 }
 
 .panel {
-  background: var(--theme-tiles-bg);
-  border: 1px solid var(--theme-border);
-  border-radius: 0.75rem;
+  background: #242b33;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.8rem;
   overflow: hidden;
 }
 
@@ -62,25 +62,14 @@
   }
 }
 
-.rowIcon,
-.rowIconGold,
-.rowIconGreen {
-  width: 2.1rem;
-  height: 2.1rem;
+.rowIcon {
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
   flex: 0 0 auto;
-}
-
-.rowIconGold {
-  background: rgba(242, 163, 60, 0.16);
-}
-
-.rowIconGreen {
-  background: rgba(55, 178, 77, 0.16);
 }
 
 .rowBody {
@@ -91,8 +80,8 @@
   min-width: 0;
 
   strong {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: 0.76rem;
+    font-weight: 700;
     color: var(--theme-text);
   }
 
@@ -121,11 +110,12 @@
 .rewardDone {
   flex: 0 0 auto;
   font-size: 0.625rem;
-  font-weight: 600;
-  color: #f2c94c;
-  background: rgba(242, 201, 76, 0.1);
-  border-radius: 0.4rem;
-  padding: 0.2rem 0.4rem;
+  font-weight: 700;
+  color: #dcecff;
+  background: rgba(47, 140, 240, 0.16);
+  border: 1px solid rgba(127, 212, 255, 0.22);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.45rem;
   white-space: nowrap;
 }
 

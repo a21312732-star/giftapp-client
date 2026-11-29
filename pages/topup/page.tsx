@@ -20,7 +20,7 @@ const TopUp: React.FC = () => {
 
   const submit = () => {
     if (!Number.isFinite(amount) || amount < 1) {
-      setNotice("Введите сумму больше 0");
+      setNotice("Укажи сумму больше нуля");
       return;
     }
     WebApp.showConfirm(
@@ -76,7 +76,7 @@ const TopUp: React.FC = () => {
           className={styles.input}
           value={custom}
           inputMode="numeric"
-          placeholder="Например, 250"
+          placeholder="Своя сумма"
           onChange={(event) => {
             setCustom(event.target.value.replace(/[^\d]/g, ""));
             setNotice("");

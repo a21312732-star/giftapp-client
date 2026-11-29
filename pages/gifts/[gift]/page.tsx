@@ -41,7 +41,18 @@ const GiftThumb: React.FC<{ gift: Item; size: string }> = ({ gift, size }) =>
       style={{ width: size, height: size, objectFit: "contain" }}
     />
   ) : (
-    <span>🎁</span>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="#8fb3cc"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="8" width="18" height="13" rx="2" />
+      <path d="M3 12h18M12 8v13" />
+    </svg>
   );
 
 // Old bookmarks/links from the previous catalog.
@@ -308,7 +319,7 @@ const SingleGift: React.FC = () => {
   if (isLoading) {
     return (
       <div className={styles.container}>
-        <div className={styles.loadingState}>Loading...</div>
+        <div className={styles.loadingState}>Загрузка...</div>
       </div>
     );
   }
@@ -316,7 +327,7 @@ const SingleGift: React.FC = () => {
   if (!giftData) {
     return (
       <div className={styles.container}>
-        <div className={styles.errorState}>Gift not found</div>
+        <div className={styles.errorState}>Кейс не найден</div>
       </div>
     );
   }
@@ -437,7 +448,7 @@ const SingleGift: React.FC = () => {
                   </div>
                   {isItemLocked(gift) ? (
                     <span className={styles.resultLocked}>
-                      🔒 {INVITES_TO_UNLOCK} друзей
+                      {INVITES_TO_UNLOCK} друзей
                     </span>
                   ) : (
                     <button
@@ -479,7 +490,7 @@ const SingleGift: React.FC = () => {
                   type="button"
                   onClick={spin}
                 >
-                  Крутить ещё раз
+                  Открыть ещё раз
                 </button>
               )}
             </div>
@@ -493,10 +504,10 @@ const SingleGift: React.FC = () => {
           >
             <span>
               {spinning
-                ? "Открываем..."
+                ? "Открываем кейс..."
                 : giftData.unlock
                 ? "Открыть бесплатно"
-                : `Испытай удачу · ★ ${price * count}`}
+                : `Открыть кейс · ★ ${price * count}`}
             </span>
             <small>
               {sold}/{totalAvailable}

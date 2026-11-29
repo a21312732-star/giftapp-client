@@ -35,7 +35,7 @@ const Profile: React.FC = () => {
     if (error.includes("404") && !userData) {
       return (
         <div className={styles.container}>
-          <div className={styles.errorBox}>No user data found</div>
+          <div className={styles.errorBox}>Профиль не найден</div>
         </div>
       );
     }
@@ -95,8 +95,8 @@ const Profile: React.FC = () => {
           </div>
           <p className={styles.inviteText}>
             {invites >= INVITES_TO_UNLOCK
-              ? "Доступ открыт — призы из кейсов за подписку можно продавать."
-              : "Пригласи 5 друзей, чтобы продавать призы из кейсов за подписку."}
+              ? "Теперь призы можно продавать."
+              : "Пригласи 5 друзей, чтобы продавать призы за подписку."}
           </p>
           {invites < INVITES_TO_UNLOCK && (
             <button
@@ -162,7 +162,7 @@ const Profile: React.FC = () => {
                   </div>
                   {isItemLocked(item) ? (
                     <span className={styles.invLocked}>
-                      🔒 {INVITES_TO_UNLOCK} друзей
+                      {INVITES_TO_UNLOCK} друзей
                     </span>
                   ) : (
                     <button
@@ -178,7 +178,7 @@ const Profile: React.FC = () => {
             </div>
           ) : (
             <div className={styles.invEmpty}>
-              Пока нет подарков — откройте кейс
+              Инвентарь пуст
             </div>
           )}
         </div>
@@ -215,13 +215,17 @@ const Profile: React.FC = () => {
                       onClick={() => setWithdrawUid(item.uid)}
                     >
                       <span className={styles.wdThumb}>
-                        {item.image ? <img src={item.image} alt={item.name} /> : "🎁"}
+                        {item.image ? (
+                          <img src={item.image} alt={item.name} />
+                        ) : (
+                          item.name.slice(0, 1).toUpperCase()
+                        )}
                       </span>
                       <span className={styles.wdInfo}>
                         <strong>{item.name}</strong>
                         <small>★ {item.price}</small>
                       </span>
-                      {locked && <span className={styles.wdLocked}>🔒 5 друзей</span>}
+                      {locked && <span className={styles.wdLocked}>5 друзей</span>}
                     </button>
                   );
                 })}

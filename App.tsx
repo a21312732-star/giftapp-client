@@ -27,7 +27,7 @@ const App: React.FC = () => {
           justifyContent: "center",
         }}
       >
-        You need to run this app in Telegram.
+        Открой приложение в Telegram.
       </div>
     );
   }
@@ -42,7 +42,7 @@ const App: React.FC = () => {
           justifyContent: "center",
         }}
       >
-        Loading...
+        Загрузка...
       </div>
     );
   }
