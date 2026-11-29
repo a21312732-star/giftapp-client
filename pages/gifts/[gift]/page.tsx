@@ -50,11 +50,7 @@ const SingleGift: React.FC = () => {
   const [fast, setFast] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [started, setStarted] = useState(false);
-  const [demoOpen, setDemoOpen] = useState(false);
-  const [demoRows, setDemoRows] = useState<Item[]>([]);
-  const [demoOffset, setDemoOffset] = useState(0);
-  const [demoWinner, setDemoWinner] = useState<Item | null>(null);
-  const [demoBusy, setDemoBusy] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
   const [rows, setRows] = useState<{ cells: Item[]; offset: number }[]>([]);
   const [wonItems, setWonItems] = useState<PlayerItem[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -207,7 +203,7 @@ const SingleGift: React.FC = () => {
     if (!casePool.length || spinning) return false;
 
     const spinCount = giftData?.unlock ? 1 : Math.max(1, count);
-    const cost = price * spinCount;
+    const cost = demoMode ? 0 : price * spinCount;
     if (cost > 0 && !spendStars(cost)) {
       setNotice("Недостаточно звёзд");
       window.setTimeout(() => setNotice(""), 2000);
@@ -246,50 +242,34 @@ const SingleGift: React.FC = () => {
       setSpinning(false);
       setShowResult(true);
       setRevealed(picked.length);
-      const created = addItems(
-        picked.map((gift) => ({
-          id: gift.id,
-          name: gift.name,
-          price: gift.price,
-          image: gift.image,
-        }))
-      );
-      setWonItems(created);
+      if (demoMode) {
+        setWonItems(
+          picked.map((gift, index) => ({
+            uid: `demo-${index}`,
+            id: gift.id,
+            name: gift.name,
+            price: gift.price,
+            image: gift.image,
+          }))
+        );
+      } else {
+        const created = addItems(
+          picked.map((gift) => ({
+            id: gift.id,
+            name: gift.name,
+            price: gift.price,
+            image: gift.image,
+          }))
+        );
+        setWonItems(created);
+      }
     }, fast ? 1800 : 3900);
     return true;
   };
 
-  const startDemo = () => {
-    setDemoOpen(true);
-    runDemo();
-  };
-
-  const runDemo = () => {
-    const winner = pickPrize();
-    const cells = buildCells(40);
-    cells[WIN_INDEX] = winner;
-    setDemoRows(cells);
-    setDemoOffset(0);
-    setDemoWinner(null);
-    setDemoBusy(true);
-
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        const width = rowRef.current?.clientWidth ?? 360;
-        const base = WIN_INDEX * (CELL + GAP) + 5 + CELL / 2 - width / 2;
-        setDemoOffset(-base);
-      });
-    });
-
-    window.setTimeout(() => {
-      setDemoBusy(false);
-      setDemoWinner(winner);
-    }, 3400);
-  };
-
   const handleOpen = () => {
     if (!giftData || spinning) return;
-    if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
+    if (!demoMode && giftData.unlock && !isCaseUnlocked(giftData.slug)) {
       setGate(giftData.unlock);
       setPromoError("");
       return;
@@ -363,18 +343,22 @@ const SingleGift: React.FC = () => {
               </span>
             )}
             <div className={styles.heroActions}>
-              <button className={styles.demoBtn} type="button" onClick={startDemo}>
-                Демо
-              </button>
-              <a className={styles.compBtn} href="#pool">
-                Состав
-              </a>
+              <label className={styles.demoToggle}>
+                <input
+                  type="checkbox"
+                  checked={demoMode}
+                  onChange={(event) => setDemoMode(event.target.checked)}
+                />
+                <span>Демо</span>
+              </label>
               <button
                 className={styles.openBtn}
                 type="button"
                 onClick={handleOpen}
               >
-                {giftData.unlock
+                {demoMode
+                  ? "Крутить демо · бесплатно"
+                  : giftData.unlock
                   ? !isCaseUnlocked(giftData.slug)
                     ? giftData.unlock === "promo"
                       ? "Ввести промокод"
@@ -430,32 +414,36 @@ const SingleGift: React.FC = () => {
                     <strong>{gift.name}</strong>
                     <small>★ {gift.price}</small>
                   </div>
-                  <button
-                    className={styles.resultSell}
-                    type="button"
-                    onClick={() => {
-                      sellItem(gift.uid);
-                      setWonItems((list) =>
-                        list.filter((entry) => entry.uid !== gift.uid)
-                      );
-                    }}
-                  >
-                    Продать
-                  </button>
+                  {!demoMode && (
+                    <button
+                      className={styles.resultSell}
+                      type="button"
+                      onClick={() => {
+                        sellItem(gift.uid);
+                        setWonItems((list) =>
+                          list.filter((entry) => entry.uid !== gift.uid)
+                        );
+                      }}
+                    >
+                      Продать
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
             <div className={styles.resultButtons}>
-              <button
-                className={styles.sellAllButton}
-                type="button"
-                onClick={() => {
-                  wonItems.forEach((gift) => sellItem(gift.uid));
-                  setWonItems([]);
-                }}
-              >
-                Продать всё
-              </button>
+              {!demoMode && (
+                <button
+                  className={styles.sellAllButton}
+                  type="button"
+                  onClick={() => {
+                    wonItems.forEach((gift) => sellItem(gift.uid));
+                    setWonItems([]);
+                  }}
+                >
+                  Продать всё
+                </button>
+              )}
               <button
                 className={styles.againButton}
                 type="button"
@@ -475,6 +463,8 @@ const SingleGift: React.FC = () => {
             <span>
               {spinning
                 ? "Открываем..."
+                : demoMode
+                ? "Крутить демо · бесплатно"
                 : giftData.unlock
                 ? "Открыть бесплатно"
                 : `Испытай удачу · ★ ${price * count}`}
@@ -490,6 +480,11 @@ const SingleGift: React.FC = () => {
         )}
 
         {notice && <div className={styles.notice}>{notice}</div>}
+        {demoMode && (
+          <div className={styles.demoHint}>
+            Демо-режим · призы не начисляются и звёзды не списываются
+          </div>
+        )}
 
         <div className={styles.controls}>
           {!giftData.unlock && (
@@ -526,77 +521,7 @@ const SingleGift: React.FC = () => {
           </>
         )}
 
-        <div id="pool" className={styles.sectionTitle}>
-          Что может выпасть
-        </div>
-        <div className={styles.poolGrid}>
-          {[...casePool]
-            .sort((a, b) => b.price - a.price)
-            .map((gift) => (
-              <div className={styles.poolCard} key={gift.id}>
-                <GiftThumb gift={gift} size="2.2rem" />
-                <span className={styles.poolName}>{gift.name}</span>
-                <span className={styles.poolPrice}>★ {gift.price}</span>
-              </div>
-            ))}
-        </div>
       </div>
-
-      {demoOpen && (
-        <div className={styles.demoOverlay} onClick={() => setDemoOpen(false)}>
-          <div
-            className={styles.demoModal}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className={styles.demoHead}>
-              <span>Демо · {giftData.name}</span>
-              <button
-                className={styles.demoClose}
-                type="button"
-                onClick={() => setDemoOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-
-            <div className={styles.rowViewport} ref={rowRef}>
-              <div
-                className={styles.rowTrack}
-                style={{
-                  transform: `translateX(${demoOffset}px)`,
-                  transitionDuration: "3.2s",
-                }}
-              >
-                {demoRows.map((gift, index) => (
-                  <div className={styles.rowCell} key={index}>
-                    <GiftThumb gift={gift} size="2.2rem" />
-                    <span>★ {gift.price}</span>
-                  </div>
-                ))}
-              </div>
-              <div className={styles.rowMarker} />
-            </div>
-
-            <div className={styles.demoBottom}>
-              <span className={styles.demoResult}>
-                {demoWinner
-                  ? `${demoWinner.name} · ★ ${demoWinner.price}`
-                  : demoBusy
-                  ? "Крутим..."
-                  : ""}
-              </span>
-              <button
-                className={styles.demoAgain}
-                type="button"
-                onClick={runDemo}
-                disabled={demoBusy}
-              >
-                Ещё раз
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {gate && (
         <div className={styles.demoOverlay} onClick={() => setGate(null)}>
