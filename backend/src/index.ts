@@ -372,6 +372,13 @@ const handlePromo = async (env: Env, body: any) => {
   });
 };
 
+
+const handleSubscriptionCheck = async (env: Env, body: any) => {
+  const { tgUser } = await authenticate(env, body.initData);
+  const subscribed = await isMember(env, env.CHANNEL_ID, tgUser.id);
+  return json({ ok: true, subscribed });
+};
+
 const handleTelegram = async (env: Env, request: Request) => {
   if (env.WEBHOOK_SECRET) {
     const secret = request.headers.get("x-telegram-bot-api-secret-token");
@@ -542,6 +549,7 @@ export default {
       if (url.pathname === "/api/tasks/check") return await handleTask(env, { ...body, initData });
       if (url.pathname === "/api/topup") return await handleTopup(env, { ...body, initData });
       if (url.pathname === "/api/promo/activate") return await handlePromo(env, { ...body, initData });
+      if (url.pathname === "/api/subscription/check") return await handleSubscriptionCheck(env, { ...body, initData });
 
       return json({ ok: false, error: "not found" }, 404);
     } catch (error: any) {

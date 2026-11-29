@@ -77,3 +77,7 @@ export const activatePromo = async (code: string) => {
     return null;
   }
 };
+
+
+export const checkSubscription = () =>
+  call<{ ok: boolean; subscribed: boolean }>("/api/subscription/check");

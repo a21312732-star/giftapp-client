@@ -7,7 +7,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
 import { shareReferral } from "@/lib/referral";
-import { activatePromo } from "@/lib/serverApi";
+import { activatePromo, checkSubscription } from "@/lib/serverApi";
 import {
   cooldownLeft,
   startCooldown,
@@ -90,6 +90,7 @@ const SingleGift: React.FC = () => {
   const [cooldownMs, setCooldownMs] = useState(0);
   const [promoUsed, setPromoUsed] = useState(false);
   const [withdrawGate, setWithdrawGate] = useState(false);
+  const [checkingSub, setCheckingSub] = useState(false);
   const [, setUnlockTick] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
@@ -368,6 +369,18 @@ const SingleGift: React.FC = () => {
 
   const confirmUnlock = async () => {
     if (!giftData) return;
+
+    if (giftData.unlock === "subscribe") {
+      setCheckingSub(true);
+      const result = await checkSubscription();
+      setCheckingSub(false);
+      if (!result?.subscribed) {
+        setPromoError("Ты ещё не подписан на канал");
+        return;
+      }
+      setPromoError("");
+    }
+
     if (giftData.unlock === "promo") {
       const result = await activatePromo(promoInput);
       if (!result?.ok) {
@@ -755,6 +768,9 @@ const SingleGift: React.FC = () => {
                     Открыть
                   </a>
                 </div>
+                {promoError && (
+                  <span className={styles.gateError}>{promoError}</span>
+                )}
               </>
             )}
 
@@ -762,8 +778,13 @@ const SingleGift: React.FC = () => {
               className={styles.gateButton}
               type="button"
               onClick={confirmUnlock}
+              disabled={checkingSub}
             >
-              {gate === "promo" ? "Открыть кейс" : "Проверить подписку"}
+              {gate === "promo"
+                ? "Открыть кейс"
+                : checkingSub
+                ? "Проверяем…"
+                : "Проверить подписку"}
             </button>
           </div>
         </div>
