@@ -7,6 +7,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
 import { shareReferral } from "@/lib/referral";
+import { activatePromo } from "@/lib/serverApi";
 import {
   cooldownLeft,
   startCooldown,
@@ -26,7 +27,6 @@ import {
   unlockCase,
   isPromoUsed,
   markPromoUsed,
-  PROMO_CODE,
 } from "@/lib/demo/unlocks";
 
 interface Item {
@@ -361,13 +361,15 @@ const SingleGift: React.FC = () => {
     if (spin()) setStarted(true);
   };
 
-  const confirmUnlock = () => {
+  const confirmUnlock = async () => {
     if (!giftData) return;
     if (giftData.unlock === "promo") {
-      if (promoInput.trim().toUpperCase() !== PROMO_CODE) {
-        setPromoError("Неверный промокод");
+      const result = await activatePromo(promoInput);
+      if (!result?.ok) {
+        setPromoError(result?.error || "Не удалось активировать промокод");
         return;
       }
+      setPromoError("");
     }
     unlockCase(giftData.slug);
     setUnlockTick((value) => value + 1);
@@ -706,8 +708,7 @@ const SingleGift: React.FC = () => {
             {gate === "promo" ? (
               <>
                 <p className={styles.gateText}>
-                  Введи промокод, чтобы открыть кейс бесплатно. Демо-код:{" "}
-                  <strong>{PROMO_CODE}</strong>
+                  Введи промокод, чтобы открыть кейс бесплатно.
                 </p>
                 <input
                   className={styles.gateInput}

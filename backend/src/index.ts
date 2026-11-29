@@ -310,6 +310,67 @@ const handleWithdrawRequest = async (
   });
 };
 
+
+const handlePromo = async (env: Env, body: any) => {
+  const { user } = await authenticate(env, body.initData);
+  const code = String(body.code || "").trim().toUpperCase();
+  if (!code) return json({ ok: false, error: "Введи промокод" }, 400);
+
+  const promo = await env.DB.prepare(
+    `SELECT code, max_uses, used, case_slug FROM promo_codes WHERE code = ? AND active = 1`
+  )
+    .bind(code)
+    .first<{ code: string; max_uses: number; used: number; case_slug: string }>();
+  if (!promo) return json({ ok: false, error: "Промокод не найден" }, 404);
+
+  const already = await env.DB.prepare(
+    `SELECT 1 FROM promo_uses WHERE code = ? AND user_id = ?`
+  )
+    .bind(code, user.id)
+    .first();
+  if (already) {
+    return json({
+      ok: true,
+      already: true,
+      caseSlug: promo.case_slug,
+      remaining: promo.max_uses - promo.used,
+    });
+  }
+
+  if (promo.used >= promo.max_uses) {
+    return json({ ok: false, error: "Промокод закончился" }, 409);
+  }
+
+  const insert = await env.DB.prepare(
+    `INSERT OR IGNORE INTO promo_uses (code, user_id, used_at) VALUES (?, ?, ?)`
+  )
+    .bind(code, user.id, Date.now())
+    .run();
+  if (!insert.meta.changes) {
+    return json({ ok: true, already: true, caseSlug: promo.case_slug });
+  }
+
+  const update = await env.DB.prepare(
+    `UPDATE promo_codes SET used = used + 1 WHERE code = ? AND used < max_uses`
+  )
+    .bind(code)
+    .run();
+  if (!update.meta.changes) {
+    await env.DB.prepare(
+      `DELETE FROM promo_uses WHERE code = ? AND user_id = ?`
+    )
+      .bind(code, user.id)
+      .run();
+    return json({ ok: false, error: "Промокод закончился" }, 409);
+  }
+
+  return json({
+    ok: true,
+    caseSlug: promo.case_slug,
+    remaining: promo.max_uses - promo.used - 1,
+  });
+};
+
 const handleTelegram = async (env: Env, request: Request) => {
   if (env.WEBHOOK_SECRET) {
     const secret = request.headers.get("x-telegram-bot-api-secret-token");
@@ -479,6 +540,7 @@ export default {
       if (url.pathname === "/api/credit") return await handleCredit(env, { ...body, initData });
       if (url.pathname === "/api/tasks/check") return await handleTask(env, { ...body, initData });
       if (url.pathname === "/api/topup") return await handleTopup(env, { ...body, initData });
+      if (url.pathname === "/api/promo/activate") return await handlePromo(env, { ...body, initData });
 
       return json({ ok: false, error: "not found" }, 404);
     } catch (error: any) {

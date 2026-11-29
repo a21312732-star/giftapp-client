@@ -54,3 +54,26 @@ export const openInvoice = (url: string, done?: (status: string) => void) => {
     window.open(url, "_blank");
   }
 };
+
+
+export const activatePromo = async (code: string) => {
+  if (!base) return null;
+  const initData = WebApp.initData || "";
+  if (!initData) return null;
+  try {
+    const res = await fetch(`${base}/api/promo/activate`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ initData, code }),
+    });
+    return (await res.json()) as {
+      ok: boolean;
+      error?: string;
+      remaining?: number;
+      already?: boolean;
+      caseSlug?: string;
+    };
+  } catch {
+    return null;
+  }
+};

@@ -38,3 +38,19 @@ CREATE TABLE IF NOT EXISTS referrals (
   inviter_id INTEGER NOT NULL,
   created_at INTEGER NOT NULL
 );
+
+
+CREATE TABLE IF NOT EXISTS promo_codes (
+  code TEXT PRIMARY KEY,
+  max_uses INTEGER NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0,
+  case_slug TEXT NOT NULL,
+  active INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS promo_uses (
+  code TEXT NOT NULL,
+  user_id INTEGER NOT NULL,
+  used_at INTEGER NOT NULL,
+  PRIMARY KEY (code, user_id)
+);
