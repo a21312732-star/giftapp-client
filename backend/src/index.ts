@@ -254,6 +254,61 @@ const handlePayment = async (env: Env, payment: any) => {
   });
 };
 
+
+const decodeName = (value: string) => {
+  try {
+    const binary = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
+    return decodeURIComponent(
+      [...binary]
+        .map((char) => `%${char.charCodeAt(0).toString(16).padStart(2, "0")}`)
+        .join("")
+    );
+  } catch {
+    return "подарок";
+  }
+};
+
+const handleWithdrawRequest = async (
+  env: Env,
+  msg: any,
+  payload: string
+) => {
+  const [, price, encoded] = payload.split("_");
+  const name = decodeName(encoded || "");
+  const requestId = `${msg.from.id}-${Date.now()}`;
+
+  await env.DB.prepare(
+    `INSERT INTO withdrawals (id, user_id, item, price, status, created_at)
+     VALUES (?, ?, ?, ?, 'pending', ?)`
+  )
+    .bind(requestId, msg.from.id, name, Number(price) || 0, Date.now())
+    .run();
+
+  await tg(env, "sendMessage", {
+    chat_id: msg.chat.id,
+    text:
+      "Заявка на вывод отправлена.\n" +
+      `Подарок: ${name}\nСумма: ★ ${price}\n\n` +
+      "Администратор подтвердит вывод, после этого с тобой свяжется поддержка.",
+  });
+
+  await tg(env, "sendMessage", {
+    chat_id: Number(env.ADMIN_ID),
+    text:
+      "Заявка на вывод\n" +
+      `Пользователь: ${msg.from.first_name || ""} @${msg.from.username || "без_username"} (ID ${msg.from.id})\n` +
+      `Подарок: ${name}\nСумма: ★ ${price}`,
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: "Подтвердить", callback_data: `withdraw:ok:${requestId}` },
+          { text: "Отклонить", callback_data: `withdraw:no:${requestId}` },
+        ],
+      ],
+    },
+  });
+};
+
 const handleTelegram = async (env: Env, request: Request) => {
   if (env.WEBHOOK_SECRET) {
     const secret = request.headers.get("x-telegram-bot-api-secret-token");
@@ -269,6 +324,11 @@ const handleTelegram = async (env: Env, request: Request) => {
     const text = String(msg.text).trim();
 
     if (text.startsWith("/start")) {
+      const payload = text.slice(6).trim();
+      if (payload.startsWith("wd_")) {
+        await handleWithdrawRequest(env, msg, payload);
+        return new Response("ok");
+      }
       const user = msg.from;
       await tg(env, "sendMessage", {
         chat_id: chatId,
