@@ -209,12 +209,53 @@ const SingleGift: React.FC = () => {
       if (found) return found;
     }
 
-    // Cheap prizes dominate the reel: the average return stays below the
-    // case price, and nothing above 3x the price can drop.
     const pool = [...itemPool].sort((a, b) => a.price - b.price);
     if (!pool.length) return giftData as Item;
-    const index = Math.floor(Math.pow(Math.random(), 6) * pool.length);
-    return pool[Math.min(pool.length - 1, index)];
+
+    // Solve exponential weights so the expected return is ~85% of the case
+    // price. Expensive NFTs stay possible, but their chance is tiny.
+    const target = giftData && giftData.price > 0 ? giftData.price * 0.85 : 200;
+    const min = pool[0].price;
+    if (target <= min) return pool[0];
+
+    const expected = (lambda: number) => {
+      let sumW = 0;
+      let sumP = 0;
+      for (const prize of pool) {
+        const w = Math.exp(-lambda * (prize.price - min));
+        sumW += w;
+        sumP += w * prize.price;
+      }
+      return sumP / sumW;
+    };
+
+    let lambda = 0;
+    if (expected(0) > target) {
+      let hi = 1;
+      let guard = 0;
+      while (expected(hi) > target && guard < 40) {
+        hi *= 2;
+        guard += 1;
+      }
+      let lo = 0;
+      for (let step = 0; step < 40; step += 1) {
+        const mid = (lo + hi) / 2;
+        if (expected(mid) > target) lo = mid;
+        else hi = mid;
+      }
+      lambda = hi;
+    }
+
+    const weights = pool.map((prize) =>
+      Math.exp(-lambda * (prize.price - min))
+    );
+    const total = weights.reduce((sum, weight) => sum + weight, 0);
+    let roll = Math.random() * total;
+    for (let index = 0; index < pool.length; index += 1) {
+      roll -= weights[index];
+      if (roll <= 0) return pool[index];
+    }
+    return pool[0];
   };
 
   const buildCells = (total: number) => {
