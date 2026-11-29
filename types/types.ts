@@ -22,6 +22,8 @@ export interface Gift {
   caseImage?: string;
   maxPrize?: number;
   unlock?: "subscribe" | "promo";
+  daily?: boolean;
+  cooldownHours?: number;
 }
 
 export interface User {

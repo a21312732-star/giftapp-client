@@ -86,8 +86,12 @@ const SingleGift: React.FC = () => {
     }
   }, [giftSlug, navigate]);
 
+  const cooldownHours =
+    giftData?.cooldownHours ??
+    (giftData?.unlock === "subscribe" ? constant.FREE_CASE_COOLDOWN_HOURS : 0);
+
   useEffect(() => {
-    if (giftData?.unlock !== "subscribe") {
+    if (!giftData || !cooldownHours) {
       setCooldownMs(0);
       return;
     }
@@ -95,7 +99,7 @@ const SingleGift: React.FC = () => {
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
-  }, [giftData]);
+  }, [giftData, cooldownHours]);
 
   useLoadPage();
 
@@ -174,6 +178,13 @@ const SingleGift: React.FC = () => {
   );
 
   const pickPrize = (): Item => {
+    if (giftData?.daily) {
+      const roll = Math.random() * 100;
+      const value = roll < 90 ? 2 : roll < 99 ? 3 : roll < 99.99 ? 4 : 100;
+      const found = itemPool.find((prize) => prize.price === value);
+      if (found) return found;
+    }
+
     // Cheap prizes dominate the reel: the average return stays below the
     // case price, and nothing above 3x the price can drop.
     const pool = [...itemPool].sort((a, b) => a.price - b.price);
@@ -209,7 +220,8 @@ const SingleGift: React.FC = () => {
   const spin = () => {
     if (!casePool.length || spinning) return false;
 
-    const spinCount = giftData?.unlock ? 1 : Math.max(1, count);
+    const spinCount =
+      giftData?.unlock || giftData?.daily ? 1 : Math.max(1, count);
     const cost = price * spinCount;
     if (cost > 0 && !spendStars(cost)) {
       setNotice("Недостаточно звёзд");
@@ -218,9 +230,9 @@ const SingleGift: React.FC = () => {
     }
     setNotice("");
 
-    if (giftData?.unlock === "subscribe") {
-      startCooldown(giftData.slug, constant.FREE_CASE_COOLDOWN_HOURS);
-      setCooldownMs(constant.FREE_CASE_COOLDOWN_HOURS * 60 * 60 * 1000);
+    if (giftData && cooldownHours > 0) {
+      startCooldown(giftData.slug, cooldownHours);
+      setCooldownMs(cooldownHours * 60 * 60 * 1000);
     }
 
     const picked = Array.from({ length: spinCount }, pickPrize);
@@ -270,7 +282,7 @@ const SingleGift: React.FC = () => {
 
   const handleOpen = () => {
     if (!giftData || spinning) return;
-    if (giftData.unlock === "subscribe" && cooldownMs > 0) return;
+    if (cooldownHours > 0 && cooldownMs > 0) return;
     if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
       setGate(giftData.unlock);
       setPromoError("");
@@ -349,9 +361,9 @@ const SingleGift: React.FC = () => {
                 className={styles.openBtn}
                 type="button"
                 onClick={handleOpen}
-                disabled={giftData.unlock === "subscribe" && cooldownMs > 0}
+                disabled={cooldownHours > 0 && cooldownMs > 0}
               >
-                {giftData.unlock === "subscribe" && cooldownMs > 0
+                {cooldownHours > 0 && cooldownMs > 0
                   ? `Открыть через ${formatCooldown(cooldownMs)}`
                   : giftData.unlock
                   ? !isCaseUnlocked(giftData.slug)
@@ -362,7 +374,7 @@ const SingleGift: React.FC = () => {
                   : `Открыть за ${giftData.price * count} ★`}
               </button>
             </div>
-            {!giftData.unlock && (
+            {!giftData.unlock && !giftData.daily && (
               <div className={styles.heroCounts}>
                 {[1, 2, 3, 4, 5].map((value) => (
                   <button
@@ -461,7 +473,7 @@ const SingleGift: React.FC = () => {
                   Продать всё
                 </button>
               )}
-              {giftData.unlock !== "subscribe" && (
+              {cooldownHours === 0 && (
                 <button
                   className={styles.againButton}
                   type="button"
@@ -499,7 +511,7 @@ const SingleGift: React.FC = () => {
         {notice && <div className={styles.notice}>{notice}</div>}
 
         <div className={styles.controls}>
-          {!giftData.unlock && (
+          {!giftData.unlock && !giftData.daily && (
             <div className={styles.counts}>
               {[1, 2, 3, 4, 5].map((value) => (
               <button

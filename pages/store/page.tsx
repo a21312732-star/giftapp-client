@@ -36,6 +36,7 @@ const App: React.FC = () => {
     [cardsData]
   );
 
+  const daily = cardsData.filter((gift) => gift.daily);
   const free = cardsData.filter((gift) => gift.unlock === "subscribe");
   const promo = cardsData.filter((gift) => gift.unlock === "promo");
 
@@ -56,7 +57,7 @@ const App: React.FC = () => {
       <div className={styles.content}>
         <TopBar />
 
-        {renderGrid([...promo, ...free, ...paid])}
+        {renderGrid([...promo, ...daily, ...free, ...paid])}
 
         {cardsData.length === 0 &&
           Array.from({ length: 9 }).map((_, index) => (

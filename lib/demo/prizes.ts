@@ -23,6 +23,8 @@ const FREE_CASE_LIMIT = 800;
 export const poolFor = (slug: string): Prize[] => {
   const item = casesData.find((entry) => entry.slug === slug);
   if (!item) return [];
+  // Daily case uses its own fixed 2/3/4/100 star table.
+  if (item.daily) return item.prizes;
   const limit =
     item.price > 0 ? item.price * MAX_WIN_MULTIPLIER : FREE_CASE_LIMIT;
   const allowed = item.prizes.filter((prize) => prize.price <= limit);

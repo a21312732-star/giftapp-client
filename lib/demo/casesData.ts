@@ -15,6 +15,8 @@ export interface CaseDef {
   price: number;
   cover: string;
   unlock?: "subscribe" | "promo";
+  daily?: boolean;
+  cooldownHours?: number;
   prizes: CasePrize[];
 }
 
@@ -24,6 +26,8 @@ interface CaseSeed {
   price: number;
   coverKey: string;
   unlock: null | "subscribe" | "promo";
+  daily?: boolean;
+  cooldownHours?: number;
   prizes: Array<{ file: string; name: string; price: number; chance: number }>;
 }
 
@@ -315,6 +319,21 @@ const seeds: CaseSeed[] = [
     ],
   },
   {
+    slug: "daily-case",
+    name: "Ежедневный кейс",
+    price: 1,
+    coverKey: "star-case",
+    unlock: null,
+    daily: true,
+    cooldownHours: 24,
+    prizes: [
+      { file: "star_2", name: "2 звезды", price: 2, chance: 90 },
+      { file: "star_3", name: "3 звезды", price: 3, chance: 9 },
+      { file: "star_4", name: "4 звезды", price: 4, chance: 0.99 },
+      { file: "star_100", name: "100 звёзд", price: 100, chance: 0.01 },
+    ],
+  },
+  {
     slug: "subscriber-case",
     name: "Снежный бонус",
     price: 0,
@@ -387,6 +406,8 @@ export const casesData: CaseDef[] = seeds.map((seed) => ({
   price: seed.price,
   cover: coverCtx(`./${seed.coverKey}.webp`) as string,
   unlock: seed.unlock ?? undefined,
+  daily: seed.daily ?? false,
+  cooldownHours: seed.cooldownHours ?? undefined,
   prizes: seed.prizes.map((prize) => ({
     id: prize.file,
     name: prize.name,
