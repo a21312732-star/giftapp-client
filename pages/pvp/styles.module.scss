@@ -267,3 +267,35 @@
   text-align: center;
   border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
+
+
+.wheel {
+  animation: wheelSpin 7s linear infinite;
+}
+
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.winnerBanner {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.55rem;
+  background: rgba(55, 178, 77, 0.16);
+  border: 1px solid rgba(55, 178, 77, 0.4);
+  color: #6ee08a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.emptyPlayers {
+  padding: 1.2rem 0.75rem;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--theme-subtitle);
+}

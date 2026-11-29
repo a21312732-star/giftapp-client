@@ -1,41 +1,25 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import { usePlayer, spendStars } from "@/lib/demo/player";
-
-const players = [
-  { id: 1, name: "ароса", bet: 1, chance: 33, color: "#f2547d" },
-  { id: 2, name: "@holy", bet: 1, chance: 33, color: "#4a9df2" },
-  { id: 3, name: "@milky", bet: 1, chance: 34, color: "#f2a33c" },
-];
+import { usePvpGame, joinPvp } from "@/lib/demo/pvpStore";
 
 const PvP: React.FC = () => {
-  const [seconds, setSeconds] = useState(11);
-  const [rotation, setRotation] = useState(0);
-  const [bet, setBet] = useState(1);
-  const [joined, setJoined] = useState(false);
   const { balance } = usePlayer();
+  const { phase, countdown, participants, winner } = usePvpGame();
+  const [bet, setBet] = useState(1);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setSeconds((value) => (value <= 1 ? 15 : value - 1));
-    }, 1000);
-    const spin = window.setInterval(() => {
-      setRotation((value) => value + 1.5);
-    }, 40);
-    return () => {
-      window.clearInterval(timer);
-      window.clearInterval(spin);
-    };
-  }, []);
+  const joined = participants.some((player) => player.id === "me");
+  const bank = participants.reduce((sum, player) => sum + player.bet, 0);
+  const online = participants.length > 0;
 
   const join = () => {
     if (joined) return;
     if (!spendStars(bet)) return;
-    setJoined(true);
+    joinPvp({ id: "me", name: "Вы", bet });
   };
 
-  const bank = players.reduce((sum, player) => sum + player.bet, 0) + (joined ? bet : 0);
+  const total = bank || 1;
 
   return (
     <div id="container" className={styles.container}>
@@ -44,18 +28,26 @@ const PvP: React.FC = () => {
 
         <div className={styles.bankRow}>
           <span className={styles.bankPill}>БАНК ★ {bank}</span>
-          <span className={styles.playersPill}>{players.length + (joined ? 1 : 0)} игроков</span>
+          <span className={styles.playersPill}>
+            {online ? `Онлайн: ${participants.length}` : "Нет игроков онлайн"}
+          </span>
         </div>
 
         <div className={styles.wheelWrap}>
           <div className={styles.wheelGlow} />
-          <div className={styles.wheel} style={{ transform: `rotate(${rotation}deg)` }} />
+          <div className={styles.wheel} />
           <div className={styles.wheelCenter}>
-            <strong>{seconds}</strong>
-            <span>до старта</span>
+            <strong>{online ? countdown : "—"}</strong>
+            <span>{online ? "до старта" : "ожидание"}</span>
           </div>
           <div className={styles.pointer}>▼</div>
         </div>
+
+        {winner && (
+          <div className={styles.winnerBanner}>
+            Победил {winner.name} · +{winner.amount} ★
+          </div>
+        )}
 
         <div className={styles.betPanel}>
           <div className={styles.betRow}>
@@ -77,12 +69,21 @@ const PvP: React.FC = () => {
 
         <div className={styles.playersBlock}>
           <div className={styles.playersHead}>
-            <span>1 игроков</span>
-            <span className={styles.hash}>ROLL #9336091</span>
+            <span>{participants.length} игроков</span>
+            <span className={styles.hash}>
+              {phase === "spinning" ? "Раунд идёт" : "ROLL #9336091"}
+            </span>
           </div>
-          {[{ id: 0, name: "Вы", bet: joined ? bet : 0, chance: joined ? 34 : 0, color: "#37b24d" }, ...players].map((player) => (
+
+          {participants.length === 0 && (
+            <div className={styles.emptyPlayers}>
+              Пока никого нет онлайн — сделайте ставку, чтобы начать раунд
+            </div>
+          )}
+
+          {participants.map((player) => (
             <div className={styles.player} key={player.id}>
-              <span className={styles.avatar} style={{ background: `${player.color}33`, color: player.color }}>
+              <span className={styles.avatar} style={{ background: "#37b24d33", color: "#37b24d" }}>
                 {player.name.slice(0, 2).toUpperCase()}
               </span>
               <div className={styles.playerInfo}>
@@ -90,16 +91,20 @@ const PvP: React.FC = () => {
                 <small>{player.bet} ★</small>
               </div>
               <div className={styles.chance}>
-                <span>{player.chance}%</span>
+                <span>{Math.round((player.bet / total) * 100)}%</span>
                 <div className={styles.chanceBar}>
                   <div
                     className={styles.chanceFill}
-                    style={{ width: `${player.chance}%`, background: player.color }}
+                    style={{
+                      width: `${Math.round((player.bet / total) * 100)}%`,
+                      background: "#37b24d",
+                    }}
                   />
                 </div>
               </div>
             </div>
           ))}
+
           <div className={styles.fair}>🔒 Честная игра · Hash 363056…1966e</div>
         </div>
       </div>

@@ -1,83 +1,17 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import { usePlayer, addStars, spendStars } from "@/lib/demo/player";
-
-interface Player {
-  id: number;
-  name: string;
-  bet: number;
-  multiplier?: number;
-}
-
-const initialPlayers: Player[] = [
-  { id: 1, name: "@holy", bet: 100 },
-  { id: 2, name: "@raccoon", bet: 250, multiplier: 1.51 },
-  { id: 3, name: "@milky", bet: 50 },
-  { id: 4, name: "@stonk", bet: 1000, multiplier: 2.04 },
-];
-
-type Phase = "betting" | "running";
+import { useCrashGame } from "@/lib/demo/crashStore";
 
 const Crash: React.FC = () => {
   const { balance } = usePlayer();
-  const [phase, setPhase] = useState<Phase>("betting");
-  const [multiplier, setMultiplier] = useState(1);
-  const [countdown, setCountdown] = useState(10);
-  const [history, setHistory] = useState<number[]>([
-    1.67, 2.6, 1.1, 2.33, 2.6, 3.9, 1.9, 2.3, 1.06, 1.14, 1.59, 1.83,
-  ]);
-  const [samples, setSamples] = useState<number[]>([1]);
+  const { phase, multiplier, countdown, samples, history } = useCrashGame();
   const [bet, setBet] = useState(100);
   const [activeBet, setActiveBet] = useState<number | null>(null);
-  const crashAt = useRef(1.6);
 
-  const startRound = () => {
-    crashAt.current = Number((1 + Math.pow(Math.random(), 2.3) * 4).toFixed(2));
-    setMultiplier(1);
-    setSamples([1]);
-    setPhase("running");
-  };
-
-  // betting window between rounds
   useEffect(() => {
-    if (phase !== "betting") return;
-
-    const id = window.setInterval(() => {
-      setCountdown((value) => {
-        if (value <= 1) {
-          window.clearInterval(id);
-          startRound();
-          return 0;
-        }
-        return value - 1;
-      });
-    }, 1000);
-
-    return () => window.clearInterval(id);
-  }, [phase]);
-
-  // running round
-  useEffect(() => {
-    if (phase !== "running") return;
-
-    const id = window.setInterval(() => {
-      setMultiplier((prev) => {
-        const next = Number((prev + 0.018 + prev * 0.007).toFixed(2));
-        if (next >= crashAt.current) {
-          window.clearInterval(id);
-          setPhase("betting");
-          setCountdown(10);
-          setHistory((list) => [crashAt.current, ...list].slice(0, 20));
-          setActiveBet(null);
-          return crashAt.current;
-        }
-        setSamples((list) => [...list, next]);
-        return next;
-      });
-    }, 120);
-
-    return () => window.clearInterval(id);
+    if (phase === "betting") setActiveBet(null);
   }, [phase]);
 
   const max = Math.max(...samples, 2);
@@ -188,17 +122,13 @@ const Crash: React.FC = () => {
             ))}
           </div>
           {activeBet !== null && phase === "running" ? (
-            <button
-              type="button"
-              className={styles.cashOut}
-              onClick={cashOut}
-            >
+            <button className={styles.cashOut} type="button" onClick={cashOut}>
               Забрать · {(activeBet * multiplier).toFixed(0)} ★
             </button>
           ) : (
             <button
-              type="button"
               className={styles.place}
+              type="button"
               onClick={placeBet}
               disabled={phase !== "betting" || activeBet !== null}
             >
@@ -210,25 +140,6 @@ const Crash: React.FC = () => {
             </button>
           )}
           <div className={styles.balance}>Баланс: {balance} ★</div>
-        </div>
-
-        <div className={styles.players}>
-          <div className={styles.playersHead}>
-            <span>Игроки раунда</span>
-            <span className={styles.hash}>Честная игра · Hash 363056…1966e</span>
-          </div>
-          {initialPlayers.map((player) => (
-            <div className={styles.player} key={player.id}>
-              <span className={styles.playerAvatar}>{player.name.slice(1, 3).toUpperCase()}</span>
-              <div className={styles.playerInfo}>
-                <strong>{player.name}</strong>
-                <small>{player.bet} ★</small>
-              </div>
-              <span className={player.multiplier ? styles.playerWin : styles.playerLive}>
-                {player.multiplier ? `+${player.multiplier}x` : "В игре"}
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </div>
