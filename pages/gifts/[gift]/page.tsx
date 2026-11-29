@@ -22,6 +22,8 @@ import {
 import {
   isCaseUnlocked,
   unlockCase,
+  isPromoUsed,
+  markPromoUsed,
   PROMO_CODE,
 } from "@/lib/demo/unlocks";
 
@@ -83,6 +85,7 @@ const SingleGift: React.FC = () => {
   const [promoInput, setPromoInput] = useState("");
   const [promoError, setPromoError] = useState("");
   const [cooldownMs, setCooldownMs] = useState(0);
+  const [promoUsed, setPromoUsed] = useState(false);
   const [, setUnlockTick] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
@@ -100,6 +103,12 @@ const SingleGift: React.FC = () => {
   const cooldownHours =
     giftData?.cooldownHours ??
     (giftData?.unlock === "subscribe" ? constant.FREE_CASE_COOLDOWN_HOURS : 0);
+
+  useEffect(() => {
+    if (giftData?.unlock === "promo") {
+      setPromoUsed(isPromoUsed(giftData.slug));
+    }
+  }, [giftData]);
 
   useEffect(() => {
     if (!giftData || !cooldownHours) {
@@ -245,6 +254,10 @@ const SingleGift: React.FC = () => {
       startCooldown(giftData.slug, cooldownHours);
       setCooldownMs(cooldownHours * 60 * 60 * 1000);
     }
+    if (giftData?.unlock === "promo") {
+      markPromoUsed(giftData.slug);
+      setPromoUsed(true);
+    }
 
     const picked = Array.from({ length: spinCount }, pickPrize);
     const nextRows = picked.map((winner) => {
@@ -294,6 +307,7 @@ const SingleGift: React.FC = () => {
   const handleOpen = () => {
     if (!giftData || spinning) return;
     if (cooldownHours > 0 && cooldownMs > 0) return;
+    if (giftData.unlock === "promo" && promoUsed) return;
     if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
       setGate(giftData.unlock);
       setPromoError("");
@@ -372,9 +386,14 @@ const SingleGift: React.FC = () => {
                 className={styles.openBtn}
                 type="button"
                 onClick={handleOpen}
-                disabled={cooldownHours > 0 && cooldownMs > 0}
+                disabled={
+                  (cooldownHours > 0 && cooldownMs > 0) ||
+                  (giftData.unlock === "promo" && promoUsed)
+                }
               >
-                {cooldownHours > 0 && cooldownMs > 0
+                {giftData.unlock === "promo" && promoUsed
+                  ? "Промокод использован"
+                  : cooldownHours > 0 && cooldownMs > 0
                   ? `Открыть через ${formatCooldown(cooldownMs)}`
                   : giftData.unlock
                   ? !isCaseUnlocked(giftData.slug)
@@ -484,7 +503,7 @@ const SingleGift: React.FC = () => {
                   Продать всё
                 </button>
               )}
-              {cooldownHours === 0 && (
+              {cooldownHours === 0 && giftData.unlock !== "promo" && (
                 <button
                   className={styles.againButton}
                   type="button"

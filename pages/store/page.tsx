@@ -32,7 +32,7 @@ const App: React.FC = () => {
   }, []);
 
   const paid = useMemo(
-    () => cardsData.filter((gift) => !gift.unlock),
+    () => cardsData.filter((gift) => !gift.unlock && !gift.daily),
     [cardsData]
   );
 

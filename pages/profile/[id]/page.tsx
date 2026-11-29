@@ -123,7 +123,6 @@ const Profile: React.FC = () => {
               >
                 Вывести подарок
               </button>
-              <span className={styles.invCount}>{items.length}</span>
               {items.some((item) => !isItemLocked(item)) && (
                 <button
                   className={styles.invSellAll}
