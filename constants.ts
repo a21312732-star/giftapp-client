@@ -10,6 +10,7 @@ const constant = {
   DEMO_MODE: true,
   // Public channel opened from the subscription gate.
   TELEGRAM_CHANNEL: "https://t.me/giftstar_news",
+  TELEGRAM_CHAT: "https://t.me/giftstar_chat",
   // Support account for gift withdrawals.
   SUPPORT_USERNAME: "@giftstar_support",
   BOT_USERNAME: "testludkabot",

@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { prizes, starPrizes } from "./prizes";
+import WebApp from "@/lib/telegram";
 
 export interface PlayerItem {
   uid: string;
@@ -15,12 +16,14 @@ export interface PlayerState {
   items: PlayerItem[];
   invites: number;
   received: number;
+  tasks: string[];
 }
 
 export const INVITES_TO_UNLOCK = 5;
 
-const KEY = "gifter_player_v2";
-const START_BALANCE = 1000;
+const USER_ID = WebApp.initDataUnsafe?.user?.id;
+const KEY = `gifter_player_v3_${USER_ID ?? "guest"}`;
+const START_BALANCE = 0;
 
 const PRICE_FIX: Record<string, number> = {
   Heart: 15,
@@ -45,6 +48,7 @@ const load = (): PlayerState => {
             typeof parsed.received === "number"
               ? parsed.received
               : parsed.items.length,
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
           items: parsed.items.map((item) => ({
             ...item,
             price: PRICE_FIX[item.name] ?? item.price,
@@ -56,7 +60,7 @@ const load = (): PlayerState => {
   } catch {
     /* noop */
   }
-  return { balance: START_BALANCE, items: [], invites: 0, received: 0 };
+  return { balance: START_BALANCE, items: [], invites: 0, received: 0, tasks: [] };
 };
 
 let state: PlayerState = load();
@@ -130,13 +134,22 @@ export const sellItem = (uid: string) => {
   return true;
 };
 
+export const claimTask = (taskId: string, reward: number) => {
+  if (state.tasks.includes(taskId)) return false;
+  update({
+    tasks: [...state.tasks, taskId],
+    balance: state.balance + Math.max(0, Math.round(reward)),
+  });
+  return true;
+};
+
 export const addInvite = () => {
   if (state.invites >= INVITES_TO_UNLOCK) return;
   update({ invites: Math.min(INVITES_TO_UNLOCK, state.invites + 1) });
 };
 
 export const resetPlayer = () => {
-  state = { balance: START_BALANCE, items: [], invites: 0, received: 0 };
+  state = { balance: START_BALANCE, items: [], invites: 0, received: 0, tasks: [] };
   save();
   emit();
 };

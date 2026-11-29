@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
-import WebApp from "@/lib/telegram";
 import constant from "@/constants";
 import { addStars, usePlayer } from "@/lib/demo/player";
 import { useNavigate } from "react-router-dom";
@@ -23,14 +22,8 @@ const TopUp: React.FC = () => {
       setNotice("Укажи сумму больше нуля");
       return;
     }
-    WebApp.showConfirm(
-      `Вы действительно хотите перевести ${amount} звёзд?`,
-      (confirmed) => {
-        if (!confirmed) return;
-        addStars(amount);
-        setNotice(`Баланс пополнен на ${amount} ★`);
-      }
-    );
+    addStars(amount);
+    setNotice(`Баланс пополнен на ${amount} ★`);
   };
 
   return (

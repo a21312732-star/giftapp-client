@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import constant from "@/constants";
+import { claimTask, usePlayer } from "@/lib/demo/player";
 
 type IconName =
   | "gift"
@@ -81,39 +83,52 @@ const TaskIcon: React.FC<{ name: IconName }> = ({ name }) => (
 );
 
 const starterTasks: Array<{
+  id: string;
   icon: IconName;
   color: string;
   title: string;
   subtitle: string;
   reward: number;
+  action: "open" | "channel" | "chat" | "invite";
+  link?: string;
 }> = [
   {
+    id: "open",
     icon: "gift",
     color: "#ef5b8b",
     title: "Открыть GiftStar",
     subtitle: "Забери бесплатный кейс",
     reward: 1,
+    action: "open",
   },
   {
+    id: "channel",
     icon: "bell",
     color: "#f5a623",
     title: "Подписаться на канал",
     subtitle: "Подпишись и получи звезду",
     reward: 1,
+    action: "channel",
+    link: constant.TELEGRAM_CHANNEL,
   },
   {
+    id: "chat",
     icon: "users",
     color: "#4a9df2",
     title: "Вступить в чат",
     subtitle: "Зайди в чат и получи звезду",
     reward: 1,
+    action: "chat",
+    link: constant.TELEGRAM_CHAT,
   },
   {
+    id: "invite",
     icon: "userPlus",
     color: "#37b24d",
     title: "Пригласить друга",
     subtitle: "Пригласи друга и получи билет",
     reward: 1,
+    action: "invite",
   },
 ];
 
@@ -142,11 +157,12 @@ const Progress: React.FC<{ value: number; total: number }> = ({
 );
 
 const Tasks: React.FC = () => {
-  const [done, setDone] = useState<string[]>([]);
+  const { tasks: claimed, invites } = usePlayer();
+  const [opened, setOpened] = useState<string[]>([]);
 
-  const complete = (title: string) => {
-    setDone((prev) => (prev.includes(title) ? prev : [...prev, title]));
-  };
+  const isOpened = (id: string) => opened.includes(id);
+  const markOpened = (id: string) =>
+    setOpened((prev) => (prev.includes(id) ? prev : [...prev, id]));
 
   return (
     <div id="container" className={styles.container}>
@@ -157,11 +173,7 @@ const Tasks: React.FC = () => {
           <h2>Задания</h2>
           <div className={styles.panel}>
             {starterTasks.map((task) => (
-              <div
-                className={styles.row}
-                key={task.title}
-                onClick={() => complete(task.title)}
-              >
+              <div className={styles.row} key={task.id}>
                 <span
                   className={styles.rowIcon}
                   style={{ background: task.color }}
@@ -172,13 +184,44 @@ const Tasks: React.FC = () => {
                   <strong>{task.title}</strong>
                   <small>{task.subtitle}</small>
                 </div>
-                <span
-                  className={
-                    done.includes(task.title) ? styles.rewardDone : styles.reward
-                  }
-                >
-                  {done.includes(task.title) ? "✓" : `★ +${task.reward}`}
-                </span>
+
+                {claimed.includes(task.id) ? (
+                  <span className={styles.rewardDone}>✓</span>
+                ) : task.action === "invite" && invites < 1 ? (
+                  <a
+                    className={styles.claim}
+                    href={`${process.env.PUBLIC_URL}profile/1`}
+                  >
+                    Пригласить
+                  </a>
+                ) : task.action === "open" ||
+                  (task.action === "invite" && invites >= 1) ? (
+                  <button
+                    className={styles.claim}
+                    type="button"
+                    onClick={() => claimTask(task.id, task.reward)}
+                  >
+                    Забрать ★ +{task.reward}
+                  </button>
+                ) : isOpened(task.id) ? (
+                  <button
+                    className={styles.claim}
+                    type="button"
+                    onClick={() => claimTask(task.id, task.reward)}
+                  >
+                    Проверить
+                  </button>
+                ) : (
+                  <a
+                    className={styles.claim}
+                    href={task.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => markOpened(task.id)}
+                  >
+                    Открыть
+                  </a>
+                )}
                 <span className={styles.chevron}>›</span>
               </div>
             ))}
@@ -203,7 +246,6 @@ const Tasks: React.FC = () => {
                     {task.progress}/{task.total}
                   </small>
                 </div>
-                <span className={styles.reward}>★ +1</span>
               </div>
             ))}
           </div>

@@ -12,10 +12,7 @@ export const useLoadPage = () => {
     if (platform === "ios")
       WebApp.HapticFeedback.notificationOccurred("success");
     if (platform === "android") WebApp.HapticFeedback.impactOccurred("light");
-    WebApp.MainButton.text = "Buy a Gift";
-    setTimeout(() => {
-      WebApp.MainButton.show();
-    }, 500);
+    WebApp.MainButton.hide();
     WebApp.BackButton.show();
     WebApp.BackButton.onClick(onclickItem);
     WebApp.SecondaryButton.hide();
