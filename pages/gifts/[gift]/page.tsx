@@ -364,9 +364,23 @@ const SingleGift: React.FC = () => {
                       ? "Ввести промокод"
                       : "Открыть по подписке"
                     : "Открыть бесплатно"
-                  : `Открыть за ${giftData.price} ★`}
+                  : `Открыть за ${giftData.price * count} ★`}
               </button>
             </div>
+            {!giftData.unlock && (
+              <div className={styles.heroCounts}>
+                {[1, 2, 3, 4, 5].map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={count === value ? styles.countActive : styles.count}
+                    onClick={() => setCount(value)}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            )}
             {notice && <div className={styles.notice}>{notice}</div>}
           </div>
         ) : (
@@ -522,13 +536,17 @@ const SingleGift: React.FC = () => {
         )}
 
         <div className={styles.sectionTitle}>Что может выпасть</div>
-        <div className={styles.poolGrid}>
+        <div className={styles.poolList}>
           {[...casePool]
             .sort((a, b) => b.price - a.price)
             .map((gift) => (
-              <div className={styles.poolCard} key={gift.id}>
-                <GiftThumb gift={gift} size="2.2rem" />
-                <span className={styles.poolName}>{gift.name}</span>
+              <div className={styles.poolRow} key={gift.id}>
+                <span className={styles.poolIcon}>
+                  <GiftThumb gift={gift} size="1.9rem" />
+                </span>
+                <div className={styles.poolInfo}>
+                  <strong>{gift.name}</strong>
+                </div>
                 <span className={styles.poolPrice}>★ {gift.price}</span>
               </div>
             ))}

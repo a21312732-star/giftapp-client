@@ -120,6 +120,12 @@ const App: React.FC = () => {
           />
         </div>
 
+        <div className={styles.sectionHead}>
+          <span>Бесплатные · за подписку</span>
+          <span className={styles.chevron}>{free.length}</span>
+        </div>
+        {renderGrid(free)}
+
         <div className={styles.chips}>
           {(
             [
@@ -146,11 +152,6 @@ const App: React.FC = () => {
         </div>
         {renderGrid(paid)}
 
-        <div className={styles.sectionHead}>
-          <span>Бесплатные · за подписку</span>
-          <span className={styles.chevron}>{free.length}</span>
-        </div>
-        {renderGrid(free)}
 
         <div className={styles.sectionHead}>
           <span>Промокод</span>
