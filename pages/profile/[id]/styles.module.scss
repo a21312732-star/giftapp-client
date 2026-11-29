@@ -622,3 +622,26 @@
   color: var(--theme-subtitle);
   text-decoration: underline;
 }
+
+
+.wdProgress {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgba(127, 212, 255, 0.15);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.wdProgress span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6fd0ff, #2f8cf0);
+}
+
+.wdProgressText {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #bfe9ff;
+  margin-bottom: 0.6rem;
+}

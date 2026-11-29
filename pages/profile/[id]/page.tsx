@@ -17,6 +17,7 @@ import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 import constant from "@/constants";
+import WebApp from "@/lib/telegram";
 
 const encodeWithdrawName = (name: string) =>
   btoa(unescape(encodeURIComponent(name)))
@@ -211,7 +212,6 @@ const Profile: React.FC = () => {
                     <button
                       key={item.uid}
                       type="button"
-                      disabled={locked}
                       className={
                         withdrawUid === item.uid
                           ? styles.wdItemActive
@@ -230,7 +230,7 @@ const Profile: React.FC = () => {
                         <strong>{item.name}</strong>
                         <small>★ {item.price}</small>
                       </span>
-                      {locked && <span className={styles.wdLocked}>5 друзей</span>}
+                      {locked && <span className={styles.wdLocked}>Заблокировано</span>}
                     </button>
                   );
                 })}
@@ -239,7 +239,37 @@ const Profile: React.FC = () => {
               <div className={styles.wdEmpty}>Нет подарков для вывода</div>
             )}
 
-            {withdrawUid && (
+            {withdrawUid && items.find((item) => item.uid === withdrawUid) && isItemLocked(items.find((item) => item.uid === withdrawUid)!) && (
+              <div className={styles.wdSupport}>
+                <p>Пригласи 5 друзей, чтобы вывести этот подарок.</p>
+                <div className={styles.wdProgress}>
+                  <span
+                    style={{
+                      width: `${Math.min(100, (invites / INVITES_TO_UNLOCK) * 100)}%`,
+                    }}
+                  />
+                </div>
+                <div className={styles.wdProgressText}>
+                  {invites}/{INVITES_TO_UNLOCK}
+                </div>
+                <button
+                  className={styles.wdSupportButton}
+                  type="button"
+                  onClick={() => {
+                    const url = `https://t.me/share/url?url=${encodeURIComponent(
+                      `https://t.me/${constant.BOT_USERNAME}`
+                    )}&text=${encodeURIComponent(
+                      "Заходи в GiftStar — кейсы с подарками Telegram и NFT"
+                    )}`;
+                    WebApp.openTelegramLink(url);
+                  }}
+                >
+                  Пригласить
+                </button>
+              </div>
+            )}
+
+            {withdrawUid && items.find((item) => item.uid === withdrawUid) && !isItemLocked(items.find((item) => item.uid === withdrawUid)!) && (
               <div className={styles.wdSupport}>
                 <p>
                   Заявка уйдёт администратору GiftStar. Он подтвердит вывод,

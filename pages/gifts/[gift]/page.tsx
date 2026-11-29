@@ -6,6 +6,7 @@ import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
+import WebApp from "@/lib/telegram";
 import {
   cooldownLeft,
   startCooldown,
@@ -16,6 +17,7 @@ import {
   sellItem,
   spendStars,
   isItemLocked,
+  usePlayer,
   INVITES_TO_UNLOCK,
   type PlayerItem,
 } from "@/lib/demo/player";
@@ -86,6 +88,7 @@ const SingleGift: React.FC = () => {
   const [promoError, setPromoError] = useState("");
   const [cooldownMs, setCooldownMs] = useState(0);
   const [promoUsed, setPromoUsed] = useState(false);
+  const [withdrawGate, setWithdrawGate] = useState(false);
   const [, setUnlockTick] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
@@ -93,6 +96,7 @@ const SingleGift: React.FC = () => {
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
   const { gift: giftSlug } = useParams<{ gift: string }>();
+  const { invites } = usePlayer();
 
   useEffect(() => {
     if (giftSlug && LEGACY_SLUGS[giftSlug]) {
@@ -466,9 +470,13 @@ const SingleGift: React.FC = () => {
                     <small>★ {gift.price}</small>
                   </div>
                   {isItemLocked(gift) ? (
-                    <span className={styles.resultLocked}>
-                      {INVITES_TO_UNLOCK} друзей
-                    </span>
+                    <button
+                      className={styles.resultWithdraw}
+                      type="button"
+                      onClick={() => setWithdrawGate(true)}
+                    >
+                      Вывести
+                    </button>
                   ) : (
                     <button
                       className={styles.resultSell}
@@ -594,6 +602,53 @@ const SingleGift: React.FC = () => {
             ))}
         </div>
       </div>
+
+      {withdrawGate && (
+        <div className={styles.demoOverlay} onClick={() => setWithdrawGate(false)}>
+          <div
+            className={styles.gateModal}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.demoHead}>
+              <span>Вывод подарка</span>
+              <button
+                className={styles.demoClose}
+                type="button"
+                onClick={() => setWithdrawGate(false)}
+              >
+                ×
+              </button>
+            </div>
+            <p className={styles.gateText}>
+              Пригласи 5 друзей, чтобы вывести этот подарок.
+            </p>
+            <div className={styles.inviteProgress}>
+              <span
+                style={{
+                  width: `${Math.min(100, (invites / INVITES_TO_UNLOCK) * 100)}%`,
+                }}
+              />
+            </div>
+            <div className={styles.inviteCount}>
+              {invites}/{INVITES_TO_UNLOCK}
+            </div>
+            <button
+              className={styles.gateButton}
+              type="button"
+              onClick={() => {
+                const url = `https://t.me/share/url?url=${encodeURIComponent(
+                  `https://t.me/${constant.BOT_USERNAME}`
+                )}&text=${encodeURIComponent(
+                  "Заходи в GiftStar — кейсы с подарками Telegram и NFT"
+                )}`;
+                WebApp.openTelegramLink(url);
+              }}
+            >
+              Пригласить
+            </button>
+          </div>
+        </div>
+      )}
 
       {gate && (
         <div className={styles.demoOverlay} onClick={() => setGate(null)}>

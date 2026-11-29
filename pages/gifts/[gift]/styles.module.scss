@@ -1252,3 +1252,38 @@
   box-shadow: none;
   cursor: default;
 }
+
+
+.resultWithdraw {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #bfe9ff;
+  padding: 0.38rem 0.6rem;
+  border-radius: 0.45rem;
+  background: rgba(47, 140, 240, 0.16);
+  border: 1px solid rgba(127, 212, 255, 0.4);
+  white-space: nowrap;
+}
+
+.inviteProgress {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgba(127, 212, 255, 0.15);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.inviteProgress span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6fd0ff, #2f8cf0);
+}
+
+.inviteCount {
+  text-align: center;
+  font-size: 0.65rem;
+  color: #bfe9ff;
+  margin-bottom: 0.6rem;
+}
