@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9cfea"/>
+      <stop offset="0.35" stop-color="#c7ddf1"/>
+      <stop offset="0.6" stop-color="#dcd9ef"/>
+      <stop offset="0.8" stop-color="#eef3fa"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeaf7"/>
+      <stop offset="1" stop-color="#c3dced"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6f3fc"/>
+    </linearGradient>
+
+    <g id="flake">
+      <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.9">
+        <line x1="0" y1="-16" x2="0" y2="16"/>
+        <line x1="-14" y1="-8" x2="14" y2="8"/>
+        <line x1="-14" y1="8" x2="14" y2="-8"/>
+      </g>
+    </g>
+
+    <g id="fir">
+      <rect x="-11" y="225" width="22" height="80" rx="5" fill="#7c4b30"/>
+      <path d="M0 -40 L150 240 L-150 240 Z" fill="#2b6d56"/>
+      <path d="M0 -40 L-100 110 L-84 96 L-68 112 L-52 96 L-36 112 L-20 96 L-4 112 L12 96 L28 112 L44 96 L60 112 L76 96 L92 112 L100 110 Z" fill="#f7fcff"/>
+      <path d="M0 -150 L120 120 L-120 120 Z" fill="#327b60"/>
+      <path d="M0 -150 L-80 20 L-66 6 L-52 22 L-38 6 L-24 22 L-10 6 L4 22 L18 6 L32 22 L46 6 L60 22 L72 8 L80 20 Z" fill="#ffffff"/>
+      <path d="M0 -250 L95 0 L-95 0 Z" fill="#3a8a6b"/>
+      <path d="M0 -250 L-62 -80 L-50 -92 L-38 -78 L-26 -92 L-14 -78 L-2 -92 L10 -78 L22 -92 L34 -78 L46 -92 L62 -80 Z" fill="#ffffff"/>
+      <path d="M0 -250 L-20 -170 Q-6 -178 6 -168 Q18 -178 30 -170 L20 -210 Z" fill="#e8f5ff" opacity="0.7"/>
+    </g>
+
+    <g id="firPale">
+      <path d="M0 -120 L58 60 L-58 60 Z" fill="#9dbfc4"/>
+      <path d="M0 -120 L-34 -26 L-22 -34 L-10 -24 L2 -34 L14 -24 L26 -34 L34 -26 Z" fill="#f4fbff"/>
+      <path d="M0 -40 L78 120 L-78 120 Z" fill="#8fb4bc"/>
+      <path d="M0 -40 L-44 46 L-32 36 L-20 48 L-8 36 L4 48 L16 36 L28 48 L44 46 Z" fill="#f8fdff"/>
+    </g>
+  </defs>
+
+  <!-- sky -->
+  <rect width="800" height="1200" fill="url(#sky)"/>
+
+  <!-- soft clouds -->
+  <g fill="#ffffff" opacity="0.35">
+    <ellipse cx="180" cy="140" rx="150" ry="26"/>
+    <ellipse cx="560" cy="90" rx="190" ry="22"/>
+    <ellipse cx="700" cy="260" rx="140" ry="18"/>
+    <ellipse cx="90" cy="330" rx="120" ry="16"/>
+  </g>
+
+  <!-- distant hills -->
+  <path d="M-40 560 Q120 440 260 540 Q360 610 470 520 Q600 420 840 560 L840 760 L-40 760 Z" fill="url(#hill)" opacity="0.8"/>
+  <path d="M-40 640 Q160 540 330 630 Q520 730 840 620 L840 820 L-40 820 Z" fill="#e8f3fb" opacity="0.85"/>
+
+  <!-- distant pale trees -->
+  <use href="#firPale" transform="translate(120 690) scale(0.9)" opacity="0.75"/>
+  <use href="#firPale" transform="translate(330 730) scale(0.65)" opacity="0.65"/>
+  <use href="#firPale" transform="translate(600 700) scale(0.8)" opacity="0.7"/>
+  <use href="#firPale" transform="translate(470 760) scale(0.55)" opacity="0.55"/>
+
+  <!-- main trees -->
+  <use href="#fir" transform="translate(210 560) scale(1.18)"/>
+  <use href="#fir" transform="translate(620 420) scale(1.4)"/>
+  <use href="#fir" transform="translate(60 960) scale(0.9)"/>
+  <use href="#fir" transform="translate(760 980) scale(0.9)"/>
+
+  <!-- snow ground -->
+  <path d="M0 880 Q160 840 320 890 Q500 950 620 890 Q720 845 800 880 L800 1200 L0 1200 Z" fill="url(#snow)"/>
+  <path d="M0 975 Q180 930 340 985 Q510 1045 660 975 Q740 940 800 965 L800 1200 L0 1200 Z" fill="#eaf5fd"/>
+  <path d="M330 1200 Q390 1080 460 1035 Q520 1000 545 960 Q560 1035 520 1075 Q455 1130 430 1200 Z" fill="#dcecf8" opacity="0.8"/>
+
+  <!-- snowdrifts -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="150" cy="1120" rx="180" ry="55"/>
+    <ellipse cx="700" cy="1160" rx="200" ry="60"/>
+    <ellipse cx="430" cy="900" rx="120" ry="26"/>
+  </g>
+
+  <!-- shrubs with berries -->
+  <g stroke="#5f549b" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M70 1110 C60 1070 40 1045 20 1030"/>
+    <path d="M85 1115 C85 1070 95 1040 120 1020"/>
+    <path d="M100 1120 C115 1085 135 1070 160 1065"/>
+    <path d="M700 1140 C690 1100 670 1075 650 1060"/>
+    <path d="M720 1145 C725 1100 740 1070 770 1050"/>
+    <path d="M745 1150 C760 1115 780 1100 805 1095"/>
+  </g>
+  <g fill="#e8863f">
+    <circle cx="22" cy="1032" r="5"/><circle cx="40" cy="1062" r="4"/><circle cx="66" cy="1082" r="4"/>
+    <circle cx="120" cy="1022" r="5"/><circle cx="112" cy="1068" r="4"/><circle cx="92" cy="1090" r="4"/>
+    <circle cx="160" cy="1067" r="4"/><circle cx="142" cy="1090" r="4"/>
+    <circle cx="652" cy="1062" r="5"/><circle cx="676" cy="1094" r="4"/><circle cx="694" cy="1120" r="4"/>
+    <circle cx="770" cy="1052" r="5"/><circle cx="752" cy="1090" r="4"/>
+    <circle cx="805" cy="1097" r="4"/><circle cx="786" cy="1124" r="4"/>
+  </g>
+
+  <!-- snowflakes -->
+  <g>
+    <use href="#flake" transform="translate(150 190) scale(1.4)"/>
+    <use href="#flake" transform="translate(560 200) scale(1.1)"/>
+    <use href="#flake" transform="translate(700 330) scale(0.8)"/>
+    <use href="#flake" transform="translate(360 300) scale(0.7)"/>
+    <use href="#flake" transform="translate(90 420) scale(0.9)"/>
+    <use href="#flake" transform="translate(500 420) scale(1.2)"/>
+    <use href="#flake" transform="translate(640 560) scale(0.7)"/>
+    <use href="#flake" transform="translate(260 540) scale(0.6)"/>
+    <use href="#flake" transform="translate(760 760) scale(0.9)"/>
+    <use href="#flake" transform="translate(60 780) scale(0.7)"/>
+    <use href="#flake" transform="translate(420 800) scale(0.5)"/>
+  </g>
+
+  <!-- falling snow dots -->
+  <g fill="#ffffff">
+    <circle cx="210" cy="230" r="3"/><circle cx="430" cy="160" r="2.4"/>
+    <circle cx="620" cy="120" r="2.8"/><circle cx="740" cy="220" r="2.2"/>
+    <circle cx="300" cy="380" r="2.6"/><circle cx="120" cy="520" r="2.2"/>
+    <circle cx="470" cy="520" r="3"/><circle cx="680" cy="460" r="2.4"/>
+    <circle cx="250" cy="690" r="2.2"/><circle cx="560" cy="650" r="2.6"/>
+    <circle cx="420" cy="880" r="2.2"/><circle cx="700" cy="900" r="2.8"/>
+    <circle cx="160" cy="920" r="2.4"/><circle cx="330" cy="1060" r="2.2"/>
+  </g>
+</svg>

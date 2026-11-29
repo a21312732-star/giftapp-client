@@ -2,10 +2,17 @@
   position: relative;
   margin: 0 auto;
   background:
-    radial-gradient(48rem 26rem at 8% -12%, rgba(127, 212, 255, 0.16), transparent 62%),
-    radial-gradient(40rem 22rem at 105% 4%, rgba(47, 140, 240, 0.18), transparent 60%),
-    radial-gradient(36rem 20rem at 50% 108%, rgba(127, 212, 255, 0.08), transparent 65%),
+    linear-gradient(
+      180deg,
+      rgba(7, 20, 34, 0.34) 0%,
+      rgba(8, 23, 38, 0.1) 16%,
+      rgba(9, 24, 38, 0.5) 38%,
+      rgba(11, 22, 34, 0.9) 60%,
+      #0b1622 76%
+    ),
+    url("../../assets/winter-bg.svg") center 12% / cover no-repeat,
     var(--theme-main-bg);
+  background-attachment: local;
   height: calc(var(--tg-viewport-height) + 2.5rem);
   overflow-y: auto;
   overflow-x: hidden;
@@ -174,9 +181,14 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 0.25rem;
-  padding: 0 0.15rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.55rem;
+  background: rgba(8, 22, 36, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
   font-size: 0.6875rem;
-  color: var(--theme-subtitle);
+  font-weight: 600;
+  color: #f2faff;
 }
 
 .modes {
@@ -385,15 +397,16 @@
   height: 1.8rem;
   padding: 0 0.75rem;
   border-radius: 999px;
-  background: var(--theme-tiles-bg);
-  border: 1px solid var(--theme-border);
-  color: var(--theme-subtitle);
+  background: rgba(8, 22, 36, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #dcecff;
   font-size: 0.65rem;
   font-weight: 600;
 }
 
 .chipActive {
-  background: rgba(127, 212, 255, 0.18);
+  background: #2f8cf0;
   border-color: #7fd4ff;
   color: #ffffff;
 }
