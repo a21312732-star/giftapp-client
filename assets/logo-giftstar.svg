@@ -1,47 +1,38 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.18" stop-color="#b3c4d6"/>
-      <stop offset="0.36" stop-color="#ffffff"/>
-      <stop offset="0.54" stop-color="#7f94a9"/>
-      <stop offset="0.7" stop-color="#eef5fc"/>
-      <stop offset="0.86" stop-color="#a7bacd"/>
-      <stop offset="1" stop-color="#ffffff"/>
-      <animate attributeName="x1" values="0;1;0" dur="3.8s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="1;0;1" dur="3.8s" repeatCount="indefinite"/>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f3f5"/>
+      <stop offset="0.18" stop-color="#b9bdc4"/>
+      <stop offset="0.36" stop-color="#e9ebee"/>
+      <stop offset="0.55" stop-color="#9fa4ac"/>
+      <stop offset="0.72" stop-color="#d7dbe0"/>
+      <stop offset="0.88" stop-color="#a8adb4"/>
+      <stop offset="1" stop-color="#e4e7ea"/>
+      <animate attributeName="x1" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="1;0;1" dur="4s" repeatCount="indefinite"/>
     </linearGradient>
-    <linearGradient id="fillLight" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f8fbff"/>
-      <stop offset="0.45" stop-color="#d5e2ee"/>
-      <stop offset="0.75" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#b9cadb"/>
-    </linearGradient>
-    <linearGradient id="fillDark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#cfdce8"/>
-      <stop offset="0.45" stop-color="#8fa3b8"/>
-      <stop offset="0.75" stop-color="#b9cada"/>
-      <stop offset="1" stop-color="#6f8499"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#9fd8ff" flood-opacity="0.5"/>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#c7d3df" flood-opacity="0.45"/>
     </filter>
   </defs>
 
-  <g filter="url(#glow)">
-    <path d="M34 252 L466 74 L234 300 Z" fill="url(#fillLight)"/>
-    <path d="M466 74 L356 470 L234 300 Z" fill="url(#fillDark)"/>
-
-    <g
-      fill="none"
-      stroke="url(#silver)"
-      stroke-width="18"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="M34 252 L466 74 L356 470" />
-      <path d="M356 470 L234 300 L34 252" />
-      <path d="M34 252 L234 300" />
-    </g>
+  <g
+    fill="none"
+    stroke="url(#steel)"
+    stroke-width="52"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#soft)"
+  >
+    <!-- left wing, lower edge -->
+    <path d="M78 520 C60 600 120 662 205 665 L330 665 C392 665 432 638 456 606" />
+    <!-- left wing, upper edge -->
+    <path d="M126 468 L342 378" />
+    <!-- top edge and right shoulder -->
+    <path d="M474 302 C610 250 742 200 820 178 C900 156 942 226 924 298 L876 548" />
+    <!-- lower right edge -->
+    <path d="M842 690 C832 786 802 852 740 892 C692 922 642 900 592 868 L444 778 C414 758 398 730 398 700" />
+    <!-- inner fold -->
+    <path d="M666 382 L434 664" />
   </g>
 </svg>
