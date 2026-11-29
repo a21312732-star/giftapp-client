@@ -27,7 +27,7 @@ const Profile: React.FC = () => {
   const [withdrawUid, setWithdrawUid] = useState<string | null>(null);
 
   const { t } = useTranslation();
-  const { items, invites } = usePlayer();
+  const { items, invites, received } = usePlayer();
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -69,13 +69,13 @@ const Profile: React.FC = () => {
             </div>
             <span className={styles.userRank}>
               {t("profile.giftsReceived", {
-                count: userData.totalGiftsCount,
+                count: received,
               })}
             </span>
           </div>
           <div className={styles.giftCount}>
             <GiftsIcon />
-            <span>{userData.totalGiftsCount}</span>
+            <span>{received}</span>
           </div>
         </div>
 

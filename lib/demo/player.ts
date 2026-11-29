@@ -14,6 +14,7 @@ export interface PlayerState {
   balance: number;
   items: PlayerItem[];
   invites: number;
+  received: number;
 }
 
 export const INVITES_TO_UNLOCK = 5;
@@ -40,6 +41,10 @@ const load = (): PlayerState => {
         return {
           ...parsed,
           invites: typeof parsed.invites === "number" ? parsed.invites : 0,
+          received:
+            typeof parsed.received === "number"
+              ? parsed.received
+              : parsed.items.length,
           items: parsed.items.map((item) => ({
             ...item,
             price: PRICE_FIX[item.name] ?? item.price,
@@ -51,7 +56,7 @@ const load = (): PlayerState => {
   } catch {
     /* noop */
   }
-  return { balance: START_BALANCE, items: [], invites: 0 };
+  return { balance: START_BALANCE, items: [], invites: 0, received: 0 };
 };
 
 let state: PlayerState = load();
@@ -105,7 +110,10 @@ export const addItems = (items: Omit<PlayerItem, "uid">[]) => {
     ...item,
     uid: `${now}-${index}-${Math.random().toString(36).slice(2, 8)}`,
   }));
-  update({ items: [...created, ...state.items] });
+  update({
+    items: [...created, ...state.items],
+    received: state.received + created.length,
+  });
   return created;
 };
 
@@ -128,7 +136,7 @@ export const addInvite = () => {
 };
 
 export const resetPlayer = () => {
-  state = { balance: START_BALANCE, items: [], invites: 0 };
+  state = { balance: START_BALANCE, items: [], invites: 0, received: 0 };
   save();
   emit();
 };
