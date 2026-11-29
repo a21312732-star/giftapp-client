@@ -31,3 +31,10 @@ CREATE TABLE IF NOT EXISTS withdrawals (
   status TEXT NOT NULL,
   created_at INTEGER NOT NULL
 );
+
+
+CREATE TABLE IF NOT EXISTS referrals (
+  referred_id INTEGER PRIMARY KEY,
+  inviter_id INTEGER NOT NULL,
+  created_at INTEGER NOT NULL
+);

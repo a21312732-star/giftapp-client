@@ -4,6 +4,7 @@ import TopBar from "@/components/layout/TopBar";
 import constant from "@/constants";
 import { claimTask, usePlayer, applyServerState } from "@/lib/demo/player";
 import { checkTask } from "@/lib/serverApi";
+import { shareReferral } from "@/lib/referral";
 
 type IconName =
   | "gift"
@@ -204,12 +205,13 @@ const Tasks: React.FC = () => {
                 {claimed.includes(task.id) ? (
                   <span className={styles.rewardDone}>✓</span>
                 ) : task.action === "invite" && invites < 1 ? (
-                  <a
+                  <button
                     className={styles.claim}
-                    href={`${process.env.PUBLIC_URL}profile/1`}
+                    type="button"
+                    onClick={shareReferral}
                   >
                     Пригласить
-                  </a>
+                  </button>
                 ) : task.action === "open" ||
                   (task.action === "invite" && invites >= 1) ? (
                   <button

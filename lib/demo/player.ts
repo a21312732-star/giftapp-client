@@ -107,6 +107,7 @@ export const syncFromServer = async () => {
   update({
     balance: data.balance,
     received: data.received,
+    invites: data.invites,
     tasks: data.tasks,
   });
   return true;

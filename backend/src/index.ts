@@ -130,6 +130,7 @@ const handleState = async (env: Env, initData: string) => {
     .all<{ task: string }>();
   return json({
     ok: true,
+    userId: user.id,
     balance: user.balance,
     received: user.received,
     invites: user.invites,
@@ -325,11 +326,47 @@ const handleTelegram = async (env: Env, request: Request) => {
 
     if (text.startsWith("/start")) {
       const payload = text.slice(6).trim();
+      const user = msg.from;
+
       if (payload.startsWith("wd_")) {
         await handleWithdrawRequest(env, msg, payload);
         return new Response("ok");
       }
-      const user = msg.from;
+
+      const existed = await env.DB.prepare(`SELECT id FROM users WHERE id = ?`)
+        .bind(user.id)
+        .first();
+
+      await env.DB.prepare(
+        `INSERT INTO users (id, username, first_name, balance, received, invites, created_at)
+         VALUES (?, ?, ?, 0, 0, 0, ?)
+         ON CONFLICT(id) DO UPDATE SET username = excluded.username, first_name = excluded.first_name`
+      )
+        .bind(user.id, user.username || "", user.first_name || "", Date.now())
+        .run();
+
+      if (!existed && payload.startsWith("ref_")) {
+        const inviter = Number(payload.slice(4));
+        if (inviter && inviter !== user.id) {
+          const insert = await env.DB.prepare(
+            `INSERT OR IGNORE INTO referrals (referred_id, inviter_id, created_at) VALUES (?, ?, ?)`
+          )
+            .bind(user.id, inviter, Date.now())
+            .run();
+          if (insert.meta.changes) {
+            await env.DB.prepare(
+              `UPDATE users SET invites = invites + 1 WHERE id = ?`
+            )
+              .bind(inviter)
+              .run();
+            await tg(env, "sendMessage", {
+              chat_id: inviter,
+              text: "По твоей ссылке пришёл новый друг. +1 к приглашениям.",
+            });
+          }
+        }
+      }
+
       await tg(env, "sendMessage", {
         chat_id: chatId,
         text:
@@ -342,13 +379,6 @@ const handleTelegram = async (env: Env, request: Request) => {
           ],
         },
       });
-      await env.DB.prepare(
-        `INSERT INTO users (id, username, first_name, balance, received, invites, created_at)
-         VALUES (?, ?, ?, 0, 0, 0, ?)
-         ON CONFLICT(id) DO UPDATE SET username = excluded.username`
-      )
-        .bind(user.id, user.username || "", user.first_name || "", Date.now())
-        .run();
       return new Response("ok");
     }
 

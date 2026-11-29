@@ -3,6 +3,7 @@ import WebApp from "@/lib/telegram";
 
 export interface ServerState {
   ok: boolean;
+  userId: number;
   balance: number;
   received: number;
   invites: number;

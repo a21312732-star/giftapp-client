@@ -9,7 +9,6 @@ import TopBar from "@/components/layout/TopBar";
 import {
   usePlayer,
   sellItem,
-  addInvite,
   isItemLocked,
   INVITES_TO_UNLOCK,
 } from "@/lib/demo/player";
@@ -17,7 +16,7 @@ import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 import constant from "@/constants";
-import WebApp from "@/lib/telegram";
+import { shareReferral } from "@/lib/referral";
 
 const encodeWithdrawName = (name: string) =>
   btoa(unescape(encodeURIComponent(name)))
@@ -109,7 +108,7 @@ const Profile: React.FC = () => {
             <button
               className={styles.inviteButton}
               type="button"
-              onClick={addInvite}
+              onClick={shareReferral}
             >
               Пригласить друга
             </button>
@@ -255,14 +254,7 @@ const Profile: React.FC = () => {
                 <button
                   className={styles.wdSupportButton}
                   type="button"
-                  onClick={() => {
-                    const url = `https://t.me/share/url?url=${encodeURIComponent(
-                      `https://t.me/${constant.BOT_USERNAME}`
-                    )}&text=${encodeURIComponent(
-                      "Заходи в GiftStar — кейсы с подарками Telegram и NFT"
-                    )}`;
-                    WebApp.openTelegramLink(url);
-                  }}
+                  onClick={shareReferral}
                 >
                   Пригласить
                 </button>

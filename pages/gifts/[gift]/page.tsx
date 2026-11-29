@@ -6,7 +6,7 @@ import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
-import WebApp from "@/lib/telegram";
+import { shareReferral } from "@/lib/referral";
 import {
   cooldownLeft,
   startCooldown,
@@ -635,14 +635,7 @@ const SingleGift: React.FC = () => {
             <button
               className={styles.gateButton}
               type="button"
-              onClick={() => {
-                const url = `https://t.me/share/url?url=${encodeURIComponent(
-                  `https://t.me/${constant.BOT_USERNAME}`
-                )}&text=${encodeURIComponent(
-                  "Заходи в GiftStar — кейсы с подарками Telegram и NFT"
-                )}`;
-                WebApp.openTelegramLink(url);
-              }}
+              onClick={shareReferral}
             >
               Пригласить
             </button>
