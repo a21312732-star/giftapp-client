@@ -86,7 +86,17 @@ const AnimatedRoutes: FC = () => {
     }
 
     const PageWrapper: FC<{ children: ReactNode }> = ({ children }) => {
-      return <motion.div>{children}</motion.div>;
+      return (
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          style={{ height: "100%" }}
+        >
+          {children}
+        </motion.div>
+      );
     };
 
     const RouteWrapper = () => {

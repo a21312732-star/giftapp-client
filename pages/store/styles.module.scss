@@ -259,6 +259,15 @@
   .giftCard {
     overflow: hidden;
     min-width: 0;
+    animation: cardFloat 3.6s ease-in-out infinite;
+  }
+
+  .giftCard:nth-child(2n) {
+    animation-delay: 0.7s;
+  }
+
+  .giftCard:nth-child(3n) {
+    animation-delay: 1.3s;
   }
 }
 
@@ -417,4 +426,15 @@
 .content {
   position: relative;
   z-index: 1;
+}
+
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }

@@ -83,3 +83,15 @@ body::after {
     background-position: 0 24rem;
   }
 }
+
+
+button,
+a {
+  transition: transform 0.12s ease, opacity 0.12s ease,
+    background-color 0.16s ease, border-color 0.16s ease;
+}
+
+button:active:not(:disabled),
+a:active {
+  transform: scale(0.96);
+}
