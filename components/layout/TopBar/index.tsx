@@ -34,10 +34,6 @@ export const TopBar: React.FC = () => {
         <span className={styles.logo}>
           <span className={styles.snowflake}>❄</span> Gifter
         </span>
-        <span className={styles.online}>
-          <span className={styles.onlineDot} />
-          2 899
-        </span>
       </div>
 
       <div className={styles.balances}>

@@ -77,40 +77,6 @@ const App: React.FC = () => {
       <div className={styles.content}>
         <TopBar />
 
-        <button className={styles.heroBanner} type="button">
-          <div className={styles.heroText}>
-            <span className={styles.heroKicker}>Подарок</span>
-            <strong>за пополнение</strong>
-            <span className={styles.heroSub}>
-              Каждый день новый подарок за депозит
-            </span>
-            <span className={styles.heroButton}>Пополнить ›</span>
-          </div>
-          <span className={styles.heroEmoji}>🎁</span>
-        </button>
-
-        <div className={styles.liveRow}>
-          <span className={styles.liveLabel}>LIVE</span>
-          <div className={styles.liveTrack}>
-            {cardsData.slice(0, 12).map((gift) => (
-              <div className={styles.liveItem} key={gift.id}>
-                <span className={styles.liveThumb}>
-                  {gift.caseImage ? (
-                    <img
-                      src={gift.caseImage}
-                      alt={gift.name}
-                      style={{ width: "1.6rem", height: "1.6rem", objectFit: "contain" }}
-                    />
-                  ) : (
-                    "🎁"
-                  )}
-                </span>
-                <span className={styles.livePrice}>★ {gift.price} </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         <div className={styles.searchRow}>
           <input
             className={styles.searchInput}

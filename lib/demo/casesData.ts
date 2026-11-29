@@ -1,5 +1,5 @@
-const rubCtx = require.context("../../assets/rub", false, /\.png$/);
-const coverCtx = require.context("../../assets/cases-cropped", false, /\.png$/);
+const rubCtx = require.context("../../assets/rub-webp", false, /\.webp$/);
+const coverCtx = require.context("../../assets/covers-webp", false, /\.webp$/);
 
 export interface CasePrize {
   id: string;
@@ -385,14 +385,14 @@ export const casesData: CaseDef[] = seeds.map((seed) => ({
   slug: seed.slug,
   name: seed.name,
   price: seed.price,
-  cover: coverCtx(`./${seed.coverKey}.png`) as string,
+  cover: coverCtx(`./${seed.coverKey}.webp`) as string,
   unlock: seed.unlock ?? undefined,
   prizes: seed.prizes.map((prize) => ({
     id: prize.file,
     name: prize.name,
     price: prize.price,
     chance: prize.chance,
-    image: rubCtx(`./${prize.file}.png`) as string,
+    image: rubCtx(`./${prize.file}.webp`) as string,
   })),
 }));
 

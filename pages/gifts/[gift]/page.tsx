@@ -50,7 +50,6 @@ const SingleGift: React.FC = () => {
   const [fast, setFast] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [started, setStarted] = useState(false);
-  const [demoMode, setDemoMode] = useState(false);
   const [rows, setRows] = useState<{ cells: Item[]; offset: number }[]>([]);
   const [wonItems, setWonItems] = useState<PlayerItem[]>([]);
   const [showResult, setShowResult] = useState(false);
@@ -203,7 +202,7 @@ const SingleGift: React.FC = () => {
     if (!casePool.length || spinning) return false;
 
     const spinCount = giftData?.unlock ? 1 : Math.max(1, count);
-    const cost = demoMode ? 0 : price * spinCount;
+    const cost = price * spinCount;
     if (cost > 0 && !spendStars(cost)) {
       setNotice("Недостаточно звёзд");
       window.setTimeout(() => setNotice(""), 2000);
@@ -242,49 +241,22 @@ const SingleGift: React.FC = () => {
       setSpinning(false);
       setShowResult(true);
       setRevealed(picked.length);
-      if (demoMode) {
-        setWonItems(
-          picked.map((gift, index) => ({
-            uid: `demo-${index}`,
-            id: gift.id,
-            name: gift.name,
-            price: gift.price,
-            image: gift.image,
-          }))
-        );
-      } else {
-        const created = addItems(
-          picked.map((gift) => ({
-            id: gift.id,
-            name: gift.name,
-            price: gift.price,
-            image: gift.image,
-          }))
-        );
-        setWonItems(created);
-      }
+      const created = addItems(
+        picked.map((gift) => ({
+          id: gift.id,
+          name: gift.name,
+          price: gift.price,
+          image: gift.image,
+        }))
+      );
+      setWonItems(created);
     }, fast ? 1800 : 3900);
     return true;
   };
 
-  const toggleDemo = (checked: boolean) => {
-    if (spinning) return;
-    setDemoMode(checked);
-    setWonItems([]);
-    setShowResult(false);
-    setRevealed(0);
-    setNotice("");
-    setRows(
-      Array.from({ length: Math.max(1, count) }, () => ({
-        cells: buildCells(50),
-        offset: 0,
-      }))
-    );
-  };
-
   const handleOpen = () => {
     if (!giftData || spinning) return;
-    if (!demoMode && giftData.unlock && !isCaseUnlocked(giftData.slug)) {
+    if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
       setGate(giftData.unlock);
       setPromoError("");
       return;
@@ -358,22 +330,12 @@ const SingleGift: React.FC = () => {
               </span>
             )}
             <div className={styles.heroActions}>
-              <label className={styles.demoToggle}>
-                <input
-                  type="checkbox"
-                  checked={demoMode}
-                  onChange={(event) => toggleDemo(event.target.checked)}
-                />
-                <span>Демо</span>
-              </label>
               <button
                 className={styles.openBtn}
                 type="button"
                 onClick={handleOpen}
               >
-                {demoMode
-                  ? "Крутить демо · бесплатно"
-                  : giftData.unlock
+                {giftData.unlock
                   ? !isCaseUnlocked(giftData.slug)
                     ? giftData.unlock === "promo"
                       ? "Ввести промокод"
@@ -443,36 +405,32 @@ const SingleGift: React.FC = () => {
                     <strong>{gift.name}</strong>
                     <small>★ {gift.price}</small>
                   </div>
-                  {!demoMode && (
-                    <button
-                      className={styles.resultSell}
-                      type="button"
-                      onClick={() => {
-                        sellItem(gift.uid);
-                        setWonItems((list) =>
-                          list.filter((entry) => entry.uid !== gift.uid)
-                        );
-                      }}
-                    >
-                      Продать
-                    </button>
-                  )}
+                  <button
+                    className={styles.resultSell}
+                    type="button"
+                    onClick={() => {
+                      sellItem(gift.uid);
+                      setWonItems((list) =>
+                        list.filter((entry) => entry.uid !== gift.uid)
+                      );
+                    }}
+                  >
+                    Продать
+                  </button>
                 </div>
               ))}
             </div>
             <div className={styles.resultButtons}>
-              {!demoMode && (
-                <button
-                  className={styles.sellAllButton}
-                  type="button"
-                  onClick={() => {
-                    wonItems.forEach((gift) => sellItem(gift.uid));
-                    setWonItems([]);
-                  }}
-                >
-                  Продать всё
-                </button>
-              )}
+              <button
+                className={styles.sellAllButton}
+                type="button"
+                onClick={() => {
+                  wonItems.forEach((gift) => sellItem(gift.uid));
+                  setWonItems([]);
+                }}
+              >
+                Продать всё
+              </button>
               <button
                 className={styles.againButton}
                 type="button"
@@ -492,8 +450,6 @@ const SingleGift: React.FC = () => {
             <span>
               {spinning
                 ? "Открываем..."
-                : demoMode
-                ? "Крутить демо · бесплатно"
                 : giftData.unlock
                 ? "Открыть бесплатно"
                 : `Испытай удачу · ★ ${price * count}`}
@@ -509,11 +465,6 @@ const SingleGift: React.FC = () => {
         )}
 
         {notice && <div className={styles.notice}>{notice}</div>}
-        {demoMode && (
-          <div className={styles.demoHint}>
-            Демо-режим · призы не начисляются и звёзды не списываются
-          </div>
-        )}
 
         <div className={styles.controls}>
           {!giftData.unlock && (
@@ -547,17 +498,6 @@ const SingleGift: React.FC = () => {
               <input type="checkbox" checked={fast} onChange={(event) => setFast(event.target.checked)} />
               <span>Быстро</span>
             </label>
-            {!giftData.unlock && (
-              <label className={styles.demoToggleSmall}>
-                <input
-                  type="checkbox"
-                  checked={demoMode}
-                  disabled={spinning}
-                  onChange={(event) => toggleDemo(event.target.checked)}
-                />
-                <span>Демо</span>
-              </label>
-            )}
           </div>
         </div>
           </>
