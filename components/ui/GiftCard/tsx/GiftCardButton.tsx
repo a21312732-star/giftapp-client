@@ -11,6 +11,7 @@ export const GiftCardButton = memo(
     totalAvailable,
     price,
     currency,
+    label,
     onClick,
   }: GiftCardButtonProps) => {
     const { t } = useTranslation();
@@ -29,6 +30,8 @@ export const GiftCardButton = memo(
           <span>{t("gifts.card.send")}</span>
         ) : sold === totalAvailable ? (
           <span>{t("gifts.card.soldOut")}</span>
+        ) : label ? (
+          <span className={styles.priceLabel}>{label}</span>
         ) : (
           <>
             {currency === "STARS" ? (

@@ -6,6 +6,7 @@ export interface GiftCardButtonProps {
   totalAvailable: number;
   price: number;
   currency: string;
+  label?: string;
   onClick: () => void;
 }
 

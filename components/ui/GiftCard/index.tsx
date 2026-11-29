@@ -155,6 +155,13 @@ export const GiftCard = memo(
               totalAvailable={gift.totalAvailable}
               price={gift.price}
               currency={gift.currency}
+              label={
+                isStore && gift.unlock === "subscribe"
+                  ? "За подписку"
+                  : isStore && gift.unlock === "promo"
+                  ? "Промокод"
+                  : undefined
+              }
               onClick={isStore ? handleNavigate : handleSendGift}
             />
           )}

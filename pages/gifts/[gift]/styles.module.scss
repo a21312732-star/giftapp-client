@@ -930,3 +930,76 @@
   font-size: 0.7rem;
   font-weight: 700;
 }
+
+
+.unlockBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: rgba(127, 212, 255, 0.14);
+  border: 1px solid rgba(127, 212, 255, 0.4);
+  color: #bfe9ff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.gateModal {
+  width: 100%;
+  max-width: 20rem;
+  padding: 0.9rem;
+  border-radius: 0.9rem;
+  background: #101f2e;
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.gateText {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--theme-subtitle);
+
+  strong {
+    color: #bfe9ff;
+  }
+}
+
+.gateInput {
+  width: 100%;
+  height: 2.4rem;
+  padding: 0 0.7rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.55rem;
+  background: rgba(11, 22, 34, 0.8);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
+  font-size: 0.8rem;
+  outline: none;
+  text-transform: uppercase;
+}
+
+.gateInput:focus {
+  border-color: #7fd4ff;
+}
+
+.gateError {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.65rem;
+  color: #ef6b6b;
+}
+
+.gateButton {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(180deg, #6fd0ff 0%, #2f8cf0 55%, #1d63b8 100%);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(47, 140, 240, 0.4);
+}

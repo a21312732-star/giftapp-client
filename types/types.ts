@@ -21,6 +21,7 @@ export interface Gift {
   image?: string;
   caseImage?: string;
   maxPrize?: number;
+  unlock?: "subscribe" | "promo";
 }
 
 export interface User {

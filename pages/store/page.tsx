@@ -41,20 +41,36 @@ const App: React.FC = () => {
     const term = query.trim().toLowerCase();
     return cardsData.filter((gift) => {
       if (term && !gift.name.toLowerCase().includes(term)) return false;
-      if (filter === "cheap") return gift.price <= 50;
-      if (filter === "mid") return gift.price > 50 && gift.price < 299;
-      if (filter === "premium") return gift.price >= 299;
       return true;
     });
-  }, [cardsData, query, filter]);
+  }, [cardsData, query]);
 
-  const GiftList = visible.map((card, index) => (
-    <div key={index} className={styles.giftCard}>
-      <motion.div key={index} style={{ height: "100%" }}>
-        <GiftCard gift={card} isStore />
-      </motion.div>
+  const paid = useMemo(
+    () =>
+      visible.filter((gift) => {
+        if (gift.unlock) return false;
+        if (filter === "cheap") return gift.price <= 50;
+        if (filter === "mid") return gift.price > 50 && gift.price < 299;
+        if (filter === "premium") return gift.price >= 299;
+        return true;
+      }),
+    [visible, filter]
+  );
+
+  const free = visible.filter((gift) => gift.unlock === "subscribe");
+  const promo = visible.filter((gift) => gift.unlock === "promo");
+
+  const renderGrid = (list: Gift[]) => (
+    <div className={styles.giftsGrid}>
+      {list.map((card) => (
+        <div key={card.id} className={styles.giftCard}>
+          <motion.div style={{ height: "100%" }}>
+            <GiftCard gift={card} isStore />
+          </motion.div>
+        </div>
+      ))}
     </div>
-  ));
+  );
 
   return (
     <div id="container" className={styles.container}>
@@ -89,7 +105,7 @@ const App: React.FC = () => {
                     "🎁"
                   )}
                 </span>
-                <span className={styles.livePrice}>★ {gift.price}</span>
+                <span className={styles.livePrice}>★ {gift.price} </span>
               </div>
             ))}
           </div>
@@ -126,19 +142,29 @@ const App: React.FC = () => {
 
         <div className={styles.sectionHead}>
           <span>Кейсы</span>
-          <span className={styles.chevron}>⌄</span>
+          <span className={styles.chevron}>{paid.length}</span>
         </div>
+        {renderGrid(paid)}
 
-        <div className={styles.giftsGrid}>
-          {!loading && GiftList}
-          {!loading && visible.length === 0 && (
-            <div className={styles.empty}>Ничего не найдено</div>
-          )}
-          {cardsData.length === 0 &&
-            Array.from({ length: 9 }).map((_, index) => (
-              <div key={index} className={styles.loadingCard} />
-            ))}
+        <div className={styles.sectionHead}>
+          <span>Бесплатные · за подписку</span>
+          <span className={styles.chevron}>{free.length}</span>
         </div>
+        {renderGrid(free)}
+
+        <div className={styles.sectionHead}>
+          <span>Промокод</span>
+          <span className={styles.chevron}>{promo.length}</span>
+        </div>
+        {renderGrid(promo)}
+
+        {!loading && visible.length === 0 && (
+          <div className={styles.empty}>Ничего не найдено</div>
+        )}
+        {cardsData.length === 0 &&
+          Array.from({ length: 9 }).map((_, index) => (
+            <div key={index} className={styles.loadingCard} />
+          ))}
       </div>
     </div>
   );

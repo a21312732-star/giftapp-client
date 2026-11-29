@@ -7,26 +7,7 @@ import {
 } from "@/types/types";
 import { DEMO_USER_ID } from "@/lib/telegram";
 import WebApp from "@/lib/telegram";
-import promo_caseCaseImg from "@/assets/cases-cropped/promo-case.png";
-import promo_caseItemImg from "@/assets/gifts/teddy.png";
-import farm_caseCaseImg from "@/assets/cases-cropped/farm-case.png";
-import farm_caseItemImg from "@/assets/gifts/birthday-cake.png";
-import flex_caseCaseImg from "@/assets/cases-cropped/flex-case.png";
-import flex_caseItemImg from "@/assets/gifts/trophy.png";
-import fresh_caseCaseImg from "@/assets/cases-cropped/fresh-case.png";
-import fresh_caseItemImg from "@/assets/gifts/rose.png";
-import regular_caseCaseImg from "@/assets/cases-cropped/regular-case.png";
-import regular_caseItemImg from "@/assets/gifts/golden-ring.png";
-import elite_caseCaseImg from "@/assets/cases-cropped/elite-case.png";
-import elite_caseItemImg from "@/assets/gifts/top-hat.png";
-import pride_caseCaseImg from "@/assets/cases-cropped/pride-case.png";
-import pride_caseItemImg from "@/assets/gifts/pot-of-gold.png";
-import vision_caseCaseImg from "@/assets/cases-cropped/vision-case.png";
-import vision_caseItemImg from "@/assets/gifts/crystal-ball.png";
-import star_caseCaseImg from "@/assets/cases-cropped/star-case.png";
-import star_caseItemImg from "@/assets/gifts/lucky-star.png";
-import rgb_castle_caseCaseImg from "@/assets/cases-cropped/rgb-castle-case.png";
-import rgb_castle_caseItemImg from "@/assets/gifts/diamond.png";
+import { casesData } from "./casesData";
 
 /**
  * Deterministic demo data used when the app runs outside Telegram
@@ -38,148 +19,30 @@ const NOW = Date.now();
 const daysAgo = (days: number, hours = 0) =>
   new Date(NOW - days * DAY - hours * 60 * 60 * 1000);
 
-export const gifts: Gift[] = [
-  {
-    id: "gift_promo_case",
-    name: "Promo Case",
-    slug: "promo-case",
-    price: 5,
+const CASE_COLORS = ["#2f8cf0", "#7fd4ff", "#4a6cf7", "#1f9bd1", "#5b8def"];
+
+export const gifts: Gift[] = casesData.map((item, index) => {
+  const maxPrize = Math.max(...item.prizes.map((prize) => prize.price));
+  const topPrize = item.prizes.reduce((best, prize) =>
+    prize.price > best.price ? prize : best
+  );
+  return {
+    id: `gift_${item.slug}`,
+    name: item.name,
+    slug: item.slug,
+    price: item.price,
     currency: "STARS",
     lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
     patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 300,
-    sold: 142,
-    color: "#f2547d",
-    image: promo_caseItemImg,
-    caseImage: promo_caseCaseImg,
-  },
-  {
-    id: "gift_farm_case",
-    name: "Farm Case",
-    slug: "farm-case",
-    price: 15,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 250,
-    sold: 96,
-    color: "#f2b01e",
-    image: farm_caseItemImg,
-    caseImage: farm_caseCaseImg,
-  },
-  {
-    id: "gift_flex_case",
-    name: "Flex Case",
-    slug: "flex-case",
-    price: 25,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 200,
-    sold: 74,
-    color: "#8f6ee6",
-    image: flex_caseItemImg,
-    caseImage: flex_caseCaseImg,
-  },
-  {
-    id: "gift_fresh_case",
-    name: "Fresh Case",
-    slug: "fresh-case",
-    price: 50,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 150,
-    sold: 51,
-    color: "#6fcf97",
-    image: fresh_caseItemImg,
-    caseImage: fresh_caseCaseImg,
-  },
-  {
-    id: "gift_regular_case",
-    name: "Regular Case",
-    slug: "regular-case",
-    price: 99,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 120,
-    sold: 47,
-    color: "#8b97a5",
-    image: regular_caseItemImg,
-    caseImage: regular_caseCaseImg,
-  },
-  {
-    id: "gift_elite_case",
-    name: "Elite Case",
-    slug: "elite-case",
-    price: 99,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 120,
-    sold: 38,
-    color: "#f2c94c",
-    image: elite_caseItemImg,
-    caseImage: elite_caseCaseImg,
-  },
-  {
-    id: "gift_pride_case",
-    name: "Pride Case",
-    slug: "pride-case",
-    price: 99,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 120,
-    sold: 29,
-    color: "#dbe6f2",
-    image: pride_caseItemImg,
-    caseImage: pride_caseCaseImg,
-  },
-  {
-    id: "gift_vision_case",
-    name: "Vision Case",
-    slug: "vision-case",
-    price: 299,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 80,
-    sold: 22,
-    color: "#56ccf2",
-    image: vision_caseItemImg,
-    caseImage: vision_caseCaseImg,
-  },
-  {
-    id: "gift_star_case",
-    name: "Star Case",
-    slug: "star-case",
-    price: 299,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 80,
-    sold: 19,
-    color: "#f2c94c",
-    image: star_caseItemImg,
-    caseImage: star_caseCaseImg,
-  },
-  {
-    id: "gift_rgb_castle_case",
-    name: "RGB Castle Case",
-    slug: "rgb-castle-case",
-    price: 499,
-    currency: "STARS",
-    lottieID: "9bb4660fd33a9a1f04204dafbba1b44f",
-    patternID: "2da562330154b75d2212a2554cd1f754",
-    totalAvailable: 50,
-    sold: 11,
-    color: "#8f6ee6",
-    image: rgb_castle_caseItemImg,
-    caseImage: rgb_castle_caseCaseImg,
-  },
-];
+    totalAvailable: 120 + (index % 5) * 60,
+    sold: 18 + ((index * 17) % 90),
+    color: CASE_COLORS[index % CASE_COLORS.length],
+    image: topPrize.image,
+    caseImage: item.cover,
+    maxPrize,
+    unlock: item.unlock,
+  };
+});
 
 interface PersonSeed {
   id: number;

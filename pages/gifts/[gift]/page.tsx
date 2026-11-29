@@ -6,6 +6,11 @@ import TopBar from "@/components/layout/TopBar";
 import { useNavigate } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
+import {
+  isCaseUnlocked,
+  unlockCase,
+  PROMO_CODE,
+} from "@/lib/demo/unlocks";
 
 interface Item {
   id: string;
@@ -41,6 +46,10 @@ const SingleGift: React.FC = () => {
   const [wonItems, setWonItems] = useState<PlayerItem[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [notice, setNotice] = useState("");
+  const [gate, setGate] = useState<null | "subscribe" | "promo">(null);
+  const [promoInput, setPromoInput] = useState("");
+  const [promoError, setPromoError] = useState("");
+  const [, setUnlockTick] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const [spinId, setSpinId] = useState(0);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -122,17 +131,18 @@ const SingleGift: React.FC = () => {
   }, [casePool]);
 
   const spin = () => {
-    if (!casePool.length || spinning) return;
+    if (!casePool.length || spinning) return false;
 
-    const cost = price * Math.max(1, count);
-    if (!spendStars(cost)) {
+    const spinCount = giftData?.unlock ? 1 : Math.max(1, count);
+    const cost = price * spinCount;
+    if (cost > 0 && !spendStars(cost)) {
       setNotice("Недостаточно звёзд");
       window.setTimeout(() => setNotice(""), 2000);
-      return;
+      return false;
     }
     setNotice("");
 
-    const picked = Array.from({ length: Math.max(1, count) }, pickPrize);
+    const picked = Array.from({ length: spinCount }, pickPrize);
     const nextRows = picked.map((winner) => {
       const cells = buildCells(50);
       cells[WIN_INDEX] = winner;
@@ -173,6 +183,7 @@ const SingleGift: React.FC = () => {
       );
       setWonItems(created);
     }, fast ? 1800 : 3900);
+    return true;
   };
 
   const startDemo = () => {
@@ -201,6 +212,30 @@ const SingleGift: React.FC = () => {
       setDemoBusy(false);
       setDemoWinner(winner);
     }, 3400);
+  };
+
+  const handleOpen = () => {
+    if (!giftData || spinning) return;
+    if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
+      setGate(giftData.unlock);
+      setPromoError("");
+      return;
+    }
+    if (spin()) setStarted(true);
+  };
+
+  const confirmUnlock = () => {
+    if (!giftData) return;
+    if (giftData.unlock === "promo") {
+      if (promoInput.trim().toUpperCase() !== PROMO_CODE) {
+        setPromoError("Неверный промокод");
+        return;
+      }
+    }
+    unlockCase(giftData.slug);
+    setUnlockTick((value) => value + 1);
+    setGate(null);
+    if (spin()) setStarted(true);
   };
 
   if (isLoading) {
@@ -240,6 +275,13 @@ const SingleGift: React.FC = () => {
               alt={giftData.name}
             />
             <h1 className={styles.heroTitle}>{giftData.name}</h1>
+            {giftData.unlock && (
+              <span className={styles.unlockBadge}>
+                {giftData.unlock === "promo"
+                  ? "Бесплатно · по промокоду"
+                  : "Бесплатно · за подписку"}
+              </span>
+            )}
             <div className={styles.heroActions}>
               <button className={styles.demoBtn} type="button" onClick={startDemo}>
                 Демо
@@ -250,12 +292,15 @@ const SingleGift: React.FC = () => {
               <button
                 className={styles.openBtn}
                 type="button"
-                onClick={() => {
-                  setStarted(true);
-                  spin();
-                }}
+                onClick={handleOpen}
               >
-                Открыть за {giftData.price} ★
+                {giftData.unlock
+                  ? !isCaseUnlocked(giftData.slug)
+                    ? giftData.unlock === "promo"
+                      ? "Ввести промокод"
+                      : "Открыть по подписке"
+                    : "Открыть бесплатно"
+                  : `Открыть за ${giftData.price} ★`}
               </button>
             </div>
             {notice && <div className={styles.notice}>{notice}</div>}
@@ -350,6 +395,8 @@ const SingleGift: React.FC = () => {
             <span>
               {spinning
                 ? "Открываем..."
+                : giftData.unlock
+                ? "Открыть бесплатно"
                 : `Испытай удачу · ★ ${price * count}`}
             </span>
             <small>
@@ -365,8 +412,9 @@ const SingleGift: React.FC = () => {
         {notice && <div className={styles.notice}>{notice}</div>}
 
         <div className={styles.controls}>
-          <div className={styles.counts}>
-            {[1, 2, 3, 4, 5].map((value) => (
+          {!giftData.unlock && (
+            <div className={styles.counts}>
+              {[1, 2, 3, 4, 5].map((value) => (
               <button
                 key={value}
                 type="button"
@@ -388,7 +436,8 @@ const SingleGift: React.FC = () => {
                 {value}
               </button>
             ))}
-          </div>
+            </div>
+          )}
           <label className={styles.check}>
             <input type="checkbox" checked={fast} onChange={(event) => setFast(event.target.checked)} />
             <span>Быстро</span>
@@ -465,6 +514,62 @@ const SingleGift: React.FC = () => {
                 Ещё раз
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {gate && (
+        <div className={styles.demoOverlay} onClick={() => setGate(null)}>
+          <div
+            className={styles.gateModal}
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className={styles.demoHead}>
+              <span>
+                {gate === "promo" ? "Промокод" : "Кейс для подписчиков"}
+              </span>
+              <button
+                className={styles.demoClose}
+                type="button"
+                onClick={() => setGate(null)}
+              >
+                ×
+              </button>
+            </div>
+
+            {gate === "promo" ? (
+              <>
+                <p className={styles.gateText}>
+                  Введи промокод, чтобы открыть кейс бесплатно. Демо-код:{" "}
+                  <strong>{PROMO_CODE}</strong>
+                </p>
+                <input
+                  className={styles.gateInput}
+                  value={promoInput}
+                  onChange={(event) => {
+                    setPromoInput(event.target.value);
+                    setPromoError("");
+                  }}
+                  placeholder="Промокод"
+                />
+                {promoError && (
+                  <span className={styles.gateError}>{promoError}</span>
+                )}
+              </>
+            ) : (
+              <p className={styles.gateText}>
+                Подпишись на канал Gifter, чтобы открыть этот кейс бесплатно.
+                После подписки нажми кнопку ниже.
+              </p>
+            )}
+
+            <button
+              className={styles.gateButton}
+              type="button"
+              onClick={confirmUnlock}
+            >
+              {gate === "promo" ? "Открыть кейс" : "Я подписался"}
+            </button>
           </div>
         </div>
       )}
