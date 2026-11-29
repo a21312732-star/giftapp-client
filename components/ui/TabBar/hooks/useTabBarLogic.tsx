@@ -6,7 +6,6 @@ import ProfileIcon from "@/components/icons/tabs/Profile";
 import TasksIcon from "@/components/icons/tabs/Tasks";
 import CrashIcon from "@/components/icons/tabs/Crash";
 import PvPIcon from "@/components/icons/tabs/PvP";
-import SearchTabIcon from "@/components/icons/tabs/SearchTab";
 import { useTabBarVisible } from "./useTabBarVisible";
 
 export const tabConfigs = [
@@ -14,7 +13,6 @@ export const tabConfigs = [
   { label: "Задания", route: "tasks" },
   { label: "Краш", route: "crash" },
   { label: "PvP", route: "pvp" },
-  { label: "Розыск", route: "search" },
   { label: "Профиль", route: "profile" },
 ];
 
@@ -26,7 +24,6 @@ const routeIcons: Record<string, ComponentType> = {
   tasks: TasksIcon,
   crash: CrashIcon,
   pvp: PvPIcon,
-  search: SearchTabIcon,
 };
 
 export const useTabBarLogic = (

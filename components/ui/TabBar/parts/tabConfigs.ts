@@ -10,7 +10,6 @@ export const useTabConfigs = () => {
       { label: "Задания", route: "tasks" },
       { label: "Краш", route: "crash" },
       { label: "PvP", route: "pvp" },
-      { label: "Розыск", route: "search" },
       { label: "Профиль", route: "profile" },
     ],
     []
