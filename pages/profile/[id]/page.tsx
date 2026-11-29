@@ -18,6 +18,12 @@ import { useLoadUser } from "./hooks/useLoadUser";
 import { useLoadPage } from "./hooks/useLoadPage";
 import constant from "@/constants";
 
+const encodeWithdrawName = (name: string) =>
+  btoa(unescape(encodeURIComponent(name)))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+
 const Profile: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [hasNext] = useState(true);
@@ -236,11 +242,24 @@ const Profile: React.FC = () => {
             {withdrawUid && (
               <div className={styles.wdSupport}>
                 <p>
-                  Для вывода напиши в поддержку:{" "}
-                  <strong>{constant.SUPPORT_USERNAME}</strong>
+                  Заявка уйдёт администратору GiftStar. Он подтвердит вывод,
+                  после этого подарок отправит поддержка{" "}
+                  <strong>{constant.SUPPORT_USERNAME}</strong>.
                 </p>
                 <a
                   className={styles.wdSupportButton}
+                  href={`https://t.me/${constant.BOT_USERNAME}?start=wd_${
+                    items.find((item) => item.uid === withdrawUid)?.price ?? 0
+                  }_${encodeWithdrawName(
+                    items.find((item) => item.uid === withdrawUid)?.name ?? ""
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Отправить запрос
+                </a>
+                <a
+                  className={styles.wdSupportLink}
                   href={`https://t.me/${constant.SUPPORT_USERNAME.replace("@", "")}`}
                   target="_blank"
                   rel="noreferrer"

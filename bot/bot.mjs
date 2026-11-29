@@ -64,6 +64,56 @@ const sendStart = async (chatId, firstName) => {
   });
 };
 
+const decodeName = (value) => {
+  try {
+    const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+    return decodeURIComponent(escape(Buffer.from(base64, "base64").toString("binary")));
+  } catch {
+    return "подарок";
+  }
+};
+
+const handleWithdraw = async (msg, payload) => {
+  const [, price, encoded] = payload.split("_");
+  const name = decodeName(encoded || "");
+  const user = msg.from;
+  const requestId = `${user.id}-${Date.now()}`;
+
+  await api("sendMessage", {
+    chat_id: msg.chat.id,
+    text:
+      "Заявка на вывод отправлена.\n" +
+      `Подарок: ${name}\n` +
+      `Сумма: ★ ${price}\n\n` +
+      "Администратор подтвердит вывод, после этого с тобой свяжется поддержка.",
+  });
+
+  if (!ADMIN_ID) {
+    console.log(
+      `Заявка на вывод от ${user.id} (${name}, ${price}★), но ADMIN_ID не задан.`
+    );
+    return;
+  }
+
+  await api("sendMessage", {
+    chat_id: ADMIN_ID,
+    text:
+      "Заявка на вывод\n" +
+      `Пользователь: ${user.first_name || ""} @${user.username || "без_username"} (ID ${user.id})\n` +
+      `Подарок: ${name}\n` +
+      `Сумма: ★ ${price}\n` +
+      `Заявка: ${requestId}`,
+    reply_markup: {
+      inline_keyboard: [
+        [
+          { text: "Подтвердить", callback_data: `withdraw:ok:${requestId}` },
+          { text: "Отклонить", callback_data: `withdraw:no:${requestId}` },
+        ],
+      ],
+    },
+  });
+};
+
 const sendId = async (chatId, userId) => {
   await api("sendMessage", {
     chat_id: chatId,
@@ -85,7 +135,12 @@ const handleUpdate = async (update) => {
     const text = (msg.text || "").trim();
     const firstName = msg.from?.first_name || "";
 
-    if (text === "/start") {
+    if (text.startsWith("/start")) {
+      const payload = text.slice(6).trim();
+      if (payload.startsWith("wd_")) {
+        await handleWithdraw(msg, payload);
+        return;
+      }
       await sendStart(chatId, firstName);
       return;
     }
