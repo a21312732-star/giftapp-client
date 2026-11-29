@@ -7,12 +7,16 @@ export interface PlayerItem {
   name: string;
   price: number;
   image?: string;
+  locked?: boolean;
 }
 
 export interface PlayerState {
   balance: number;
   items: PlayerItem[];
+  invites: number;
 }
+
+export const INVITES_TO_UNLOCK = 5;
 
 const KEY = "gifter_player_v2";
 const START_BALANCE = 1000;
@@ -35,6 +39,7 @@ const load = (): PlayerState => {
       if (typeof parsed.balance === "number" && Array.isArray(parsed.items)) {
         return {
           ...parsed,
+          invites: typeof parsed.invites === "number" ? parsed.invites : 0,
           items: parsed.items.map((item) => ({
             ...item,
             price: PRICE_FIX[item.name] ?? item.price,
@@ -46,7 +51,7 @@ const load = (): PlayerState => {
   } catch {
     /* noop */
   }
-  return { balance: START_BALANCE, items: [] };
+  return { balance: START_BALANCE, items: [], invites: 0 };
 };
 
 let state: PlayerState = load();
@@ -104,17 +109,26 @@ export const addItems = (items: Omit<PlayerItem, "uid">[]) => {
   return created;
 };
 
+export const isItemLocked = (item: PlayerItem) =>
+  Boolean(item.locked) && state.invites < INVITES_TO_UNLOCK;
+
 export const sellItem = (uid: string) => {
   const item = state.items.find((entry) => entry.uid === uid);
-  if (!item) return;
+  if (!item || isItemLocked(item)) return false;
   update({
     items: state.items.filter((entry) => entry.uid !== uid),
     balance: state.balance + item.price,
   });
+  return true;
+};
+
+export const addInvite = () => {
+  if (state.invites >= INVITES_TO_UNLOCK) return;
+  update({ invites: Math.min(INVITES_TO_UNLOCK, state.invites + 1) });
 };
 
 export const resetPlayer = () => {
-  state = { balance: START_BALANCE, items: [] };
+  state = { balance: START_BALANCE, items: [], invites: 0 };
   save();
   emit();
 };

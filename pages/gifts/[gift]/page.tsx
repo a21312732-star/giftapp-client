@@ -5,7 +5,14 @@ import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
-import { addItems, sellItem, spendStars, type PlayerItem } from "@/lib/demo/player";
+import {
+  addItems,
+  sellItem,
+  spendStars,
+  isItemLocked,
+  INVITES_TO_UNLOCK,
+  type PlayerItem,
+} from "@/lib/demo/player";
 import {
   isCaseUnlocked,
   unlockCase,
@@ -144,33 +151,16 @@ const SingleGift: React.FC = () => {
   const GAP = 4;
 
   const itemPool = useMemo(
-    () =>
-      casePool
-        .filter((prize) => !prize.id.startsWith("star_"))
-        .sort((a, b) => a.price - b.price),
-    [casePool]
-  );
-
-  const starPool = useMemo(
-    () =>
-      casePool
-        .filter((prize) => prize.id.startsWith("star_"))
-        .sort((a, b) => a.price - b.price),
+    () => [...casePool].sort((a, b) => a.price - b.price),
     [casePool]
   );
 
   const pickPrize = (): Item => {
-    // very rare jackpot from the most expensive items
-    if (Math.random() < 0.0002) {
-      const top = itemPool.slice(-8);
-      return top[Math.floor(Math.random() * top.length)];
-    }
-
-    // cheap stars/NFTs are much more likely, expensive items are heavily cut
-    const useStar = Math.random() < 0.6;
-    const cheapItems = itemPool.slice(0, Math.max(1, Math.ceil(itemPool.length * 0.65)));
-    const pool = useStar && starPool.length ? starPool : cheapItems;
-    const index = Math.floor(Math.pow(Math.random(), 3.2) * pool.length);
+    // Cheap prizes dominate the reel: the average return stays below the
+    // case price, and nothing above 3x the price can drop.
+    const pool = [...itemPool].sort((a, b) => a.price - b.price);
+    if (!pool.length) return giftData as Item;
+    const index = Math.floor(Math.pow(Math.random(), 6) * pool.length);
     return pool[Math.min(pool.length - 1, index)];
   };
 
@@ -247,6 +237,7 @@ const SingleGift: React.FC = () => {
           name: gift.name,
           price: gift.price,
           image: gift.image,
+          locked: giftData?.unlock === "subscribe",
         }))
       );
       setWonItems(created);
@@ -405,32 +396,44 @@ const SingleGift: React.FC = () => {
                     <strong>{gift.name}</strong>
                     <small>★ {gift.price}</small>
                   </div>
-                  <button
-                    className={styles.resultSell}
-                    type="button"
-                    onClick={() => {
-                      sellItem(gift.uid);
-                      setWonItems((list) =>
-                        list.filter((entry) => entry.uid !== gift.uid)
-                      );
-                    }}
-                  >
-                    Продать
-                  </button>
+                  {isItemLocked(gift) ? (
+                    <span className={styles.resultLocked}>
+                      🔒 {INVITES_TO_UNLOCK} друзей
+                    </span>
+                  ) : (
+                    <button
+                      className={styles.resultSell}
+                      type="button"
+                      onClick={() => {
+                        sellItem(gift.uid);
+                        setWonItems((list) =>
+                          list.filter((entry) => entry.uid !== gift.uid)
+                        );
+                      }}
+                    >
+                      Продать
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
             <div className={styles.resultButtons}>
-              <button
-                className={styles.sellAllButton}
-                type="button"
-                onClick={() => {
-                  wonItems.forEach((gift) => sellItem(gift.uid));
-                  setWonItems([]);
-                }}
-              >
-                Продать всё
-              </button>
+              {wonItems.some((gift) => !isItemLocked(gift)) && (
+                <button
+                  className={styles.sellAllButton}
+                  type="button"
+                  onClick={() => {
+                    wonItems.forEach((gift) => {
+                      if (!isItemLocked(gift)) sellItem(gift.uid);
+                    });
+                    setWonItems((list) =>
+                      list.filter((gift) => isItemLocked(gift))
+                    );
+                  }}
+                >
+                  Продать всё
+                </button>
+              )}
               <button
                 className={styles.againButton}
                 type="button"

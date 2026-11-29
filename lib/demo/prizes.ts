@@ -13,8 +13,23 @@ export const prizes: Prize[] = [
 
 export const starPrizes: Prize[] = [];
 
-export const poolFor = (slug: string): Prize[] =>
-  casesData.find((item) => item.slug === slug)?.prizes ?? [];
+const MAX_WIN_MULTIPLIER = 3;
+const FREE_CASE_LIMIT = 800;
+
+/**
+ * Only prizes up to 3x the case price can actually drop: no jackpots that
+ * pay for dozens of openings. Free cases are capped at 800 stars.
+ */
+export const poolFor = (slug: string): Prize[] => {
+  const item = casesData.find((entry) => entry.slug === slug);
+  if (!item) return [];
+  const limit =
+    item.price > 0 ? item.price * MAX_WIN_MULTIPLIER : FREE_CASE_LIMIT;
+  const allowed = item.prizes.filter((prize) => prize.price <= limit);
+  if (allowed.length) return allowed;
+  const cheapest = [...item.prizes].sort((a, b) => a.price - b.price)[0];
+  return cheapest ? [cheapest] : [];
+};
 
 export const starName = (value: number) => {
   const mod10 = value % 10;

@@ -381,3 +381,70 @@
   font-size: 0.62rem;
   font-weight: 700;
 }
+
+
+.inviteBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--theme-tiles-bg);
+  border: 1px solid var(--theme-border);
+}
+
+.inviteTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.inviteTop span:last-child {
+  color: #7fd4ff;
+}
+
+.inviteBar {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgba(127, 212, 255, 0.15);
+  overflow: hidden;
+}
+
+.inviteBar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6fd0ff, #2f8cf0);
+}
+
+.inviteText {
+  margin: 0;
+  font-size: 0.62rem;
+  line-height: 1.4;
+  color: var(--theme-subtitle);
+}
+
+.inviteButton {
+  height: 2.1rem;
+  border-radius: 0.5rem;
+  background: rgba(47, 140, 240, 0.16);
+  border: 1px solid rgba(127, 212, 255, 0.4);
+  color: #bfe9ff;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.invLocked {
+  flex: 0 0 auto;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #f2c94c;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.4rem;
+  background: rgba(242, 201, 76, 0.12);
+  border: 1px solid rgba(242, 201, 76, 0.35);
+  white-space: nowrap;
+}

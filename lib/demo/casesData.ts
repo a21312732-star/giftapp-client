@@ -316,7 +316,7 @@ const seeds: CaseSeed[] = [
   },
   {
     slug: "subscriber-case",
-    name: "Кейс подписчика",
+    name: "Снежный бонус",
     price: 0,
     coverKey: "snegoviki",
     unlock: "subscribe",
@@ -337,7 +337,7 @@ const seeds: CaseSeed[] = [
   },
   {
     slug: "snow-bonus",
-    name: "Снежный бонус",
+    name: "Кейс подписчика",
     price: 0,
     coverKey: "yolochnye-igrushki",
     unlock: "subscribe",
