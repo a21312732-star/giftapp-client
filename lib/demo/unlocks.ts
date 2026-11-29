@@ -37,6 +37,16 @@ const readUsed = (): Record<string, boolean> => {
 
 export const isPromoUsed = (slug: string) => Boolean(readUsed()[slug]);
 
+export const clearPromoUsed = (slug: string) => {
+  const map = readUsed();
+  delete map[slug];
+  try {
+    window.localStorage.setItem(USED_KEY, JSON.stringify(map));
+  } catch {
+    /* noop */
+  }
+};
+
 export const markPromoUsed = (slug: string) => {
   const map = readUsed();
   map[slug] = true;

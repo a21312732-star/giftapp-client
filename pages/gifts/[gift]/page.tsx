@@ -27,6 +27,7 @@ import {
   unlockCase,
   isPromoUsed,
   markPromoUsed,
+  clearPromoUsed,
 } from "@/lib/demo/unlocks";
 
 interface Item {
@@ -352,7 +353,11 @@ const SingleGift: React.FC = () => {
   const handleOpen = () => {
     if (!giftData || spinning) return;
     if (cooldownHours > 0 && cooldownMs > 0) return;
-    if (giftData.unlock === "promo" && promoUsed) return;
+    if (giftData.unlock === "promo" && promoUsed) {
+      setGate("promo");
+      setPromoError("");
+      return;
+    }
     if (giftData.unlock && !isCaseUnlocked(giftData.slug)) {
       setGate(giftData.unlock);
       setPromoError("");
@@ -369,6 +374,8 @@ const SingleGift: React.FC = () => {
         setPromoError(result?.error || "Не удалось активировать промокод");
         return;
       }
+      clearPromoUsed(giftData.slug);
+      setPromoUsed(false);
       setPromoError("");
     }
     unlockCase(giftData.slug);
@@ -433,13 +440,10 @@ const SingleGift: React.FC = () => {
                 className={styles.openBtn}
                 type="button"
                 onClick={handleOpen}
-                disabled={
-                  (cooldownHours > 0 && cooldownMs > 0) ||
-                  (giftData.unlock === "promo" && promoUsed)
-                }
+                disabled={cooldownHours > 0 && cooldownMs > 0}
               >
                 {giftData.unlock === "promo" && promoUsed
-                  ? "Промокод использован"
+                  ? "Ввести другой промокод"
                   : cooldownHours > 0 && cooldownMs > 0
                   ? `Открыть через ${formatCooldown(cooldownMs)}`
                   : giftData.unlock

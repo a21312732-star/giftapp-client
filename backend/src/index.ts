@@ -329,12 +329,10 @@ const handlePromo = async (env: Env, body: any) => {
     .bind(code, user.id)
     .first();
   if (already) {
-    return json({
-      ok: true,
-      already: true,
-      caseSlug: promo.case_slug,
-      remaining: promo.max_uses - promo.used,
-    });
+    return json(
+      { ok: false, error: "Этот промокод уже активирован на твоём аккаунте" },
+      409
+    );
   }
 
   if (promo.used >= promo.max_uses) {
@@ -347,7 +345,10 @@ const handlePromo = async (env: Env, body: any) => {
     .bind(code, user.id, Date.now())
     .run();
   if (!insert.meta.changes) {
-    return json({ ok: true, already: true, caseSlug: promo.case_slug });
+    return json(
+      { ok: false, error: "Этот промокод уже активирован на твоём аккаунте" },
+      409
+    );
   }
 
   const update = await env.DB.prepare(
