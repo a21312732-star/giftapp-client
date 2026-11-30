@@ -258,14 +258,14 @@ const SingleGift: React.FC = () => {
       Math.exp(-lambda * (prize.price - min))
     );
 
-    // Free cases: 80% goes to Bear/Heart (40% each when both are present),
-    // the remaining 20% is split between the other prizes.
+    // Free cases: 90% goes to Bear/Heart (45% each when both are present),
+    // the remaining 10% is split between the other prizes.
     if (giftData && giftData.price === 0) {
       const specials = pool.filter(
         (prize) => prize.name === "Bear" || prize.name === "Heart"
       );
       if (specials.length) {
-        if (Math.random() < 0.8) {
+        if (Math.random() < 0.9) {
           return specials[Math.floor(Math.random() * specials.length)];
         }
         const rest = pool.filter(
@@ -282,6 +282,54 @@ const SingleGift: React.FC = () => {
             if (restRoll <= 0) return rest[index];
           }
           return rest[0];
+        }
+      }
+    }
+
+    // Paid cases: 70% of drops are below the case price (no recoup), 20% give
+    // up to +30%, 9% give up to +100%, 1% goes to the top prizes.
+    if (giftData && giftData.price > 0) {
+      const price = giftData.price;
+      const buckets = [
+        { share: 0.7, items: pool.filter((prize) => prize.price < price) },
+        {
+          share: 0.2,
+          items: pool.filter(
+            (prize) => prize.price >= price && prize.price < price * 1.3
+          ),
+        },
+        {
+          share: 0.09,
+          items: pool.filter(
+            (prize) => prize.price >= price * 1.3 && prize.price <= price * 2
+          ),
+        },
+        { share: 0.01, items: pool.filter((prize) => prize.price > price * 2) },
+      ].filter((bucket) => bucket.items.length > 0);
+
+      if (buckets.length) {
+        const shareTotal = buckets.reduce(
+          (sum, bucket) => sum + bucket.share,
+          0
+        );
+        let bucketRoll = Math.random();
+        for (const bucket of buckets) {
+          bucketRoll -= bucket.share / shareTotal;
+          if (bucketRoll <= 0) {
+            const bucketWeights = bucket.items.map((prize) =>
+              Math.exp(-lambda * (prize.price - min))
+            );
+            const bucketTotal = bucketWeights.reduce(
+              (sum, weight) => sum + weight,
+              0
+            );
+            let rollInBucket = Math.random() * bucketTotal;
+            for (let index = 0; index < bucket.items.length; index += 1) {
+              rollInBucket -= bucketWeights[index];
+              if (rollInBucket <= 0) return bucket.items[index];
+            }
+            return bucket.items[0];
+          }
         }
       }
     }
