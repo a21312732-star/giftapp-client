@@ -402,10 +402,6 @@ const handleTelegram = async (env: Env, request: Request) => {
         return new Response("ok");
       }
 
-      const existed = await env.DB.prepare(`SELECT id FROM users WHERE id = ?`)
-        .bind(user.id)
-        .first();
-
       await env.DB.prepare(
         `INSERT INTO users (id, username, first_name, balance, received, invites, created_at)
          VALUES (?, ?, ?, 0, 0, 0, ?)
@@ -414,7 +410,7 @@ const handleTelegram = async (env: Env, request: Request) => {
         .bind(user.id, user.username || "", user.first_name || "", Date.now())
         .run();
 
-      if (!existed && payload.startsWith("ref_")) {
+      if (payload.startsWith("ref_")) {
         const inviter = Number(payload.slice(4));
         if (inviter && inviter !== user.id) {
           const insert = await env.DB.prepare(

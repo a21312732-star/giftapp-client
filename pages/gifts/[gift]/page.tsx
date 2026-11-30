@@ -18,6 +18,7 @@ import {
   sellItem,
   spendStars,
   isItemLocked,
+  syncFromServer,
   usePlayer,
   INVITES_TO_UNLOCK,
   type PlayerItem,
@@ -105,6 +106,12 @@ const SingleGift: React.FC = () => {
       navigate(`/gifts/${LEGACY_SLUGS[giftSlug]}`, { replace: true });
     }
   }, [giftSlug, navigate]);
+
+  // Invites are counted on the server, so refresh them before deciding whether
+  // a gift from a free case can already be sold or withdrawn.
+  useEffect(() => {
+    void syncFromServer();
+  }, []);
 
   const cooldownHours =
     giftData?.cooldownHours ??
@@ -692,7 +699,7 @@ const SingleGift: React.FC = () => {
               </button>
             </div>
             <p className={styles.gateText}>
-              Пригласи 5 друзей, чтобы вывести этот подарок.
+              Пригласи 5 друзей — откроются продажа и вывод этого подарка.
             </p>
             <div className={styles.inviteProgress}>
               <span
