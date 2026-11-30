@@ -8,7 +8,7 @@ import TopBar from "@/components/layout/TopBar";
 import {
   usePlayer,
   sellItem,
-  isItemLocked,
+  canSellItem,
   TOPUP_TO_WITHDRAW,
 } from "@/lib/demo/player";
 import starImg from "@/assets/market/star.png";
@@ -113,13 +113,13 @@ const Profile: React.FC = () => {
               >
                 Вывести подарок
               </button>
-              {items.some((item) => !isItemLocked(item)) && (
+              {items.some((item) => canSellItem(item)) && (
                 <button
                   className={styles.invSellAll}
                   type="button"
                   onClick={() =>
                     items.forEach((item) => {
-                      if (!isItemLocked(item)) sellItem(item.uid);
+                      if (canSellItem(item)) sellItem(item.uid);
                     })
                   }
                 >
@@ -149,13 +149,17 @@ const Profile: React.FC = () => {
                     <strong>{item.name}</strong>
                     <small>★ {item.price}</small>
                   </div>
-                  <button
-                    className={styles.invSell}
-                    type="button"
-                    onClick={() => sellItem(item.uid)}
-                  >
-                    Продать
-                  </button>
+                  {canSellItem(item) ? (
+                    <button
+                      className={styles.invSell}
+                      type="button"
+                      onClick={() => sellItem(item.uid)}
+                    >
+                      Продать
+                    </button>
+                  ) : (
+                    <span className={styles.invLocked}>Только вывод</span>
+                  )}
                 </div>
               ))}
             </div>
@@ -184,7 +188,7 @@ const Profile: React.FC = () => {
             {items.length ? (
               <div className={styles.wdList}>
                 {items.map((item) => {
-                  const locked = isItemLocked(item);
+                  const locked = !canSellItem(item);
                   return (
                     <button
                       key={item.uid}
@@ -207,7 +211,7 @@ const Profile: React.FC = () => {
                         <strong>{item.name}</strong>
                         <small>★ {item.price}</small>
                       </span>
-                      {locked && <span className={styles.wdLocked}>Заблокировано</span>}
+                      {locked && <span className={styles.wdLocked}>Только вывод</span>}
                     </button>
                   );
                 })}

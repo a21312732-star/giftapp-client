@@ -6,7 +6,6 @@ import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
-import { shareReferral } from "@/lib/referral";
 import { activatePromo, checkSubscription } from "@/lib/serverApi";
 import {
   cooldownLeft,
@@ -17,10 +16,9 @@ import {
   addItems,
   sellItem,
   spendStars,
-  isItemLocked,
+  canSellItem,
   syncFromServer,
   usePlayer,
-  INVITES_TO_UNLOCK,
   TOPUP_TO_WITHDRAW,
   type PlayerItem,
 } from "@/lib/demo/player";
@@ -100,7 +98,7 @@ const SingleGift: React.FC = () => {
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
   const { gift: giftSlug } = useParams<{ gift: string }>();
-  const { invites, topup } = usePlayer();
+  const { topup } = usePlayer();
 
   useEffect(() => {
     if (giftSlug && LEGACY_SLUGS[giftSlug]) {
@@ -546,15 +544,7 @@ const SingleGift: React.FC = () => {
                     <strong>{gift.name}</strong>
                     <small>★ {gift.price}</small>
                   </div>
-                  {isItemLocked(gift) ? (
-                    <button
-                      className={styles.resultWithdraw}
-                      type="button"
-                      onClick={() => setWithdrawGate(true)}
-                    >
-                      Вывести
-                    </button>
-                  ) : (
+                  {canSellItem(gift) ? (
                     <button
                       className={styles.resultSell}
                       type="button"
@@ -567,6 +557,14 @@ const SingleGift: React.FC = () => {
                     >
                       Продать
                     </button>
+                  ) : (
+                    <button
+                      className={styles.resultWithdraw}
+                      type="button"
+                      onClick={() => setWithdrawGate(true)}
+                    >
+                      Вывести
+                    </button>
                   )}
                 </div>
               ))}
@@ -574,16 +572,16 @@ const SingleGift: React.FC = () => {
             <div className={styles.resultButtons}>
               {!giftData.unlock &&
                 !giftData.daily &&
-                wonItems.some((gift) => !isItemLocked(gift)) && (
+                wonItems.some((gift) => canSellItem(gift)) && (
                 <button
                   className={styles.sellAllButton}
                   type="button"
                   onClick={() => {
                     wonItems.forEach((gift) => {
-                      if (!isItemLocked(gift)) sellItem(gift.uid);
+                      if (canSellItem(gift)) sellItem(gift.uid);
                     });
                     setWonItems((list) =>
-                      list.filter((gift) => isItemLocked(gift))
+                      list.filter((gift) => !canSellItem(gift))
                     );
                   }}
                 >
@@ -700,27 +698,7 @@ const SingleGift: React.FC = () => {
               </button>
             </div>
             <p className={styles.gateText}>
-              Пригласи 5 друзей — откроются продажа и вывод этого подарка.
-            </p>
-            <div className={styles.inviteProgress}>
-              <span
-                style={{
-                  width: `${Math.min(100, (invites / INVITES_TO_UNLOCK) * 100)}%`,
-                }}
-              />
-            </div>
-            <div className={styles.inviteCount}>
-              {invites}/{INVITES_TO_UNLOCK}
-            </div>
-            <button
-              className={styles.gateButton}
-              type="button"
-              onClick={shareReferral}
-            >
-              Пригласить
-            </button>
-
-            <p className={styles.gateText}>
+              Подарок из бесплатного кейса нельзя продать — только вывести.
               Для вывода нужно один раз пополнить баланс на{" "}
               {TOPUP_TO_WITHDRAW}★.
             </p>

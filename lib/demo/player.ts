@@ -160,16 +160,17 @@ export const addItems = (items: Omit<PlayerItem, "uid">[]) => {
   return created;
 };
 
-// The friend-invite gate is gone: gifts from free cases can be sold right away.
-// The `locked` flag is kept only to mark gifts that came from a free case,
-// because those still require a 25★ top-up before withdrawal.
+// Gifts from free (subscription) cases cannot be sold at all: they can only be
+// withdrawn, and withdrawal requires a 25★ top-up. The `locked` flag marks them.
 export const isFreeCaseGift = (item: PlayerItem) => Boolean(item.locked);
+
+export const canSellItem = (item: PlayerItem) => !item.locked;
 
 export const isItemLocked = () => false;
 
 export const sellItem = (uid: string) => {
   const item = state.items.find((entry) => entry.uid === uid);
-  if (!item || isItemLocked(item)) return false;
+  if (!item || !canSellItem(item)) return false;
   update({
     items: state.items.filter((entry) => entry.uid !== uid),
     balance: state.balance + item.price,
