@@ -257,6 +257,35 @@ const SingleGift: React.FC = () => {
     const weights = pool.map((prize) =>
       Math.exp(-lambda * (prize.price - min))
     );
+
+    // Free cases: 80% goes to Bear/Heart (40% each when both are present),
+    // the remaining 20% is split between the other prizes.
+    if (giftData && giftData.price === 0) {
+      const specials = pool.filter(
+        (prize) => prize.name === "Bear" || prize.name === "Heart"
+      );
+      if (specials.length) {
+        if (Math.random() < 0.8) {
+          return specials[Math.floor(Math.random() * specials.length)];
+        }
+        const rest = pool.filter(
+          (prize) => prize.name !== "Bear" && prize.name !== "Heart"
+        );
+        if (rest.length) {
+          const restWeights = rest.map((prize) =>
+            Math.exp(-lambda * (prize.price - min))
+          );
+          const restTotal = restWeights.reduce((sum, weight) => sum + weight, 0);
+          let restRoll = Math.random() * restTotal;
+          for (let index = 0; index < rest.length; index += 1) {
+            restRoll -= restWeights[index];
+            if (restRoll <= 0) return rest[index];
+          }
+          return rest[0];
+        }
+      }
+    }
+
     const total = weights.reduce((sum, weight) => sum + weight, 0);
     let roll = Math.random() * total;
     for (let index = 0; index < pool.length; index += 1) {
