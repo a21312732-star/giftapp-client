@@ -160,8 +160,12 @@ export const addItems = (items: Omit<PlayerItem, "uid">[]) => {
   return created;
 };
 
-export const isItemLocked = (item: PlayerItem) =>
-  Boolean(item.locked) && state.invites < INVITES_TO_UNLOCK;
+// The friend-invite gate is gone: gifts from free cases can be sold right away.
+// The `locked` flag is kept only to mark gifts that came from a free case,
+// because those still require a 25★ top-up before withdrawal.
+export const isFreeCaseGift = (item: PlayerItem) => Boolean(item.locked);
+
+export const isItemLocked = () => false;
 
 export const sellItem = (uid: string) => {
   const item = state.items.find((entry) => entry.uid === uid);

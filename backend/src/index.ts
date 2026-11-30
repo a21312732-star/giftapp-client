@@ -280,25 +280,33 @@ const handleWithdrawRequest = async (
   msg: any,
   payload: string
 ) => {
-  const [, price, encoded] = payload.split("_");
+  const parts = payload.split("_");
+  const price = parts[1];
+  // New links look like wd_<price>_<1|0>_<name>; 1 means a gift from a free case.
+  const freeCase = parts[2] === "0" ? false : true;
+  const encoded = parts[2] === "0" || parts[2] === "1"
+    ? parts.slice(3).join("_")
+    : parts.slice(2).join("_");
   const name = decodeName(encoded || "");
   const requestId = `${msg.from.id}-${Date.now()}`;
 
-  const paid = await env.DB.prepare(
-    `SELECT COALESCE(SUM(amount), 0) AS total FROM payments WHERE user_id = ? AND status = 'paid'`
-  )
-    .bind(msg.from.id)
-    .first<{ total: number }>();
+  if (freeCase) {
+    const paid = await env.DB.prepare(
+      `SELECT COALESCE(SUM(amount), 0) AS total FROM payments WHERE user_id = ? AND status = 'paid'`
+    )
+      .bind(msg.from.id)
+      .first<{ total: number }>();
 
-  if ((paid?.total ?? 0) < 25) {
-    await tg(env, "sendMessage", {
-      chat_id: msg.chat.id,
-      text:
-        "Вывод подарков доступен после пополнения баланса на 25★.\n" +
-        `Сейчас пополнено: ★ ${paid?.total ?? 0} из 25.\n\n` +
-        "Пополнить можно в приложении GiftStar.",
-    });
-    return;
+    if ((paid?.total ?? 0) < 25) {
+      await tg(env, "sendMessage", {
+        chat_id: msg.chat.id,
+        text:
+          "Вывод подарков из бесплатных кейсов доступен после пополнения баланса на 25★.\n" +
+          `Сейчас пополнено: ★ ${paid?.total ?? 0} из 25.\n\n` +
+          "Пополнить можно в приложении GiftStar.",
+      });
+      return;
+    }
   }
 
   await env.DB.prepare(

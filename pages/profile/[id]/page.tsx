@@ -9,7 +9,6 @@ import {
   usePlayer,
   sellItem,
   isItemLocked,
-  INVITES_TO_UNLOCK,
   TOPUP_TO_WITHDRAW,
 } from "@/lib/demo/player";
 import starImg from "@/assets/market/star.png";
@@ -35,6 +34,11 @@ const Profile: React.FC = () => {
   const navigate = useNavigate();
   const { items, invites, topup } = usePlayer();
   const topupMissing = topup < TOPUP_TO_WITHDRAW;
+  const withdrawItem = withdrawUid
+    ? items.find((item) => item.uid === withdrawUid)
+    : undefined;
+  // The top-up rule only applies to gifts from free (subscription) cases.
+  const withdrawNeedsTopup = Boolean(withdrawItem?.locked) && topupMissing;
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -79,32 +83,20 @@ const Profile: React.FC = () => {
 
         <div className={styles.inviteBox}>
           <div className={styles.inviteTop}>
-            <span>Призы за подписку</span>
-            <span>
-              {invites}/{INVITES_TO_UNLOCK} друзей
-            </span>
-          </div>
-          <div className={styles.inviteBar}>
-            <span
-              style={{
-                width: `${Math.min(100, (invites / INVITES_TO_UNLOCK) * 100)}%`,
-              }}
-            />
+            <span>Приглашай друзей</span>
+            <span>{invites} друзей</span>
           </div>
           <p className={styles.inviteText}>
-            {invites >= INVITES_TO_UNLOCK
-              ? "Теперь призы можно продавать."
-              : "Пригласи 5 друзей, чтобы продавать призы за подписку."}
+            На 100 подписчиков канала разыграем промокод на кейс с моментальным
+            выводом.
           </p>
-          {invites < INVITES_TO_UNLOCK && (
-            <button
-              className={styles.inviteButton}
-              type="button"
-              onClick={shareReferral}
-            >
-              Пригласить друга
-            </button>
-          )}
+          <button
+            className={styles.inviteButton}
+            type="button"
+            onClick={shareReferral}
+          >
+            Пригласить друга
+          </button>
         </div>
 
         <div className={styles.invSection}>
@@ -157,19 +149,13 @@ const Profile: React.FC = () => {
                     <strong>{item.name}</strong>
                     <small>★ {item.price}</small>
                   </div>
-                  {isItemLocked(item) ? (
-                    <span className={styles.invLocked}>
-                      {INVITES_TO_UNLOCK} друзей
-                    </span>
-                  ) : (
-                    <button
-                      className={styles.invSell}
-                      type="button"
-                      onClick={() => sellItem(item.uid)}
-                    >
-                      Продать
-                    </button>
-                  )}
+                  <button
+                    className={styles.invSell}
+                    type="button"
+                    onClick={() => sellItem(item.uid)}
+                  >
+                    Продать
+                  </button>
                 </div>
               ))}
             </div>
@@ -230,30 +216,7 @@ const Profile: React.FC = () => {
               <div className={styles.wdEmpty}>Нет подарков для вывода</div>
             )}
 
-            {withdrawUid && items.find((item) => item.uid === withdrawUid) && isItemLocked(items.find((item) => item.uid === withdrawUid)!) && (
-              <div className={styles.wdSupport}>
-                <p>Пригласи 5 друзей, чтобы вывести этот подарок.</p>
-                <div className={styles.wdProgress}>
-                  <span
-                    style={{
-                      width: `${Math.min(100, (invites / INVITES_TO_UNLOCK) * 100)}%`,
-                    }}
-                  />
-                </div>
-                <div className={styles.wdProgressText}>
-                  {invites}/{INVITES_TO_UNLOCK}
-                </div>
-                <button
-                  className={styles.wdSupportButton}
-                  type="button"
-                  onClick={shareReferral}
-                >
-                  Пригласить
-                </button>
-              </div>
-            )}
-
-            {withdrawUid && items.find((item) => item.uid === withdrawUid) && !isItemLocked(items.find((item) => item.uid === withdrawUid)!) && topupMissing && (
+            {withdrawItem && withdrawNeedsTopup && (
               <div className={styles.wdSupport}>
                 <p>
                   Вывод подарков откроется после пополнения баланса на{" "}
@@ -279,7 +242,7 @@ const Profile: React.FC = () => {
               </div>
             )}
 
-            {withdrawUid && items.find((item) => item.uid === withdrawUid) && !isItemLocked(items.find((item) => item.uid === withdrawUid)!) && !topupMissing && (
+            {withdrawItem && !withdrawNeedsTopup && (
               <div className={styles.wdSupport}>
                 <p>
                   Заявка уйдёт администратору GiftStar. Он подтвердит вывод,
@@ -289,9 +252,9 @@ const Profile: React.FC = () => {
                 <a
                   className={styles.wdSupportButton}
                   href={`https://t.me/${constant.BOT_USERNAME}?start=wd_${
-                    items.find((item) => item.uid === withdrawUid)?.price ?? 0
-                  }_${encodeWithdrawName(
-                    items.find((item) => item.uid === withdrawUid)?.name ?? ""
+                    withdrawItem.price
+                  }_${withdrawItem.locked ? 1 : 0}_${encodeWithdrawName(
+                    withdrawItem.name
                   )}`}
                   target="_blank"
                   rel="noreferrer"
