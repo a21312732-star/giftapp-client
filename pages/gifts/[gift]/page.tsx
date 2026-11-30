@@ -258,8 +258,9 @@ const SingleGift: React.FC = () => {
       Math.exp(-lambda * (prize.price - min))
     );
 
-    // Free cases: 90% goes to Bear/Heart (45% each when both are present),
-    // the remaining 10% is split between the other prizes.
+    // Free cases: 90% goes to Bear/Heart (45% each when both are present).
+    // The remaining 10% goes to cheap star prizes, while collectible NFTs
+    // (250★ and above) have a fixed 0.0001% chance each — practically never.
     if (giftData && giftData.price === 0) {
       const specials = pool.filter(
         (prize) => prize.name === "Bear" || prize.name === "Heart"
@@ -271,18 +272,30 @@ const SingleGift: React.FC = () => {
         const rest = pool.filter(
           (prize) => prize.name !== "Bear" && prize.name !== "Heart"
         );
-        if (rest.length) {
-          const restWeights = rest.map((prize) =>
+        const nft = rest.filter((prize) => prize.price >= 250);
+        const cheap = rest.filter((prize) => prize.price < 250);
+
+        if (nft.length && Math.random() < nft.length * 0.000001) {
+          return nft[Math.floor(Math.random() * nft.length)];
+        }
+
+        if (cheap.length) {
+          const cheapWeights = cheap.map((prize) =>
             Math.exp(-lambda * (prize.price - min))
           );
-          const restTotal = restWeights.reduce((sum, weight) => sum + weight, 0);
-          let restRoll = Math.random() * restTotal;
-          for (let index = 0; index < rest.length; index += 1) {
-            restRoll -= restWeights[index];
-            if (restRoll <= 0) return rest[index];
+          const cheapTotal = cheapWeights.reduce(
+            (sum, weight) => sum + weight,
+            0
+          );
+          let cheapRoll = Math.random() * cheapTotal;
+          for (let index = 0; index < cheap.length; index += 1) {
+            cheapRoll -= cheapWeights[index];
+            if (cheapRoll <= 0) return cheap[index];
           }
-          return rest[0];
+          return cheap[0];
         }
+
+        if (rest.length) return rest[0];
       }
     }
 
