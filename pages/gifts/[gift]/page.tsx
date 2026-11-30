@@ -206,7 +206,7 @@ const SingleGift: React.FC = () => {
   const pickPrize = (): Item => {
     if (giftData?.daily) {
       const roll = Math.random() * 100;
-      const value = roll < 70 ? 2 : roll < 79 ? 3 : roll < 79.99 ? 4 : 100;
+      const value = roll < 90 ? 2 : roll < 99 ? 3 : roll < 99.99 ? 4 : 100;
       const found = itemPool.find((prize) => prize.price === value);
       if (found) return found;
     }
