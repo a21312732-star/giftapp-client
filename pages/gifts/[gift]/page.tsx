@@ -483,6 +483,14 @@ const SingleGift: React.FC = () => {
         setPromoError(result?.error || "Не удалось активировать промокод");
         return;
       }
+      if (result.stars) {
+        await syncFromServer();
+        setPromoError("");
+        setGate(null);
+        setNotice(`Промокод активирован: +${result.stars}★`);
+        window.setTimeout(() => setNotice(""), 3000);
+        return;
+      }
       clearPromoUsed(giftData.slug);
       setPromoUsed(false);
       setPromoError("");

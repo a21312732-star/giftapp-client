@@ -73,6 +73,8 @@ export const activatePromo = async (code: string) => {
       remaining?: number;
       already?: boolean;
       caseSlug?: string;
+      stars?: number;
+      balance?: number;
     };
   } catch {
     return null;

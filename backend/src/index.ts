@@ -348,10 +348,16 @@ const handlePromo = async (env: Env, body: any) => {
   if (!code) return json({ ok: false, error: "Введи промокод" }, 400);
 
   const promo = await env.DB.prepare(
-    `SELECT code, max_uses, used, case_slug FROM promo_codes WHERE code = ? AND active = 1`
+    `SELECT code, max_uses, used, case_slug, stars FROM promo_codes WHERE code = ? AND active = 1`
   )
     .bind(code)
-    .first<{ code: string; max_uses: number; used: number; case_slug: string }>();
+    .first<{
+      code: string;
+      max_uses: number;
+      used: number;
+      case_slug: string;
+      stars: number;
+    }>();
   if (!promo) return json({ ok: false, error: "Промокод не найден" }, 404);
 
   const already = await env.DB.prepare(
@@ -394,6 +400,23 @@ const handlePromo = async (env: Env, body: any) => {
       .bind(code, user.id)
       .run();
     return json({ ok: false, error: "Промокод закончился" }, 409);
+  }
+
+  if (promo.stars > 0) {
+    await env.DB.prepare(
+      `UPDATE users SET balance = balance + ? WHERE id = ?`
+    )
+      .bind(promo.stars, user.id)
+      .run();
+    const fresh = await env.DB.prepare(`SELECT balance FROM users WHERE id = ?`)
+      .bind(user.id)
+      .first<{ balance: number }>();
+    return json({
+      ok: true,
+      stars: promo.stars,
+      balance: fresh?.balance ?? 0,
+      remaining: promo.max_uses - promo.used - 1,
+    });
   }
 
   return json({
