@@ -440,13 +440,53 @@ const handleTelegram = async (env: Env, request: Request) => {
         chat_id: chatId,
         text:
           "Это GiftStar — кейсы с подарками Telegram и NFT.\n" +
-          "Ежедневный кейс за 1★, бесплатные кейсы и вывод подарков.",
+          "Ежедневный кейс за 1★, бесплатные кейсы и вывод подарков.\n\n" +
+          "Подпишись на канал — откроются бесплатные кейсы.",
         reply_markup: {
           inline_keyboard: [
             [{ text: "Открыть GiftStar", web_app: { url: webapp } }],
+            [
+              { text: "Наш канал", url: "https://t.me/GiftsStarchannel" },
+              {
+                text: "Пригласить друга",
+                url: `https://t.me/testludkabot?start=ref_${user.id}`,
+              },
+            ],
             [{ text: "Мой ID", callback_data: "my_id" }],
           ],
         },
+      });
+      return new Response("ok");
+    }
+
+    if (text === "/stars" || text === "/stats") {
+      if (String(msg.from.id) !== env.ADMIN_ID) {
+        await tg(env, "sendMessage", {
+          chat_id: chatId,
+          text: "Нет доступа.",
+        });
+        return new Response("ok");
+      }
+
+      const balance = await tg(env, "getMyStarBalance", {});
+      const users = await env.DB.prepare(`SELECT COUNT(*) AS count FROM users`).first<{ count: number }>();
+      const paid = await env.DB.prepare(
+        `SELECT COUNT(*) AS count, COALESCE(SUM(amount), 0) AS total FROM payments WHERE status = 'paid'`
+      ).first<{ count: number; total: number }>();
+      const pending = await env.DB.prepare(
+        `SELECT COUNT(*) AS count FROM withdrawals WHERE status = 'pending'`
+      ).first<{ count: number }>();
+
+      await tg(env, "sendMessage", {
+        chat_id: chatId,
+        parse_mode: "HTML",
+        text:
+          `⭐ <b>Баланс бота:</b> ${balance.ok ? balance.result.amount : "?"} Stars\n` +
+          `👥 Пользователей: <b>${users?.count ?? 0}</b>\n` +
+          `💳 Оплачено через бота: <b>${paid?.total ?? 0} ★</b> (${paid?.count ?? 0} платежей)\n` +
+          `📤 Заявок на вывод: <b>${pending?.count ?? 0}</b>\n\n` +
+          "Вывод Stars: @BotFather → /mybots → бот → <b>Bot Payments</b> → вывод через Fragment.\n" +
+          "Учитывай: Stars доступны для вывода через ~21 день, комиссия/условия — на стороне Fragment.",
       });
       return new Response("ok");
     }

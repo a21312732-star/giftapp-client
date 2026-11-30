@@ -206,7 +206,7 @@ const SingleGift: React.FC = () => {
   const pickPrize = (): Item => {
     if (giftData?.daily) {
       const roll = Math.random() * 100;
-      const value = roll < 90 ? 2 : roll < 99 ? 3 : roll < 99.99 ? 4 : 100;
+      const value = roll < 70 ? 2 : roll < 79 ? 3 : roll < 79.99 ? 4 : 100;
       const found = itemPool.find((prize) => prize.price === value);
       if (found) return found;
     }
@@ -214,9 +214,9 @@ const SingleGift: React.FC = () => {
     const pool = [...itemPool].sort((a, b) => a.price - b.price);
     if (!pool.length) return giftData as Item;
 
-    // Solve exponential weights so the expected return is ~85% of the case
+    // Solve exponential weights so the expected return is ~75% of the case
     // price. Expensive NFTs stay possible, but their chance is tiny.
-    const target = giftData && giftData.price > 0 ? giftData.price * 0.85 : 200;
+    const target = giftData && giftData.price > 0 ? giftData.price * 0.75 : 200;
     const min = pool[0].price;
     if (target <= min) return pool[0];
 
