@@ -21,6 +21,7 @@ import {
   syncFromServer,
   usePlayer,
   INVITES_TO_UNLOCK,
+  TOPUP_TO_WITHDRAW,
   type PlayerItem,
 } from "@/lib/demo/player";
 import {
@@ -99,7 +100,7 @@ const SingleGift: React.FC = () => {
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
   const { gift: giftSlug } = useParams<{ gift: string }>();
-  const { invites } = usePlayer();
+  const { invites, topup } = usePlayer();
 
   useEffect(() => {
     if (giftSlug && LEGACY_SLUGS[giftSlug]) {
@@ -717,6 +718,28 @@ const SingleGift: React.FC = () => {
               onClick={shareReferral}
             >
               Пригласить
+            </button>
+
+            <p className={styles.gateText}>
+              Для вывода нужно один раз пополнить баланс на{" "}
+              {TOPUP_TO_WITHDRAW}★.
+            </p>
+            <div className={styles.inviteProgress}>
+              <span
+                style={{
+                  width: `${Math.min(100, (topup / TOPUP_TO_WITHDRAW) * 100)}%`,
+                }}
+              />
+            </div>
+            <div className={styles.inviteCount}>
+              {topup}/{TOPUP_TO_WITHDRAW}★
+            </div>
+            <button
+              className={styles.gateButton}
+              type="button"
+              onClick={() => navigate("/topup")}
+            >
+              Пополнить
             </button>
           </div>
         </div>

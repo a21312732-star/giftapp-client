@@ -22,9 +22,11 @@ export interface PlayerState {
   invites: number;
   received: number;
   tasks: string[];
+  topup: number;
 }
 
 export const INVITES_TO_UNLOCK = 5;
+export const TOPUP_TO_WITHDRAW = 25;
 
 const USER_ID = WebApp.initDataUnsafe?.user?.id;
 const KEY = `gifter_player_v3_${USER_ID ?? "guest"}`;
@@ -54,6 +56,7 @@ const load = (): PlayerState => {
               ? parsed.received
               : parsed.items.length,
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          topup: typeof parsed.topup === "number" ? parsed.topup : 0,
           items: parsed.items.map((item) => ({
             ...item,
             price: PRICE_FIX[item.name] ?? item.price,
@@ -65,7 +68,14 @@ const load = (): PlayerState => {
   } catch {
     /* noop */
   }
-  return { balance: START_BALANCE, items: [], invites: 0, received: 0, tasks: [] };
+  return {
+    balance: START_BALANCE,
+    items: [],
+    invites: 0,
+    received: 0,
+    tasks: [],
+    topup: 0,
+  };
 };
 
 let state: PlayerState = load();
@@ -109,6 +119,7 @@ export const syncFromServer = async () => {
     received: data.received,
     invites: data.invites,
     tasks: data.tasks,
+    topup: data.topup ?? 0,
   });
   return true;
 };

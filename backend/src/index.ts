@@ -128,12 +128,18 @@ const handleState = async (env: Env, initData: string) => {
   )
     .bind(user.id)
     .all<{ task: string }>();
+  const paid = await env.DB.prepare(
+    `SELECT COALESCE(SUM(amount), 0) AS total FROM payments WHERE user_id = ? AND status = 'paid'`
+  )
+    .bind(user.id)
+    .first<{ total: number }>();
   return json({
     ok: true,
     userId: user.id,
     balance: user.balance,
     received: user.received,
     invites: user.invites,
+    topup: paid?.total ?? 0,
     tasks: claims.results.map((row) => row.task),
   });
 };
@@ -277,6 +283,23 @@ const handleWithdrawRequest = async (
   const [, price, encoded] = payload.split("_");
   const name = decodeName(encoded || "");
   const requestId = `${msg.from.id}-${Date.now()}`;
+
+  const paid = await env.DB.prepare(
+    `SELECT COALESCE(SUM(amount), 0) AS total FROM payments WHERE user_id = ? AND status = 'paid'`
+  )
+    .bind(msg.from.id)
+    .first<{ total: number }>();
+
+  if ((paid?.total ?? 0) < 25) {
+    await tg(env, "sendMessage", {
+      chat_id: msg.chat.id,
+      text:
+        "Вывод подарков доступен после пополнения баланса на 25★.\n" +
+        `Сейчас пополнено: ★ ${paid?.total ?? 0} из 25.\n\n` +
+        "Пополнить можно в приложении GiftStar.",
+    });
+    return;
+  }
 
   await env.DB.prepare(
     `INSERT INTO withdrawals (id, user_id, item, price, status, created_at)

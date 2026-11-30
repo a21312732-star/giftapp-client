@@ -7,6 +7,7 @@ export interface ServerState {
   balance: number;
   received: number;
   invites: number;
+  topup?: number;
   tasks: string[];
 }
 

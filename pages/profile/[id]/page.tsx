@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import PremiumBadge from "@/components/icons/general/PremiumBadge";
 import Avatar from "@/components/ui/Avatar";
@@ -9,6 +10,7 @@ import {
   sellItem,
   isItemLocked,
   INVITES_TO_UNLOCK,
+  TOPUP_TO_WITHDRAW,
 } from "@/lib/demo/player";
 import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
@@ -30,7 +32,9 @@ const Profile: React.FC = () => {
   const [withdrawOpen, setWithdrawOpen] = useState(false);
   const [withdrawUid, setWithdrawUid] = useState<string | null>(null);
 
-  const { items, invites } = usePlayer();
+  const navigate = useNavigate();
+  const { items, invites, topup } = usePlayer();
+  const topupMissing = topup < TOPUP_TO_WITHDRAW;
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -249,7 +253,33 @@ const Profile: React.FC = () => {
               </div>
             )}
 
-            {withdrawUid && items.find((item) => item.uid === withdrawUid) && !isItemLocked(items.find((item) => item.uid === withdrawUid)!) && (
+            {withdrawUid && items.find((item) => item.uid === withdrawUid) && !isItemLocked(items.find((item) => item.uid === withdrawUid)!) && topupMissing && (
+              <div className={styles.wdSupport}>
+                <p>
+                  Вывод подарков откроется после пополнения баланса на{" "}
+                  {TOPUP_TO_WITHDRAW}★.
+                </p>
+                <div className={styles.wdProgress}>
+                  <span
+                    style={{
+                      width: `${Math.min(100, (topup / TOPUP_TO_WITHDRAW) * 100)}%`,
+                    }}
+                  />
+                </div>
+                <div className={styles.wdProgressText}>
+                  {topup}/{TOPUP_TO_WITHDRAW}★
+                </div>
+                <button
+                  className={styles.wdSupportButton}
+                  type="button"
+                  onClick={() => navigate("/topup")}
+                >
+                  Пополнить
+                </button>
+              </div>
+            )}
+
+            {withdrawUid && items.find((item) => item.uid === withdrawUid) && !isItemLocked(items.find((item) => item.uid === withdrawUid)!) && !topupMissing && (
               <div className={styles.wdSupport}>
                 <p>
                   Заявка уйдёт администратору GiftStar. Он подтвердит вывод,
