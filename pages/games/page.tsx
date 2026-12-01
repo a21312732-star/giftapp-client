@@ -4,6 +4,7 @@ import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import WebApp from "@/lib/telegram";
 import constant from "@/constants";
+import { usePlayer } from "@/lib/demo/player";
 
 const BETA_START = 1000;
 
@@ -322,13 +323,12 @@ const Coin: React.FC<{
 
 /* ---------------- Мины ---------------- */
 
-const MINES = 3;
-
 const Mines: React.FC<{
   balance: number;
   setBalance: React.Dispatch<React.SetStateAction<number>>;
 }> = ({ balance, setBalance }) => {
   const [bet, setBet] = useState(100);
+  const [minesCount, setMinesCount] = useState(3);
   const [active, setActive] = useState(false);
   const [mineSet, setMineSet] = useState<number[]>([]);
   const [opened, setOpened] = useState<number[]>([]);
@@ -337,16 +337,24 @@ const Mines: React.FC<{
   const multiplier = useMemo(() => {
     let m = 1;
     for (let i = 0; i < opened.length; i += 1) {
-      m *= (25 - i) / (25 - MINES - i);
+      m *= (25 - i) / (25 - minesCount - i);
     }
     return m;
-  }, [opened.length]);
+  }, [opened.length, minesCount]);
+
+  const nextMultiplier = useMemo(() => {
+    let m = 1;
+    for (let i = 0; i < opened.length + 1; i += 1) {
+      m *= (25 - i) / (25 - minesCount - i);
+    }
+    return m;
+  }, [opened.length, minesCount]);
 
   const start = () => {
     if (bet > balance) return;
     setBalance((value) => value - bet);
     const mines = new Set<number>();
-    while (mines.size < MINES) mines.add(Math.floor(Math.random() * 25));
+    while (mines.size < minesCount) mines.add(Math.floor(Math.random() * 25));
     setMineSet([...mines]);
     setOpened([]);
     setLost(false);
@@ -371,13 +379,14 @@ const Mines: React.FC<{
   };
 
   return (
-    <div className={styles.panel}>
-      <h2>Мины</h2>
-      <BetRow bet={bet} setBet={setBet} balance={balance} />
-      <div className={styles.stats}>
-        <span>Множитель: ×{multiplier.toFixed(2)}</span>
-        <span>Мин: {MINES}</span>
+    <div className={styles.mines}>
+      <div className={styles.minesTop}>
+        <span className={styles.minesChip}>×{multiplier.toFixed(2)} ★{bet}</span>
+        <span className={styles.minesChipGhost}>
+          ×{nextMultiplier.toFixed(2)} ★{bet}
+        </span>
       </div>
+
       <div className={styles.minesGrid}>
         {Array.from({ length: 25 }, (_, index) => {
           const isOpened = opened.includes(index);
@@ -397,17 +406,52 @@ const Mines: React.FC<{
           );
         })}
       </div>
-      <div className={styles.row}>
-        {!active ? (
-          <button className={styles.bigBtn} onClick={start}>
-            Играть
-          </button>
-        ) : (
-          <button className={styles.bigBtn} onClick={cashOut}>
-            Забрать ×{multiplier.toFixed(2)}
-          </button>
-        )}
+
+      <div className={styles.segment}>
+        <span className={styles.segmentActive}>Звёздами</span>
+        <span className={styles.segmentMuted}>Подарком</span>
       </div>
+
+      <div className={styles.betBox}>
+        <div className={styles.betValue}>
+          <span className={styles.betStar}>★</span> {bet}
+        </div>
+        <div className={styles.betQuick}>
+          <button type="button" onClick={() => setBet(Math.max(50, Math.round(bet / 2)))}>½</button>
+          <button type="button" onClick={() => setBet(Math.min(balance, bet * 2))}>2×</button>
+          <button type="button" onClick={() => setBet(Math.floor(balance))}>МАКС</button>
+        </div>
+      </div>
+
+      <div className={styles.minesRow}>
+        <button
+          type="button"
+          className={styles.minesStep}
+          onClick={() => setMinesCount(Math.max(1, minesCount - 1))}
+        >
+          −
+        </button>
+        <span className={styles.minesCount}>💣 {minesCount}</span>
+        <button
+          type="button"
+          className={styles.minesStep}
+          onClick={() => setMinesCount(Math.min(24, minesCount + 1))}
+        >
+          +
+        </button>
+        <span className={styles.modeChip}>Ручная</span>
+        <span className={styles.modeChipMuted}>Авто</span>
+      </div>
+
+      {!active ? (
+        <button className={styles.startBtn} type="button" onClick={start}>
+          Начать игру
+        </button>
+      ) : (
+        <button className={styles.startBtn} type="button" onClick={cashOut}>
+          Забрать ★{Math.round(bet * multiplier)}
+        </button>
+      )}
     </div>
   );
 };
@@ -463,10 +507,16 @@ const Upgrade: React.FC<{
   balance: number;
   setBalance: React.Dispatch<React.SetStateAction<number>>;
 }> = ({ balance, setBalance }) => {
+  const { items } = usePlayer();
   const [bet, setBet] = useState(100);
   const [target, setTarget] = useState(2);
   const [message, setMessage] = useState("");
   const [win, setWin] = useState<boolean | null>(null);
+  const [missing, setMissing] = useState<number | null>(null);
+  const [mode, setMode] = useState<"stars" | "nft">("stars");
+  const [nftUid, setNftUid] = useState<string | null>(null);
+  const [spinning, setSpinning] = useState(false);
+  const [angle, setAngle] = useState(0);
 
   const chance = 0.9 / target;
   const payout = Math.round(bet * target);
@@ -474,14 +524,33 @@ const Upgrade: React.FC<{
   const circumference = 2 * Math.PI * radius;
   const filled = circumference * Math.min(1, chance);
 
+  const nft = items.find((item) => item.uid === nftUid);
+  const stake = mode === "nft" && nft ? nft.price : bet;
+
   const run = () => {
-    if (bet > balance) return;
+    if (spinning) return;
+    if (mode === "stars" && bet > balance) return;
     const success = Math.random() < chance;
-    setBalance((value) => value - bet + (success ? payout : 0));
-    setWin(success);
-    setMessage(
-      success ? `Успех! +${payout}★` : `Не повезло, −${bet}★`
-    );
+    // Land inside the filled arc on a win and just past its edge on a loss.
+    const gap = success ? Math.random() * 18 : 6 + Math.random() * 22;
+    const landing = chance * 360 + gap;
+    setSpinning(true);
+    setWin(null);
+    setMissing(null);
+    setMessage("");
+    setAngle((value) => value + 360 * 3 + landing);
+    window.setTimeout(() => {
+      setSpinning(false);
+      setWin(success);
+      if (success) {
+        setBalance((value) => value + Math.round(stake * target) - (mode === "stars" ? stake : 0));
+        setMessage(`Успех! +${Math.round(stake * target)}★`);
+      } else {
+        if (mode === "stars") setBalance((value) => value - stake);
+        setMissing(gap);
+        setMessage(`Не хватило ${gap.toFixed(1)}%`);
+      }
+    }, 2100);
   };
 
   return (
@@ -512,7 +581,11 @@ const Upgrade: React.FC<{
           <span>×{target}</span>
           <small>цель</small>
         </div>
-        <div className={styles.dialMarker} />
+        <div
+        className={styles.needle}
+        style={{ transform: `rotate(${angle}deg)` }}
+      />
+      <div className={styles.dialMarker} />
       </div>
 
       <div className={styles.chance}>Шанс {(chance * 100).toFixed(1)}%</div>
@@ -528,6 +601,43 @@ const Upgrade: React.FC<{
           <strong>★ {payout}</strong>
         </div>
       </div>
+
+      <div className={styles.segment}>
+        <button
+          type="button"
+          className={mode === "stars" ? styles.segmentActive : styles.segmentMuted}
+          onClick={() => setMode("stars")}
+        >
+          Звёздами
+        </button>
+        <button
+          type="button"
+          className={mode === "nft" ? styles.segmentActive : styles.segmentMuted}
+          onClick={() => setMode("nft")}
+        >
+          Подарком
+        </button>
+      </div>
+
+      {mode === "nft" && (
+        <div className={styles.nftRow}>
+          {items.length ? (
+            items.slice(0, 12).map((item) => (
+              <button
+                key={item.uid}
+                type="button"
+                className={nftUid === item.uid ? styles.nftActive : styles.nft}
+                onClick={() => setNftUid(item.uid)}
+              >
+                {item.image ? <img src={item.image} alt={item.name} /> : <span>🎁</span>}
+                <small>★{item.price}</small>
+              </button>
+            ))
+          ) : (
+            <span className={styles.tickerItem}>В инвентаре пока пусто</span>
+          )}
+        </div>
+      )}
 
       <div className={styles.row}>
         {[1.5, 2, 4, 8, 10].map((mult) => (
@@ -574,14 +684,25 @@ const Upgrade: React.FC<{
         className={styles.upButton}
         type="button"
         onClick={run}
-        disabled={bet > balance}
+        disabled={spinning || (mode === "stars" ? bet > balance : !nft)}
       >
-        Улучшить
-        <small>шанс {(chance * 100).toFixed(1)}% · ★{payout}</small>
+        {spinning ? "Крутим…" : "Улучшить"}
+        <small>
+          шанс {(chance * 100).toFixed(1)}% · ★{Math.round(stake * target)}
+          {mode === "nft" ? " · бета: подарок не списывается" : ""}
+        </small>
       </button>
 
       {message && (
-        <div className={win ? styles.resultWin : styles.resultLose}>{message}</div>
+        <div className={win ? styles.resultWin : styles.resultLose}>
+          {message}
+          {win === false && missing !== null && (
+            <span className={styles.nearMiss}>
+              цель была {(chance * 100).toFixed(1)}% — стрелка остановилась на{" "}
+              {(chance * 100 + missing).toFixed(1)}%
+            </span>
+          )}
+        </div>
       )}
     </div>
   );

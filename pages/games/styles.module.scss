@@ -577,3 +577,212 @@
   background: rgba(255, 80, 80, 0.13);
   color: #ff7a7a;
 }
+
+.needle {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transition: transform 2s cubic-bezier(0.12, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.needle::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 10%;
+  width: 2px;
+  height: 40%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ffffff, #8f7bff);
+  box-shadow: 0 0 10px rgba(143, 123, 255, 0.9);
+}
+
+.nearMiss {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.mines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #16152b, #0d1020);
+  border: 1px solid rgba(130, 120, 255, 0.22);
+}
+
+.minesTop {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.minesChip,
+.minesChipGhost {
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, #2b2a52, #3a2f6e);
+  border: 1px solid rgba(150, 140, 255, 0.35);
+}
+
+.minesChipGhost {
+  opacity: 0.45;
+  font-weight: 500;
+}
+
+.segment {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.segmentActive,
+.segmentMuted {
+  flex: 1;
+  padding: 0.4rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--tg-theme-text-color);
+  font-size: 0.72rem;
+}
+
+.segmentActive {
+  background: linear-gradient(120deg, #4a4560, #5a5470);
+  font-weight: 700;
+}
+
+.segmentMuted {
+  color: var(--tg-theme-hint-color);
+  opacity: 0.7;
+}
+
+.betBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(140, 140, 255, 0.18);
+}
+
+.betValue {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.betStar {
+  color: #7fb4ff;
+}
+
+.betQuick {
+  display: flex;
+  gap: 0.3rem;
+
+  button {
+    flex: 1;
+    padding: 0.3rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--theme-separator);
+    background: transparent;
+    color: var(--tg-theme-text-color);
+    font-size: 0.65rem;
+  }
+}
+
+.minesRow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.minesStep {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--theme-separator);
+  background: transparent;
+  color: var(--tg-theme-text-color);
+  font-size: 1rem;
+}
+
+.minesCount {
+  min-width: 3.2rem;
+  text-align: center;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.modeChip,
+.modeChipMuted {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.65rem;
+  border: 1px solid rgba(140, 140, 255, 0.3);
+}
+
+.modeChipMuted {
+  opacity: 0.45;
+  border-color: var(--theme-separator);
+}
+
+.startBtn {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.7rem;
+  background: linear-gradient(120deg, #5b4bff, #8a4dff);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(90, 70, 255, 0.3);
+}
+
+.nftRow {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.nft,
+.nftActive {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  width: 3.6rem;
+  padding: 0.3rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--theme-separator);
+  background: rgba(255, 255, 255, 0.04);
+
+  img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+
+  small {
+    font-size: 0.55rem;
+    color: var(--tg-theme-hint-color);
+  }
+}
+
+.nftActive {
+  border-color: #8f7bff;
+  background: rgba(120, 100, 255, 0.18);
+}
