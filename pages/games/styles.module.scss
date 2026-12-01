@@ -997,3 +997,10 @@
 .reset {
   color: #ff5a6a;
 }
+
+.bomb {
+  width: 62%;
+  height: 62%;
+  color: #ff4a5c;
+  filter: drop-shadow(0 0 6px rgba(255, 74, 92, 0.7));
+}
