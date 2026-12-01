@@ -24,6 +24,7 @@ export interface Gift {
   unlock?: "subscribe" | "promo";
   daily?: boolean;
   cooldownHours?: number;
+  odds?: number[];
 }
 
 export interface User {

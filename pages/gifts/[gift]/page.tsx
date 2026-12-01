@@ -229,6 +229,16 @@ const SingleGift: React.FC = () => {
     const pool = [...itemPool].sort((a, b) => a.price - b.price);
     if (!pool.length) return giftData as Item;
 
+    // Cases with hand-written odds use them as-is (percentages in case order).
+    if (giftData?.odds?.length === casePool.length) {
+      let oddsRoll = Math.random() * 100;
+      for (let index = 0; index < casePool.length; index += 1) {
+        oddsRoll -= giftData.odds[index];
+        if (oddsRoll <= 0) return casePool[index];
+      }
+      return casePool[casePool.length - 1];
+    }
+
     // Solve exponential weights so the expected return is ~75% of the case
     // price. Expensive NFTs stay possible, but their chance is tiny.
     const target = giftData && giftData.price > 0 ? giftData.price * 0.75 : 200;

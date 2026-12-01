@@ -17,6 +17,7 @@ export interface CaseDef {
   unlock?: "subscribe" | "promo";
   daily?: boolean;
   cooldownHours?: number;
+  odds?: number[];
   prizes: CasePrize[];
 }
 
@@ -501,6 +502,24 @@ const seeds = [
     ],
   },
   {
+    slug: "star29",
+    name: "Звёздный кейс",
+    price: 29,
+    coverKey: "star29",
+    unlock: null,
+    odds: [30, 30, 30, 3, 3, 2, 1.5, 0.5],
+    prizes: [
+      { file: "rub_tgbear", name: "Bear", price: 15 },
+      { file: "rub_tgheart", name: "Heart", price: 15 },
+      { file: "rub_tggift", name: "Gift", price: 25 },
+      { file: "rub_tgcake", name: "Cake", price: 50 },
+      { file: "rub_tgchampagne", name: "Champagne", price: 50 },
+      { file: "rub_tgrocket", name: "Rocket", price: 50 },
+      { file: "rub_tgtrophy", name: "Trophy", price: 100 },
+      { file: "rub_tgdiamond", name: "Diamond", price: 100 },
+    ],
+  },
+  {
     slug: "daily-case",
     name: "Ежедневный кейс",
     price: 1,
@@ -525,6 +544,7 @@ export const casesData: CaseDef[] = seeds.map((seed) => ({
   unlock: seed.unlock ?? undefined,
   daily: seed.daily ?? false,
   cooldownHours: seed.cooldownHours ?? undefined,
+  odds: seed.odds ?? undefined,
   prizes: seed.prizes.map((prize) => ({
     id: prize.file,
     name: prize.name,

@@ -43,6 +43,7 @@ export const gifts: Gift[] = casesData.map((item, index) => {
     unlock: item.unlock,
     daily: item.daily,
     cooldownHours: item.cooldownHours,
+    odds: item.odds,
   };
 });
 
