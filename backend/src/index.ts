@@ -370,6 +370,52 @@ const handleWithdrawRequest = async (
 };
 
 
+const handleDrop = async (env: Env, body: any) => {
+  const { tgUser, user } = await authenticate(env, body.initData);
+  const caseSlug = String(body.caseSlug || "").slice(0, 64);
+  const items = Array.isArray(body.items) ? body.items.slice(0, 5) : [];
+  if (!items.length) return json({ ok: false, error: "no items" }, 400);
+
+  const now = Date.now();
+  for (const item of items) {
+    await env.DB.prepare(
+      `INSERT INTO drops (id, user_id, username, first_name, case_slug, item, price, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        crypto.randomUUID(),
+        user.id,
+        tgUser.username || "",
+        tgUser.first_name || "",
+        caseSlug,
+        String(item.name || "").slice(0, 120),
+        Math.floor(Number(item.price) || 0),
+        now
+      )
+      .run();
+  }
+
+  const best = items.reduce(
+    (max: number, item: any) => Math.max(max, Number(item.price) || 0),
+    0
+  );
+  if (best >= 250) {
+    const names = items
+      .map((item: any) => `${item.name} (★${item.price})`)
+      .join(", ");
+    await tg(env, "sendMessage", {
+      chat_id: Number(env.ADMIN_ID),
+      text:
+        "Крупный дроп\n" +
+        `Пользователь: ${tgUser.first_name || ""} @${tgUser.username || "без_username"} (ID ${user.id})\n` +
+        `Кейс: ${caseSlug}\n` +
+        `Выпало: ${names}`,
+    });
+  }
+
+  return json({ ok: true });
+};
+
 const handlePromo = async (env: Env, body: any) => {
   const { user } = await authenticate(env, body.initData);
   const code = String(body.code || "").trim().toUpperCase();
@@ -573,6 +619,43 @@ const handleTelegram = async (env: Env, request: Request) => {
       return new Response("ok");
     }
 
+    if (text === "/drops") {
+      if (String(msg.from.id) !== env.ADMIN_ID) {
+        await tg(env, "sendMessage", { chat_id: chatId, text: "Нет доступа." });
+        return new Response("ok");
+      }
+      const rows = await env.DB.prepare(
+        `SELECT user_id, username, first_name, case_slug, item, price, created_at
+         FROM drops ORDER BY created_at DESC LIMIT 15`
+      ).all<{
+        user_id: number;
+        username: string;
+        first_name: string;
+        case_slug: string;
+        item: string;
+        price: number;
+        created_at: number;
+      }>();
+      if (!rows.results.length) {
+        await tg(env, "sendMessage", { chat_id: chatId, text: "Дропов пока нет." });
+        return new Response("ok");
+      }
+      const lines = rows.results.map((row) => {
+        const time = new Date(row.created_at + 3 * 3600 * 1000)
+          .toISOString()
+          .slice(11, 16);
+        const who = row.username
+          ? `@${row.username}`
+          : `${row.first_name || "без имени"} (${row.user_id})`;
+        return `${time} · ${who} · ${row.case_slug} · ${row.item} — ★${row.price}`;
+      });
+      await tg(env, "sendMessage", {
+        chat_id: chatId,
+        text: "Последние дропы (МСК):\n\n" + lines.join("\n"),
+      });
+      return new Response("ok");
+    }
+
     if (text === "/id" || text === "/myid") {
       await tg(env, "sendMessage", {
         chat_id: chatId,
@@ -671,6 +754,7 @@ export default {
       if (url.pathname === "/api/tasks/check") return await handleTask(env, { ...body, initData });
       if (url.pathname === "/api/topup") return await handleTopup(env, { ...body, initData });
       if (url.pathname === "/api/promo/activate") return await handlePromo(env, { ...body, initData });
+      if (url.pathname === "/api/drop") return await handleDrop(env, { ...body, initData });
       if (url.pathname === "/api/subscription/check") return await handleSubscriptionCheck(env, { ...body, initData });
 
       return json({ ok: false, error: "not found" }, 404);

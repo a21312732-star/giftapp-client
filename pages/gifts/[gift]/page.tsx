@@ -6,7 +6,11 @@ import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
-import { activatePromo, checkSubscription } from "@/lib/serverApi";
+import {
+  activatePromo,
+  checkSubscription,
+  reportDrop,
+} from "@/lib/serverApi";
 import {
   cooldownLeft,
   startCooldown,
@@ -448,6 +452,12 @@ const SingleGift: React.FC = () => {
         }))
       );
       setWonItems(created);
+      if (giftData) {
+        void reportDrop(
+          giftData.slug,
+          picked.map((gift) => ({ name: gift.name, price: gift.price }))
+        );
+      }
       if (giftData?.unlock === "subscribe") registerFreeCase();
     }, fast ? 1800 : 3900);
     return true;

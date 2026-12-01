@@ -84,3 +84,8 @@ export const activatePromo = async (code: string) => {
 
 export const checkSubscription = () =>
   call<{ ok: boolean; subscribed: boolean }>("/api/subscription/check");
+
+export const reportDrop = (
+  caseSlug: string,
+  items: Array<{ name: string; price: number }>
+) => call<{ ok: boolean }>("/api/drop", { caseSlug, items });
