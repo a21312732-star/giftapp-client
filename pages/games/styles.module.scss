@@ -786,3 +786,30 @@
   border-color: #8f7bff;
   background: rgba(120, 100, 255, 0.18);
 }
+
+.needle {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transition: transform 2s cubic-bezier(0.12, 0.8, 0.2, 1);
+  pointer-events: none;
+  color: #f5c542;
+  filter: drop-shadow(0 0 8px rgba(245, 197, 66, 0.75));
+}
+
+.needle svg {
+  position: absolute;
+  left: 50%;
+  top: 1.6%;
+  width: 2.2rem;
+  height: 2.2rem;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+.needle::before {
+  content: none;
+}
+
+.needle svg {
+  transform: translateX(-50%) rotate(-90deg);
+}

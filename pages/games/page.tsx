@@ -584,7 +584,18 @@ const Upgrade: React.FC<{
         <div
         className={styles.needle}
         style={{ transform: `rotate(${angle}deg)` }}
-      />
+      >
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M12 38 H55 V22 L90 50 L55 78 V62 H12 Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="7"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
       <div className={styles.dialMarker} />
       </div>
 
