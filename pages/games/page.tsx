@@ -26,7 +26,7 @@ const GAMES: Array<{
     emoji: "⬆️",
     hint: "Дороже в 1.5–10 раз",
     online: 458,
-    tint: "linear-gradient(160deg,#3a0d1a,#0a0a12)",
+    tint: "linear-gradient(160deg,#0f3323,#04120d)",
   },
   {
     id: "coin",
@@ -34,7 +34,7 @@ const GAMES: Array<{
     emoji: "🪙",
     hint: "50 на 50, удвоение",
     online: 159,
-    tint: "linear-gradient(160deg,#0d1a3a,#080a12)",
+    tint: "linear-gradient(160deg,#123a24,#05140f)",
   },
   {
     id: "mines",
@@ -42,7 +42,7 @@ const GAMES: Array<{
     emoji: "💣",
     hint: "Открывай клетки",
     online: 66,
-    tint: "linear-gradient(160deg,#2a0a14,#0a0a12)",
+    tint: "linear-gradient(160deg,#0c2e1f,#04120d)",
   },
   {
     id: "plinko",
@@ -50,7 +50,7 @@ const GAMES: Array<{
     emoji: "🔻",
     hint: "Шарик и множители",
     online: 22,
-    tint: "linear-gradient(160deg,#0a1430,#080810)",
+    tint: "linear-gradient(160deg,#10331f,#04120e)",
   },
   {
     id: "hub",
@@ -58,7 +58,7 @@ const GAMES: Array<{
     emoji: "🏁",
     hint: "Множитель растёт",
     online: 106,
-    tint: "linear-gradient(160deg,#30101f,#080810)",
+    tint: "linear-gradient(160deg,#0d2f22,#04110c)",
     soon: true,
   },
   {
@@ -67,7 +67,7 @@ const GAMES: Array<{
     emoji: "🌪",
     hint: "Краш-игра",
     online: 23,
-    tint: "linear-gradient(160deg,#0d1a3a,#07070d)",
+    tint: "linear-gradient(160deg,#123623,#04120e)",
     soon: true,
   },
   {
@@ -76,7 +76,7 @@ const GAMES: Array<{
     emoji: "🏚",
     hint: "Шаги по этажам",
     online: 27,
-    tint: "linear-gradient(160deg,#2a0a12,#080810)",
+    tint: "linear-gradient(160deg,#0e2f1e,#04110c)",
     soon: true,
   },
   {
@@ -85,7 +85,7 @@ const GAMES: Array<{
     emoji: "🧩",
     hint: "Слияние подарков",
     online: 27,
-    tint: "linear-gradient(160deg,#0a1a2e,#07070d)",
+    tint: "linear-gradient(160deg,#103522,#04110d)",
     badge: "PvP",
     soon: true,
   },
@@ -95,7 +95,7 @@ const GAMES: Array<{
     emoji: "⚔️",
     hint: "PvP-дуэли",
     online: 14,
-    tint: "linear-gradient(160deg,#3a0a14,#080810)",
+    tint: "linear-gradient(160deg,#0f3320,#04110c)",
     badge: "PvP",
     soon: true,
   },
@@ -105,7 +105,7 @@ const GAMES: Array<{
     emoji: "🃏",
     hint: "21 очко",
     online: 21,
-    tint: "linear-gradient(160deg,#0a1626,#07070d)",
+    tint: "linear-gradient(160deg,#113824,#05130e)",
     soon: true,
   },
 ];

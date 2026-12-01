@@ -1010,3 +1010,157 @@
   height: 72%;
   filter: drop-shadow(0 0 8px rgba(255, 60, 40, 0.55));
 }
+
+/* ---- Lime / emerald skin ---- */
+
+.container {
+  background:
+    radial-gradient(80% 45% at 15% 0%, rgba(198, 240, 0, 0.14), transparent 60%),
+    radial-gradient(70% 45% at 90% 10%, rgba(40, 200, 150, 0.14), transparent 55%),
+    #04120e;
+}
+
+.betaBar {
+  background: rgba(198, 240, 0, 0.08);
+  border-color: rgba(198, 240, 0, 0.4);
+}
+
+.betaBadge {
+  background: #c6f000;
+  color: #0a1408;
+  box-shadow: 0 0 12px rgba(198, 240, 0, 0.55);
+}
+
+.balanceCard {
+  background: linear-gradient(120deg, rgba(198, 240, 0, 0.12), rgba(5, 20, 15, 0.96));
+  border-color: rgba(198, 240, 0, 0.4);
+  box-shadow: inset 0 0 26px rgba(198, 240, 0, 0.1);
+}
+
+.topupBtn,
+.bigBtn,
+.startBtn,
+.upButton {
+  background: linear-gradient(120deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  box-shadow: 0 8px 22px rgba(198, 240, 0, 0.28);
+}
+
+.ticker {
+  border-color: rgba(198, 240, 0, 0.25);
+}
+
+.tickerLabel {
+  color: #c6f000;
+  text-shadow: 0 0 8px rgba(198, 240, 0, 0.7);
+}
+
+.card {
+  border-color: rgba(198, 240, 0, 0.3);
+  box-shadow: inset 0 0 34px rgba(198, 240, 0, 0.1);
+}
+
+.card:nth-child(2n) {
+  border-color: rgba(60, 220, 160, 0.3);
+  box-shadow: inset 0 0 34px rgba(60, 220, 160, 0.1);
+}
+
+.online,
+.card:nth-child(2n) .online {
+  color: #c6f000;
+}
+
+.bottomNav {
+  background: rgba(4, 14, 11, 0.97);
+  border-top-color: rgba(198, 240, 0, 0.3);
+}
+
+.navItemActive {
+  color: #c6f000;
+  text-shadow: 0 0 10px rgba(198, 240, 0, 0.6);
+}
+
+.chipActive,
+.segmentActive {
+  background: linear-gradient(120deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  box-shadow: 0 0 12px rgba(198, 240, 0, 0.4);
+}
+
+.panel,
+.up,
+.mines {
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(198, 240, 0, 0.09), transparent 60%),
+    linear-gradient(180deg, #071c14, #04100c);
+  border-color: rgba(198, 240, 0, 0.25);
+}
+
+.dialTrack {
+  stroke: #123024;
+}
+
+.dialFill {
+  stroke: #c6f000;
+  filter: drop-shadow(0 0 8px rgba(198, 240, 0, 0.8));
+}
+
+.needle {
+  color: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(198, 240, 0, 0.8));
+}
+
+.dialMarker {
+  border-bottom-color: #c6f000;
+  filter: drop-shadow(0 0 6px rgba(198, 240, 0, 0.9));
+}
+
+.upCard {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(60, 220, 160, 0.28);
+}
+
+.upArrow {
+  background: linear-gradient(140deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  box-shadow: 0 0 12px rgba(198, 240, 0, 0.45);
+}
+
+.slider {
+  background: linear-gradient(90deg, #c6f000, #3cdca0);
+}
+
+.minesChip {
+  background: linear-gradient(120deg, #0d2f22, #123a26);
+  border-color: rgba(198, 240, 0, 0.35);
+}
+
+.mineSafe {
+  background: rgba(60, 220, 160, 0.16);
+  border-color: rgba(60, 220, 160, 0.6);
+  box-shadow: inset 0 0 16px rgba(60, 220, 160, 0.2);
+}
+
+.mineBomb {
+  background: rgba(255, 70, 40, 0.2);
+  border-color: rgba(255, 70, 40, 0.65);
+}
+
+.diamond {
+  color: #c6f000;
+  filter: drop-shadow(0 0 6px rgba(198, 240, 0, 0.6));
+}
+
+.resultWin {
+  background: rgba(198, 240, 0, 0.12);
+  color: #d4ff1a;
+}
+
+.resultLose {
+  background: rgba(255, 70, 40, 0.14);
+  color: #ff7a5c;
+}
+
+.reset {
+  color: #c6f000;
+}
