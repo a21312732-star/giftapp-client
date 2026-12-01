@@ -91,6 +91,7 @@ const SingleGift: React.FC = () => {
   const [cooldownMs, setCooldownMs] = useState(0);
   const [promoUsed, setPromoUsed] = useState(false);
   const [withdrawGate, setWithdrawGate] = useState(false);
+  const [gateTopup, setGateTopup] = useState<number | null>(null);
   const [checkingSub, setCheckingSub] = useState(false);
   const [, setUnlockTick] = useState(0);
   const [revealed, setRevealed] = useState(0);
@@ -435,13 +436,15 @@ const SingleGift: React.FC = () => {
       setSpinning(false);
       setShowResult(true);
       setRevealed(picked.length);
+      const personalCase = giftData?.slug === "heart-case";
       const created = addItems(
         picked.map((gift) => ({
           id: gift.id,
           name: gift.name,
           price: gift.price,
           image: gift.image,
-          locked: giftData?.unlock === "subscribe",
+          locked: giftData?.unlock === "subscribe" || personalCase,
+          topupRequired: personalCase ? 25 : undefined,
         }))
       );
       setWonItems(created);
@@ -662,7 +665,10 @@ const SingleGift: React.FC = () => {
                     <button
                       className={styles.resultWithdraw}
                       type="button"
-                      onClick={() => setWithdrawGate(true)}
+                      onClick={() => {
+                        setGateTopup(gift.topupRequired ?? requiredTopup);
+                        setWithdrawGate(true);
+                      }}
                     >
                       Вывести
                     </button>
@@ -801,17 +807,17 @@ const SingleGift: React.FC = () => {
             <p className={styles.gateText}>
               Подарок из бесплатного кейса нельзя продать — только вывести.
               Для вывода нужно один раз пополнить баланс на{" "}
-              {requiredTopup}★.
+              {gateTopup ?? requiredTopup}★.
             </p>
             <div className={styles.inviteProgress}>
               <span
                 style={{
-                  width: `${Math.min(100, (topup / requiredTopup) * 100)}%`,
+                  width: `${Math.min(100, (topup / (gateTopup ?? requiredTopup)) * 100)}%`,
                 }}
               />
             </div>
             <div className={styles.inviteCount}>
-              {topup}/{requiredTopup}★
+              {topup}/{gateTopup ?? requiredTopup}★
             </div>
             <button
               className={styles.gateButton}

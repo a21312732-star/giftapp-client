@@ -501,6 +501,14 @@ const seeds = [
     ],
   },
   {
+    slug: "heart-case",
+    name: "Сердечный кейс",
+    price: 0,
+    coverKey: "star-premium",
+    unlock: "promo",
+    prizes: [{ file: "rub_tgheart", name: "Heart", price: 15 }],
+  },
+  {
     slug: "daily-case",
     name: "Ежедневный кейс",
     price: 1,

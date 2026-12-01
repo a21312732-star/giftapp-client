@@ -14,6 +14,7 @@ export interface PlayerItem {
   price: number;
   image?: string;
   locked?: boolean;
+  topupRequired?: number;
   withdrawRequested?: boolean;
 }
 

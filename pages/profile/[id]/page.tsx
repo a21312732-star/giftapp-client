@@ -35,11 +35,13 @@ const Profile: React.FC = () => {
   const navigate = useNavigate();
   const { items, invites, topup, freeOpened } = usePlayer();
   const requiredTopup = freeTopupNeeded(freeOpened);
-  const topupMissing = topup < requiredTopup;
   const withdrawItem = withdrawUid
     ? items.find((item) => item.uid === withdrawUid)
     : undefined;
-  // The top-up rule only applies to gifts from free (subscription) cases.
+  // Gifts can set their own top-up requirement (personal promo cases).
+  const itemTopup = withdrawItem?.topupRequired ?? requiredTopup;
+  const topupMissing = topup < itemTopup;
+  // The top-up rule applies to locked gifts (free cases and personal promos).
   const withdrawNeedsTopup = Boolean(withdrawItem?.locked) && topupMissing;
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
@@ -232,17 +234,17 @@ const Profile: React.FC = () => {
               <div className={styles.wdSupport}>
                 <p>
                   Вывод подарков откроется после пополнения баланса на{" "}
-                  {requiredTopup}★.
+                  {itemTopup}★.
                 </p>
                 <div className={styles.wdProgress}>
                   <span
                     style={{
-                      width: `${Math.min(100, (topup / requiredTopup) * 100)}%`,
+                      width: `${Math.min(100, (topup / itemTopup) * 100)}%`,
                     }}
                   />
                 </div>
                 <div className={styles.wdProgressText}>
-                  {topup}/{requiredTopup}★
+                  {topup}/{itemTopup}★
                 </div>
                 <button
                   className={styles.wdSupportButton}

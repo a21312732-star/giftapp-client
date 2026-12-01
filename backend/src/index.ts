@@ -376,7 +376,7 @@ const handlePromo = async (env: Env, body: any) => {
   if (!code) return json({ ok: false, error: "Введи промокод" }, 400);
 
   const promo = await env.DB.prepare(
-    `SELECT code, max_uses, used, case_slug, stars FROM promo_codes WHERE code = ? AND active = 1`
+    `SELECT code, max_uses, used, case_slug, stars, user_id FROM promo_codes WHERE code = ? AND active = 1`
   )
     .bind(code)
     .first<{
@@ -385,8 +385,12 @@ const handlePromo = async (env: Env, body: any) => {
       used: number;
       case_slug: string;
       stars: number;
+      user_id: number;
     }>();
   if (!promo) return json({ ok: false, error: "Промокод не найден" }, 404);
+  if (promo.user_id && promo.user_id !== user.id) {
+    return json({ ok: false, error: "Промокод не для твоего аккаунта" }, 403);
+  }
 
   const already = await env.DB.prepare(
     `SELECT 1 FROM promo_uses WHERE code = ? AND user_id = ?`
