@@ -520,6 +520,18 @@ const seeds = [
     ],
   },
   {
+    slug: "bearcake",
+    name: "Всё или ничего",
+    price: 18,
+    coverKey: "bearcake",
+    unlock: null,
+    odds: [80, 20],
+    prizes: [
+      { file: "rub_tgbear", name: "Bear", price: 15 },
+      { file: "rub_tgcake", name: "Cake", price: 50 },
+    ],
+  },
+  {
     slug: "daily-case",
     name: "Ежедневный кейс",
     price: 1,
