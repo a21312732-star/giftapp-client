@@ -721,28 +721,31 @@ const Upgrade: React.FC<{
 
 const Bomb: React.FC = () => (
   <svg viewBox="0 0 100 100" className={styles.bomb} aria-hidden="true">
-    <circle
-      cx="50"
-      cy="58"
-      r="27"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="6"
-    />
+    <circle cx="46" cy="62" r="27" fill="#16171d" stroke="#050608" strokeWidth="5" />
+    <circle cx="46" cy="62" r="21" fill="#23242c" opacity="0.75" />
+    <ellipse cx="37" cy="51" rx="6" ry="9" fill="#ffffff" opacity="0.85" />
+    <ellipse cx="33" cy="66" rx="3" ry="4.5" fill="#ffffff" opacity="0.6" />
     <path
-      d="M50 31 C50 20 58 16 66 14 M66 14 L66 6 M66 14 L74 14"
+      d="M64 44 C72 35 70 26 62 21"
       fill="none"
-      stroke="currentColor"
-      strokeWidth="6"
+      stroke="#0a0a0d"
+      strokeWidth="9"
       strokeLinecap="round"
-      strokeLinejoin="round"
     />
     <path
-      d="M34 38 C30 30 34 22 40 20"
+      d="M64 44 C72 35 70 26 62 21"
       fill="none"
-      stroke="currentColor"
+      stroke="#c9a06a"
       strokeWidth="5"
       strokeLinecap="round"
+    />
+    <path
+      d="M62 20 L76 8 L72 22 L88 18 L78 30 L92 34 L76 36 L80 50 L66 40 L60 52 L58 34 L44 36 L54 26 Z"
+      fill="#e8241f"
+    />
+    <path
+      d="M62 20 L71 13 L69 24 L80 21 L73 29 L83 32 L71 33 L74 43 L65 36 L61 45 L60 32 L50 33 L57 26 Z"
+      fill="#ffd21f"
     />
   </svg>
 );
