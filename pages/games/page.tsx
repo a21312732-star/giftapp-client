@@ -466,24 +466,71 @@ const Upgrade: React.FC<{
   const [bet, setBet] = useState(100);
   const [target, setTarget] = useState(2);
   const [message, setMessage] = useState("");
+  const [win, setWin] = useState<boolean | null>(null);
 
   const chance = 0.9 / target;
+  const payout = Math.round(bet * target);
+  const radius = 84;
+  const circumference = 2 * Math.PI * radius;
+  const filled = circumference * Math.min(1, chance);
 
   const run = () => {
     if (bet > balance) return;
-    const win = Math.random() < chance;
-    setBalance((value) => value - bet + (win ? Math.round(bet * target) : 0));
+    const success = Math.random() < chance;
+    setBalance((value) => value - bet + (success ? payout : 0));
+    setWin(success);
     setMessage(
-      win ? `Успех! +${Math.round(bet * target)}★` : `Не повезло, −${bet}★`
+      success ? `Успех! +${payout}★` : `Не повезло, −${bet}★`
     );
   };
 
   return (
-    <div className={styles.panel}>
-      <h2>Апгрейд</h2>
-      <BetRow bet={bet} setBet={setBet} balance={balance} />
+    <div className={styles.up}>
+      <div className={styles.upDial}>
+        <svg viewBox="0 0 200 200">
+          <circle
+            cx="100"
+            cy="100"
+            r={radius}
+            className={styles.dialTrack}
+            strokeWidth="12"
+            fill="none"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r={radius}
+            className={styles.dialFill}
+            strokeWidth="12"
+            fill="none"
+            strokeLinecap="round"
+            strokeDasharray={`${filled} ${circumference}`}
+            transform="rotate(-90 100 100)"
+          />
+        </svg>
+        <div className={styles.dialCenter}>
+          <span>×{target}</span>
+          <small>цель</small>
+        </div>
+        <div className={styles.dialMarker} />
+      </div>
+
+      <div className={styles.chance}>Шанс {(chance * 100).toFixed(1)}%</div>
+
+      <div className={styles.upCards}>
+        <div className={styles.upCard}>
+          <small>Ваша ставка</small>
+          <strong>★ {bet}</strong>
+        </div>
+        <div className={styles.upArrow}>→</div>
+        <div className={styles.upCard}>
+          <small>Хочу получить</small>
+          <strong>★ {payout}</strong>
+        </div>
+      </div>
+
       <div className={styles.row}>
-        {[1.5, 2, 5, 10].map((mult) => (
+        {[1.5, 2, 4, 8, 10].map((mult) => (
           <button
             key={mult}
             type="button"
@@ -494,14 +541,48 @@ const Upgrade: React.FC<{
           </button>
         ))}
       </div>
-      <div className={styles.stats}>
-        <span>Шанс: {(chance * 100).toFixed(1)}%</span>
-        <span>Выигрыш: ★{Math.round(bet * target)}</span>
+
+      <div className={styles.sliderRow}>
+        <span>Множитель</span>
+        <input
+          type="range"
+          min={1.5}
+          max={10}
+          step={0.5}
+          value={target}
+          onChange={(event) => setTarget(Number(event.target.value))}
+          className={styles.slider}
+        />
+        <b>×{target}</b>
       </div>
-      <button className={styles.bigBtn} type="button" onClick={run}>
-        Апгрейд
+
+      <div className={styles.row}>
+        {BETS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            className={bet === value ? styles.chipActive : styles.chip}
+            disabled={value > balance}
+            onClick={() => setBet(value)}
+          >
+            {value}
+          </button>
+        ))}
+      </div>
+
+      <button
+        className={styles.upButton}
+        type="button"
+        onClick={run}
+        disabled={bet > balance}
+      >
+        Улучшить
+        <small>шанс {(chance * 100).toFixed(1)}% · ★{payout}</small>
       </button>
-      {message && <div className={styles.result}>{message}</div>}
+
+      {message && (
+        <div className={win ? styles.resultWin : styles.resultLose}>{message}</div>
+      )}
     </div>
   );
 };
