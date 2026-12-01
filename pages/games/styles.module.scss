@@ -813,3 +813,10 @@
 .needle svg {
   transform: translateX(-50%) rotate(-90deg);
 }
+
+.diamond {
+  width: 62%;
+  height: 62%;
+  color: #8fd3ff;
+  filter: drop-shadow(0 0 6px rgba(143, 211, 255, 0.55));
+}

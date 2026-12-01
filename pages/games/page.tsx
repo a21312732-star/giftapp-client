@@ -401,7 +401,7 @@ const Mines: React.FC<{
               onClick={() => pick(index)}
               disabled={!active || isOpened}
             >
-              {isMine ? "💣" : isOpened ? "💎" : ""}
+              {isMine ? "💣" : isOpened ? <Diamond /> : ""}
             </button>
           );
         })}
@@ -718,6 +718,26 @@ const Upgrade: React.FC<{
     </div>
   );
 };
+
+const Diamond: React.FC = () => (
+  <svg viewBox="0 0 100 100" className={styles.diamond} aria-hidden="true">
+    <path
+      d="M8 36 L32 14 H68 L92 36 L50 88 Z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="6"
+      strokeLinejoin="round"
+    />
+    <path d="M8 36 H92" fill="none" stroke="currentColor" strokeWidth="5" />
+    <path
+      d="M32 14 L41 36 L50 88 M68 14 L59 36 L50 88"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="5"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 /* ---------------- Общие ---------------- */
 
