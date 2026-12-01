@@ -45,7 +45,7 @@ export const gifts: Gift[] = casesData.map((item, index) => {
     cooldownHours: item.cooldownHours,
     odds: item.odds,
   };
-});
+}).sort((a, b) => a.price - b.price);
 
 interface PersonSeed {
   id: number;
