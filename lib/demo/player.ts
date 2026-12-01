@@ -23,10 +23,17 @@ export interface PlayerState {
   received: number;
   tasks: string[];
   topup: number;
+  freeOpened: number;
 }
 
 export const INVITES_TO_UNLOCK = 5;
+// Each opened free case raises the top-up needed to withdraw its gifts:
+// first case — 25★, second — 50★, third — 75★ and so on.
+export const FREE_TOPUP_STEP = 25;
 export const TOPUP_TO_WITHDRAW = 25;
+
+export const freeTopupNeeded = (freeOpened: number) =>
+  FREE_TOPUP_STEP * Math.max(1, freeOpened);
 
 const USER_ID = WebApp.initDataUnsafe?.user?.id;
 const KEY = `gifter_player_v3_${USER_ID ?? "guest"}`;
@@ -57,6 +64,8 @@ const load = (): PlayerState => {
               : parsed.items.length,
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
           topup: typeof parsed.topup === "number" ? parsed.topup : 0,
+          freeOpened:
+            typeof parsed.freeOpened === "number" ? parsed.freeOpened : 0,
           items: parsed.items.map((item) => ({
             ...item,
             price: PRICE_FIX[item.name] ?? item.price,
@@ -75,6 +84,7 @@ const load = (): PlayerState => {
     received: 0,
     tasks: [],
     topup: 0,
+    freeOpened: 0,
   };
 };
 
@@ -188,6 +198,10 @@ export const claimTask = (taskId: string, reward: number) => {
     balance: state.balance + Math.max(0, Math.round(reward)),
   });
   return true;
+};
+
+export const registerFreeCase = () => {
+  update({ freeOpened: state.freeOpened + 1 });
 };
 
 export const addInvite = () => {

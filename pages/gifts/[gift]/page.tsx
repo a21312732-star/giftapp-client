@@ -19,7 +19,8 @@ import {
   canSellItem,
   syncFromServer,
   usePlayer,
-  TOPUP_TO_WITHDRAW,
+  freeTopupNeeded,
+  registerFreeCase,
   type PlayerItem,
 } from "@/lib/demo/player";
 import {
@@ -98,7 +99,8 @@ const SingleGift: React.FC = () => {
   const timerRef = useRef<number | undefined>(undefined);
   const navigate = useNavigate();
   const { gift: giftSlug } = useParams<{ gift: string }>();
-  const { topup } = usePlayer();
+  const { topup, freeOpened } = usePlayer();
+  const requiredTopup = freeTopupNeeded(freeOpened);
 
   useEffect(() => {
     if (giftSlug && LEGACY_SLUGS[giftSlug]) {
@@ -443,6 +445,7 @@ const SingleGift: React.FC = () => {
         }))
       );
       setWonItems(created);
+      if (giftData?.unlock === "subscribe") registerFreeCase();
     }, fast ? 1800 : 3900);
     return true;
   };
@@ -798,17 +801,17 @@ const SingleGift: React.FC = () => {
             <p className={styles.gateText}>
               Подарок из бесплатного кейса нельзя продать — только вывести.
               Для вывода нужно один раз пополнить баланс на{" "}
-              {TOPUP_TO_WITHDRAW}★.
+              {requiredTopup}★.
             </p>
             <div className={styles.inviteProgress}>
               <span
                 style={{
-                  width: `${Math.min(100, (topup / TOPUP_TO_WITHDRAW) * 100)}%`,
+                  width: `${Math.min(100, (topup / requiredTopup) * 100)}%`,
                 }}
               />
             </div>
             <div className={styles.inviteCount}>
-              {topup}/{TOPUP_TO_WITHDRAW}★
+              {topup}/{requiredTopup}★
             </div>
             <button
               className={styles.gateButton}

@@ -9,7 +9,7 @@ import {
   usePlayer,
   sellItem,
   canSellItem,
-  TOPUP_TO_WITHDRAW,
+  freeTopupNeeded,
 } from "@/lib/demo/player";
 import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
@@ -32,8 +32,9 @@ const Profile: React.FC = () => {
   const [withdrawUid, setWithdrawUid] = useState<string | null>(null);
 
   const navigate = useNavigate();
-  const { items, invites, topup } = usePlayer();
-  const topupMissing = topup < TOPUP_TO_WITHDRAW;
+  const { items, invites, topup, freeOpened } = usePlayer();
+  const requiredTopup = freeTopupNeeded(freeOpened);
+  const topupMissing = topup < requiredTopup;
   const withdrawItem = withdrawUid
     ? items.find((item) => item.uid === withdrawUid)
     : undefined;
@@ -224,17 +225,17 @@ const Profile: React.FC = () => {
               <div className={styles.wdSupport}>
                 <p>
                   Вывод подарков откроется после пополнения баланса на{" "}
-                  {TOPUP_TO_WITHDRAW}★.
+                  {requiredTopup}★.
                 </p>
                 <div className={styles.wdProgress}>
                   <span
                     style={{
-                      width: `${Math.min(100, (topup / TOPUP_TO_WITHDRAW) * 100)}%`,
+                      width: `${Math.min(100, (topup / requiredTopup) * 100)}%`,
                     }}
                   />
                 </div>
                 <div className={styles.wdProgressText}>
-                  {topup}/{TOPUP_TO_WITHDRAW}★
+                  {topup}/{requiredTopup}★
                 </div>
                 <button
                   className={styles.wdSupportButton}
