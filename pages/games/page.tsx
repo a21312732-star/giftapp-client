@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import WebApp from "@/lib/telegram";
+import constant from "@/constants";
 
 const BETA_START = 1000;
 
@@ -13,18 +15,98 @@ const GAMES: Array<{
   emoji: string;
   hint: string;
   online: number;
+  tint: string;
+  badge?: string;
   soon?: boolean;
 }> = [
-  { id: "coin", title: "Монетка", emoji: "🪙", hint: "50 на 50, удвоение", online: 159 },
-  { id: "mines", title: "Мины", emoji: "💣", hint: "Открывай клетки, забирай", online: 66 },
-  { id: "plinko", title: "Plinko", emoji: "🔻", hint: "Шарик и множители", online: 22 },
-  { id: "upgrade", title: "Апгрейд", emoji: "⬆️", hint: "Дороже в 1.5–10 раз", online: 458 },
-  { id: "hub", title: "Рейс", emoji: "🏁", hint: "Множитель растёт", online: 106, soon: true },
-  { id: "hub", title: "Шторм", emoji: "🌪", hint: "Краш-игра", online: 23, soon: true },
-  { id: "hub", title: "Особняк", emoji: "🏚", hint: "Шаги по этажам", online: 27, soon: true },
-  { id: "hub", title: "Gift Merge", emoji: "🧩", hint: "Слияние подарков", online: 27, soon: true },
-  { id: "hub", title: "Арена", emoji: "⚔️", hint: "PvP-дуэли", online: 14, soon: true },
-  { id: "hub", title: "Блэкджек", emoji: "🃏", hint: "21 очко", online: 21, soon: true },
+  {
+    id: "upgrade",
+    title: "Апгрейд",
+    emoji: "⬆️",
+    hint: "Дороже в 1.5–10 раз",
+    online: 458,
+    tint: "linear-gradient(160deg,#3a2a6e,#141530)",
+  },
+  {
+    id: "coin",
+    title: "Монетка",
+    emoji: "🪙",
+    hint: "50 на 50, удвоение",
+    online: 159,
+    tint: "linear-gradient(160deg,#6e5a1f,#1a1730)",
+  },
+  {
+    id: "mines",
+    title: "Мины",
+    emoji: "💣",
+    hint: "Открывай клетки",
+    online: 66,
+    tint: "linear-gradient(160deg,#1f4f5e,#121a2e)",
+  },
+  {
+    id: "plinko",
+    title: "Plinko",
+    emoji: "🔻",
+    hint: "Шарик и множители",
+    online: 22,
+    tint: "linear-gradient(160deg,#4a2a5e,#151228)",
+  },
+  {
+    id: "hub",
+    title: "Рейс",
+    emoji: "🏁",
+    hint: "Множитель растёт",
+    online: 106,
+    tint: "linear-gradient(160deg,#2a3d6e,#121530)",
+    soon: true,
+  },
+  {
+    id: "hub",
+    title: "Шторм",
+    emoji: "🌪",
+    hint: "Краш-игра",
+    online: 23,
+    tint: "linear-gradient(160deg,#28405e,#11162a)",
+    soon: true,
+  },
+  {
+    id: "hub",
+    title: "Особняк",
+    emoji: "🏚",
+    hint: "Шаги по этажам",
+    online: 27,
+    tint: "linear-gradient(160deg,#3d2a1e,#161228)",
+    soon: true,
+  },
+  {
+    id: "hub",
+    title: "Gift Merge",
+    emoji: "🧩",
+    hint: "Слияние подарков",
+    online: 27,
+    tint: "linear-gradient(160deg,#2f4a2a,#121a2a)",
+    badge: "PvP",
+    soon: true,
+  },
+  {
+    id: "hub",
+    title: "Арена",
+    emoji: "⚔️",
+    hint: "PvP-дуэли",
+    online: 14,
+    tint: "linear-gradient(160deg,#5e2a2a,#161228)",
+    badge: "PvP",
+    soon: true,
+  },
+  {
+    id: "hub",
+    title: "Блэкджек",
+    emoji: "🃏",
+    hint: "21 очко",
+    online: 21,
+    tint: "linear-gradient(160deg,#1e3a2e,#121a28)",
+    soon: true,
+  },
 ];
 
 const BETS = [50, 100, 250, 500];
@@ -48,6 +130,8 @@ const loadBeta = () => {
 const Games: React.FC = () => {
   const [balance, setBalance] = useState(loadBeta);
   const [view, setView] = useState<GameId>("hub");
+  const [drops, setDrops] = useState<Array<{ name: string; item: string; price: number }>>([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     try {
@@ -57,7 +141,24 @@ const Games: React.FC = () => {
     }
   }, [balance]);
 
-  const reset = () => setBalance(BETA_START);
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      try {
+        const res = await fetch(`${constant.API_URL}/api/drops/recent`);
+        const data = await res.json();
+        if (alive && data?.ok && Array.isArray(data.drops)) setDrops(data.drops);
+      } catch {
+        /* noop */
+      }
+    };
+    void load();
+    const timer = window.setInterval(load, 15000);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, []);
 
   return (
     <div id="container" className={styles.container}>
@@ -72,35 +173,70 @@ const Games: React.FC = () => {
           </span>
         </div>
 
-        <div className={styles.balanceRow}>
-          <div>
+        <div className={styles.balanceCard}>
+          <div className={styles.balanceMain}>
             <small>Бета-баланс</small>
             <strong>★ {balance}</strong>
           </div>
-          <button type="button" className={styles.reset} onClick={reset}>
-            Сбросить
+          <button
+            type="button"
+            className={styles.topupBtn}
+            onClick={() => navigate("/topup")}
+          >
+            Пополнить
+          </button>
+          <button
+            type="button"
+            className={styles.reset}
+            onClick={() => setBalance(BETA_START)}
+          >
+            Сброс
           </button>
         </div>
 
-        {view === "hub" ? (
-          <div className={styles.grid}>
-            {GAMES.map((game) => (
-              <button
-                key={`${game.id}-${game.title}`}
-                type="button"
-                className={`${styles.card} ${game.soon ? styles.cardSoon : ""}`}
-                disabled={game.soon}
-                onClick={() => setView(game.id)}
-              >
-                <span className={styles.cardEmoji}>{game.emoji}</span>
-                <strong>{game.title}</strong>
-                <small>{game.hint}</small>
-                <span className={styles.online}>
-                  {game.soon ? "скоро" : `${game.online} играют`}
+        <div className={styles.ticker}>
+          <span className={styles.tickerLabel}>LIVE</span>
+          <div className={styles.tickerTrack}>
+            {drops.length ? (
+              drops.map((drop, index) => (
+                <span key={index} className={styles.tickerItem}>
+                  <b>{drop.name}</b> · {drop.item} · ★{drop.price}
                 </span>
-              </button>
-            ))}
+              ))
+            ) : (
+              <span className={styles.tickerItem}>Ждём выигрышей…</span>
+            )}
           </div>
+        </div>
+
+        {view === "hub" ? (
+          <>
+            <div className={styles.sectionHead}>
+              <h2>Игры</h2>
+              <span>{GAMES.filter((g) => !g.soon).length} доступно</span>
+            </div>
+
+            <div className={styles.grid}>
+              {GAMES.map((game) => (
+                <button
+                  key={`${game.id}-${game.title}`}
+                  type="button"
+                  className={`${styles.card} ${game.soon ? styles.cardSoon : ""}`}
+                  style={{ background: game.tint }}
+                  disabled={game.soon}
+                  onClick={() => setView(game.id)}
+                >
+                  {game.badge && <span className={styles.cardBadge}>{game.badge}</span>}
+                  <span className={styles.cardEmoji}>{game.emoji}</span>
+                  <strong>{game.title}</strong>
+                  <small>{game.hint}</small>
+                  <span className={styles.online}>
+                    {game.soon ? "скоро" : `${game.online} играют`}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
         ) : (
           <div className={styles.play}>
             <button
@@ -111,20 +247,35 @@ const Games: React.FC = () => {
               ← Все игры
             </button>
 
-            {view === "coin" && (
-              <Coin balance={balance} setBalance={setBalance} />
-            )}
-            {view === "mines" && (
-              <Mines balance={balance} setBalance={setBalance} />
-            )}
-            {view === "plinko" && (
-              <Plinko balance={balance} setBalance={setBalance} />
-            )}
+            {view === "coin" && <Coin balance={balance} setBalance={setBalance} />}
+            {view === "mines" && <Mines balance={balance} setBalance={setBalance} />}
+            {view === "plinko" && <Plinko balance={balance} setBalance={setBalance} />}
             {view === "upgrade" && (
               <Upgrade balance={balance} setBalance={setBalance} />
             )}
           </div>
         )}
+      </div>
+
+      <div className={styles.bottomNav}>
+        {[
+          { label: "Игры", icon: "🎮", path: "/games" },
+          { label: "Кейсы", icon: "🎁", path: "/store" },
+          { label: "Задания", icon: "📋", path: "/tasks" },
+          { label: "Бонусы", icon: "💎", path: "/topup" },
+        ].map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            className={
+              item.path === "/games" ? styles.navItemActive : styles.navItem
+            }
+            onClick={() => navigate(item.path)}
+          >
+            <span>{item.icon}</span>
+            {item.label}
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -298,9 +449,7 @@ const Plinko: React.FC<{
           </span>
         ))}
       </div>
-      {result !== null && (
-        <div className={styles.result}>Выпало ×{result}</div>
-      )}
+      {result !== null && <div className={styles.result}>Выпало ×{result}</div>}
       <button className={styles.bigBtn} type="button" onClick={drop}>
         Опустить шарик
       </button>
@@ -325,9 +474,7 @@ const Upgrade: React.FC<{
     const win = Math.random() < chance;
     setBalance((value) => value - bet + (win ? Math.round(bet * target) : 0));
     setMessage(
-      win
-        ? `Успех! +${Math.round(bet * target)}★`
-        : `Не повезло, −${bet}★`
+      win ? `Успех! +${Math.round(bet * target)}★` : `Не повезло, −${bet}★`
     );
   };
 

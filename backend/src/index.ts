@@ -432,6 +432,28 @@ const handleDrop = async (env: Env, body: any) => {
   return json({ ok: true });
 };
 
+const handleRecentDrops = async (env: Env) => {
+  const rows = await env.DB.prepare(
+    `SELECT username, first_name, item, price FROM drops ORDER BY created_at DESC LIMIT 12`
+  ).all<{
+    username: string;
+    first_name: string;
+    item: string;
+    price: number;
+  }>();
+  return json({
+    ok: true,
+    drops: rows.results.map((row) => {
+      const name = row.username || row.first_name || "Игрок";
+      return {
+        name: name.length > 2 ? `${name.slice(0, 2)}***` : name,
+        item: row.item,
+        price: row.price,
+      };
+    }),
+  });
+};
+
 const handlePromo = async (env: Env, body: any) => {
   const { user } = await authenticate(env, body.initData);
   const code = String(body.code || "").trim().toUpperCase();
@@ -771,6 +793,7 @@ export default {
       if (url.pathname === "/api/topup") return await handleTopup(env, { ...body, initData });
       if (url.pathname === "/api/promo/activate") return await handlePromo(env, { ...body, initData });
       if (url.pathname === "/api/drop") return await handleDrop(env, { ...body, initData });
+      if (url.pathname === "/api/drops/recent") return await handleRecentDrops(env);
       if (url.pathname === "/api/subscription/check") return await handleSubscriptionCheck(env, { ...body, initData });
 
       return json({ ok: false, error: "not found" }, 404);
