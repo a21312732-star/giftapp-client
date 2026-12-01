@@ -302,6 +302,22 @@ const handleWithdrawRequest = async (
   const requestId = `${msg.from.id}-${Date.now()}`;
 
   if (freeCase) {
+    const owner = await env.DB.prepare(
+      `SELECT invites FROM users WHERE id = ?`
+    )
+      .bind(msg.from.id)
+      .first<{ invites: number }>();
+    if ((owner?.invites ?? 0) < 5) {
+      await tg(env, "sendMessage", {
+        chat_id: msg.chat.id,
+        text:
+          "Для вывода подарка из бесплатного кейса нужно пригласить 5 друзей.\n" +
+          `Сейчас приглашено: ${owner?.invites ?? 0} из 5.\n\n` +
+          "Ссылка для приглашения — в профиле приложения GiftStar.",
+      });
+      return;
+    }
+
     const paid = await env.DB.prepare(
       `SELECT COALESCE(SUM(amount), 0) AS total FROM payments WHERE user_id = ? AND status = 'paid'`
     )

@@ -11,6 +11,7 @@ import {
   canSellItem,
   freeTopupNeeded,
   markWithdrawRequested,
+  INVITES_TO_UNLOCK,
 } from "@/lib/demo/player";
 import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
@@ -41,8 +42,11 @@ const Profile: React.FC = () => {
   // Gifts can set their own top-up requirement (personal promo cases).
   const itemTopup = withdrawItem?.topupRequired ?? requiredTopup;
   const topupMissing = topup < itemTopup;
-  // The top-up rule applies to locked gifts (free cases and personal promos).
-  const withdrawNeedsTopup = Boolean(withdrawItem?.locked) && topupMissing;
+  const invitesMissing = invites < INVITES_TO_UNLOCK;
+  // Gifts from free cases need 5 friends and the top-up before withdrawal.
+  const withdrawNeedsInvites = Boolean(withdrawItem?.locked) && invitesMissing;
+  const withdrawNeedsTopup =
+    Boolean(withdrawItem?.locked) && !withdrawNeedsInvites && topupMissing;
   const { error, userData, navState } = useLoadUser();
   useLoadPage(userData, navState);
 
@@ -230,6 +234,32 @@ const Profile: React.FC = () => {
               <div className={styles.wdEmpty}>Нет подарков для вывода</div>
             )}
 
+            {withdrawItem && withdrawNeedsInvites && (
+              <div className={styles.wdSupport}>
+                <p>
+                  Для вывода подарка из бесплатного кейса пригласи{" "}
+                  {INVITES_TO_UNLOCK} друзей.
+                </p>
+                <div className={styles.wdProgress}>
+                  <span
+                    style={{
+                      width: `${Math.min(100, (invites / INVITES_TO_UNLOCK) * 100)}%`,
+                    }}
+                  />
+                </div>
+                <div className={styles.wdProgressText}>
+                  {invites}/{INVITES_TO_UNLOCK}
+                </div>
+                <button
+                  className={styles.wdSupportButton}
+                  type="button"
+                  onClick={shareReferral}
+                >
+                  Пригласить
+                </button>
+              </div>
+            )}
+
             {withdrawItem && withdrawNeedsTopup && (
               <div className={styles.wdSupport}>
                 <p>
@@ -256,7 +286,7 @@ const Profile: React.FC = () => {
               </div>
             )}
 
-            {withdrawItem && !withdrawNeedsTopup && withdrawItem.withdrawRequested && (
+            {withdrawItem && !withdrawNeedsTopup && !withdrawNeedsInvites && withdrawItem.withdrawRequested && (
               <div className={styles.wdSupport}>
                 <p>
                   Заявка на этот подарок уже отправлена. Дождись подтверждения
@@ -265,7 +295,7 @@ const Profile: React.FC = () => {
               </div>
             )}
 
-            {withdrawItem && !withdrawNeedsTopup && !withdrawItem.withdrawRequested && (
+            {withdrawItem && !withdrawNeedsTopup && !withdrawNeedsInvites && !withdrawItem.withdrawRequested && (
               <div className={styles.wdSupport}>
                 <p>
                   Заявка уйдёт администратору GiftStar. Он подтвердит вывод,
