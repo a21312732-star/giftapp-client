@@ -10,6 +10,7 @@ import {
   sellItem,
   canSellItem,
   freeTopupNeeded,
+  markWithdrawRequested,
 } from "@/lib/demo/player";
 import starImg from "@/assets/market/star.png";
 import { useLoadUser } from "./hooks/useLoadUser";
@@ -159,7 +160,9 @@ const Profile: React.FC = () => {
                       Продать
                     </button>
                   ) : (
-                    <span className={styles.invLocked}>Только вывод</span>
+                    <span className={styles.invLocked}>
+                      {item.withdrawRequested ? "На выводе" : "Только вывод"}
+                    </span>
                   )}
                 </div>
               ))}
@@ -212,7 +215,11 @@ const Profile: React.FC = () => {
                         <strong>{item.name}</strong>
                         <small>★ {item.price}</small>
                       </span>
-                      {locked && <span className={styles.wdLocked}>Только вывод</span>}
+                      {locked && (
+                        <span className={styles.wdLocked}>
+                          {item.withdrawRequested ? "На выводе" : "Только вывод"}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -247,7 +254,16 @@ const Profile: React.FC = () => {
               </div>
             )}
 
-            {withdrawItem && !withdrawNeedsTopup && (
+            {withdrawItem && !withdrawNeedsTopup && withdrawItem.withdrawRequested && (
+              <div className={styles.wdSupport}>
+                <p>
+                  Заявка на этот подарок уже отправлена. Дождись подтверждения
+                  администратора.
+                </p>
+              </div>
+            )}
+
+            {withdrawItem && !withdrawNeedsTopup && !withdrawItem.withdrawRequested && (
               <div className={styles.wdSupport}>
                 <p>
                   Заявка уйдёт администратору GiftStar. Он подтвердит вывод,
@@ -258,11 +274,12 @@ const Profile: React.FC = () => {
                   className={styles.wdSupportButton}
                   href={`https://t.me/${constant.BOT_USERNAME}?start=wd_${
                     withdrawItem.price
-                  }_${withdrawItem.locked ? 1 : 0}_${encodeWithdrawName(
+                  }_${withdrawItem.locked ? 1 : 0}_${withdrawItem.uid}_${encodeWithdrawName(
                     withdrawItem.name
                   )}`}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => markWithdrawRequested(withdrawItem.uid)}
                 >
                   Отправить запрос
                 </a>

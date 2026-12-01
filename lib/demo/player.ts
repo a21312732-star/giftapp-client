@@ -14,6 +14,7 @@ export interface PlayerItem {
   price: number;
   image?: string;
   locked?: boolean;
+  withdrawRequested?: boolean;
 }
 
 export interface PlayerState {
@@ -198,6 +199,14 @@ export const claimTask = (taskId: string, reward: number) => {
     balance: state.balance + Math.max(0, Math.round(reward)),
   });
   return true;
+};
+
+export const markWithdrawRequested = (uid: string) => {
+  update({
+    items: state.items.map((item) =>
+      item.uid === uid ? { ...item, withdrawRequested: true } : item
+    ),
+  });
 };
 
 export const registerFreeCase = () => {

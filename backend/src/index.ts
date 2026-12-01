@@ -282,11 +282,22 @@ const handleWithdrawRequest = async (
 ) => {
   const parts = payload.split("_");
   const price = parts[1];
-  // New links look like wd_<price>_<1|0>_<name>; 1 means a gift from a free case.
-  const freeCase = parts[2] === "0" ? false : true;
-  const encoded = parts[2] === "0" || parts[2] === "1"
-    ? parts.slice(3).join("_")
-    : parts.slice(2).join("_");
+  // New links look like wd_<price>_<1|0>_<item uid>_<name>; 1 means a gift from
+  // a free case. Older links have no uid and are still accepted.
+  let freeCase = true;
+  let itemUid = "";
+  let encoded = "";
+  if (parts[2] === "0" || parts[2] === "1") {
+    freeCase = parts[2] === "1";
+    if (/^\d+-\d+-[a-z0-9]+$/i.test(parts[3] || "")) {
+      itemUid = parts[3];
+      encoded = parts.slice(4).join("_");
+    } else {
+      encoded = parts.slice(3).join("_");
+    }
+  } else {
+    encoded = parts.slice(2).join("_");
+  }
   const name = decodeName(encoded || "");
   const requestId = `${msg.from.id}-${Date.now()}`;
 
@@ -309,11 +320,28 @@ const handleWithdrawRequest = async (
     }
   }
 
+  if (itemUid) {
+    const duplicate = await env.DB.prepare(
+      `SELECT 1 FROM withdrawals WHERE user_id = ? AND item_uid = ? AND status = 'pending'`
+    )
+      .bind(msg.from.id, itemUid)
+      .first();
+    if (duplicate) {
+      await tg(env, "sendMessage", {
+        chat_id: msg.chat.id,
+        text:
+          "Заявка на этот подарок уже на рассмотрении.\n" +
+          "Дождись решения администратора — повторно отправлять не нужно.",
+      });
+      return;
+    }
+  }
+
   await env.DB.prepare(
-    `INSERT INTO withdrawals (id, user_id, item, price, status, created_at)
-     VALUES (?, ?, ?, ?, 'pending', ?)`
+    `INSERT INTO withdrawals (id, user_id, item, price, item_uid, status, created_at)
+     VALUES (?, ?, ?, ?, ?, 'pending', ?)`
   )
-    .bind(requestId, msg.from.id, name, Number(price) || 0, Date.now())
+    .bind(requestId, msg.from.id, name, Number(price) || 0, itemUid, Date.now())
     .run();
 
   await tg(env, "sendMessage", {
