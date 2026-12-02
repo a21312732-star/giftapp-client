@@ -90,3 +90,12 @@
   height: 100%;
   object-fit: cover;
 }
+
+.gameIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  color: #ff4d5e;
+  margin-bottom: 0.35rem;
+}
