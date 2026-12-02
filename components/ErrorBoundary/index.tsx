@@ -34,13 +34,13 @@ export class ErrorBoundary extends React.Component<
             justifyContent: "center",
             padding: "2rem",
             textAlign: "center",
-            background: "#06130e",
-            color: "#ecf7dc",
+            background: "#170508",
+            color: "#FFF5F5",
             fontFamily: "Inter, system-ui, sans-serif",
           }}
         >
           <strong style={{ fontSize: "1.05rem" }}>Что-то пошло не так</strong>
-          <span style={{ fontSize: "0.9rem", color: "#93b57a" }}>
+          <span style={{ fontSize: "0.9rem", color: "#C9A0A6" }}>
             Экран не загрузился. Попробуй открыть заново.
           </span>
           <button
@@ -52,8 +52,8 @@ export class ErrorBoundary extends React.Component<
             style={{
               padding: "0.7rem 1.2rem",
               borderRadius: "0.6rem",
-              background: "#c6f000",
-              color: "#0a1408",
+              background: "#C8102E",
+              color: "#FFFFFF",
               fontWeight: 700,
               border: "none",
             }}

@@ -30,11 +30,11 @@ body {
     "Segoe UI Symbol", sans-serif;
   font-size: 15px;
   line-height: 1.5;
-  background-color: var(--theme-main-bg, #04120e);
+  background-color: var(--theme-main-bg, #170508);
   background-image:
-    radial-gradient(60rem 34rem at 12% -10%, rgba(198, 240, 0, 0.10), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 2%, rgba(40, 200, 150, 0.14), transparent 62%),
-    radial-gradient(40rem 26rem at 50% 112%, rgba(198, 240, 0, 0.08), transparent 65%);
+    radial-gradient(60rem 34rem at 12% -10%, rgba(200, 16, 46, 0.10), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 2%, rgba(255, 77, 94, 0.14), transparent 62%),
+    radial-gradient(40rem 26rem at 50% 112%, rgba(200, 16, 46, 0.08), transparent 65%);
   color: var(--theme-text, #eef2f6);
   overflow: hidden;
   position: relative;

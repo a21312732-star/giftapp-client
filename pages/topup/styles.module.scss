@@ -56,8 +56,8 @@
 }
 
 .presetActive {
-  border-color: #c6f000;
-  background: rgba(198, 240, 0, 0.12);
+  border-color: #C8102E;
+  background: rgba(200, 16, 46, 0.12);
   color: #ffffff;
 }
 
@@ -79,18 +79,18 @@
 }
 
 .input:focus {
-  border-color: #c6f000;
+  border-color: #C8102E;
 }
 
 .submit {
   height: 2.9rem;
   margin-top: 0.2rem;
   border-radius: 0.65rem;
-  background: linear-gradient(180deg, #e2ff7a 0%, #c6f000 55%, #7ea600 100%);
-  color: #0a1408;
+  background: linear-gradient(180deg, #FF4D5E 0%, #C8102E 55%, #8A0A1E 100%);
+  color: #FFFFFF;
   font-size: 0.85rem;
   font-weight: 800;
-  box-shadow: 0 10px 24px rgba(198, 240, 0, 0.28);
+  box-shadow: 0 10px 24px rgba(200, 16, 46, 0.28);
 }
 
 .notice {

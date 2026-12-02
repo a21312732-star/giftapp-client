@@ -47,7 +47,6 @@ const App: React.FC = () => {
       <section className={`${styles.section} ${list.length === 1 ? styles.single : ""}`}>
         <div className={styles.sectionHead}>
           <h2>{title}</h2>
-          <span>{list.length}</span>
         </div>
         {renderGrid(list)}
       </section>

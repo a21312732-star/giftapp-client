@@ -52,8 +52,17 @@ export const GiftCard = memo(
     return (
       <div
         className={`${styles.giftCard} ${isStore ? styles.storeCard : ""}`}
-        style={!isStore && senderId ? { cursor: "pointer" } : {}}
-        onClick={senderId ? handleShowInfo : undefined}
+        style={isStore || senderId ? { cursor: "pointer" } : {}}
+        onClick={(event) => {
+          if (isStore) {
+            // The price button handles its own click; everything else on the
+            // card opens the case.
+            if ((event.target as HTMLElement).closest("button")) return;
+            handleNavigate();
+            return;
+          }
+          if (senderId) handleShowInfo();
+        }}
       >
         {isStore && (
           <div className={styles.pattern}>
@@ -102,7 +111,6 @@ export const GiftCard = memo(
               animate={{ opacity: 1 }}
               transition={{ delay: 0, duration: 0.5 }}
               style={{ fontSize: "7.5rem" }}
-              onClick={isStore ? handleNavigate : () => {}}
             >
               {isStore && gift.caseImage ? (
                 <img

@@ -20,11 +20,11 @@ export const GiftCardButton = memo(
         className={`${styles.price} ${
           isStore && sold === totalAvailable ? styles.disabled : ""
         }`}
-        onClick={() =>
-          (!isStore || sold !== totalAvailable) &&
-          WebApp.HapticFeedback.impactOccurred("light") &&
-          onClick()
-        }
+        onClick={() => {
+          if (isStore && sold === totalAvailable) return;
+          WebApp.HapticFeedback.impactOccurred("light");
+          onClick();
+        }}
       >
         {!isStore ? (
           <span>{t("gifts.card.send")}</span>

@@ -3,7 +3,7 @@
   align-self: flex-start;
   background: transparent;
   border: none;
-  color: #c6f000;
+  color: #C8102E;
   font-size: 0.75rem;
   padding: 0;
 }
@@ -15,9 +15,9 @@
   padding: 0.9rem 0.8rem 1rem;
   border-radius: 1rem;
   background:
-    radial-gradient(120% 70% at 50% 0%, rgba(198, 240, 0, 0.09), transparent 60%),
+    radial-gradient(120% 70% at 50% 0%, rgba(200, 16, 46, 0.09), transparent 60%),
     linear-gradient(180deg, #071c14, #04100c);
-  border: 1px solid rgba(198, 240, 0, 0.25);
+  border: 1px solid rgba(200, 16, 46, 0.25);
 }
 
 .upDial {
@@ -38,8 +38,8 @@
 }
 
 .dialFill {
-  stroke: #c6f000;
-  filter: drop-shadow(0 0 8px rgba(198, 240, 0, 0.8));
+  stroke: #C8102E;
+  filter: drop-shadow(0 0 8px rgba(200, 16, 46, 0.8));
 }
 
 .needle {
@@ -49,7 +49,7 @@
   transition: transform 2s cubic-bezier(0.12, 0.8, 0.2, 1);
   pointer-events: none;
   color: #ffffff;
-  filter: drop-shadow(0 0 8px rgba(198, 240, 0, 0.8));
+  filter: drop-shadow(0 0 8px rgba(200, 16, 46, 0.8));
 }
 
 .needle svg {
@@ -90,8 +90,8 @@
   transform: translateX(-50%);
   border-left: 0.45rem solid transparent;
   border-right: 0.45rem solid transparent;
-  border-bottom: 0.7rem solid #c6f000;
-  filter: drop-shadow(0 0 6px rgba(198, 240, 0, 0.9));
+  border-bottom: 0.7rem solid #C8102E;
+  filter: drop-shadow(0 0 6px rgba(200, 16, 46, 0.9));
 }
 
 .chance {
@@ -134,10 +134,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: linear-gradient(140deg, #d4ff1a, #a8d400);
-  color: #0a1408;
+  background: linear-gradient(140deg, #E11D38, #A80C24);
+  color: #FFFFFF;
   font-size: 0.8rem;
-  box-shadow: 0 0 12px rgba(198, 240, 0, 0.45);
+  box-shadow: 0 0 12px rgba(200, 16, 46, 0.45);
 }
 
 .row {
@@ -158,11 +158,11 @@
 }
 
 .chipActive {
-  background: linear-gradient(120deg, #d4ff1a, #a8d400);
-  color: #0a1408;
+  background: linear-gradient(120deg, #E11D38, #A80C24);
+  color: #FFFFFF;
   border-color: transparent;
   font-weight: 700;
-  box-shadow: 0 0 12px rgba(198, 240, 0, 0.4);
+  box-shadow: 0 0 12px rgba(200, 16, 46, 0.4);
 }
 
 .sliderRow {
@@ -185,10 +185,10 @@
   appearance: none;
   height: 0.35rem;
   border-radius: 1rem;
-  background: linear-gradient(90deg, #c6f000, #3cdca0);
+  background: linear-gradient(90deg, #C8102E, #FF6B7A);
 
   outline: none;
-  accent-color: #c6f000;
+  accent-color: #C8102E;
 }
 
 .upButton {
@@ -200,11 +200,11 @@
   padding: 0.75rem;
   border: none;
   border-radius: 0.75rem;
-  background: linear-gradient(120deg, #d4ff1a, #a8d400);
-  color: #0a1408;
+  background: linear-gradient(120deg, #E11D38, #A80C24);
+  color: #FFFFFF;
   font-size: 0.9rem;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(198, 240, 0, 0.28);
+  box-shadow: 0 8px 22px rgba(200, 16, 46, 0.28);
 
   small {
     font-weight: 500;
@@ -228,8 +228,8 @@
 }
 
 .resultWin {
-  background: rgba(198, 240, 0, 0.12);
-  color: #d4ff1a;
+  background: rgba(200, 16, 46, 0.12);
+  color: #E11D38;
 }
 
 .resultLose {
@@ -277,8 +277,8 @@
 }
 
 .segmentActive {
-  background: linear-gradient(120deg, #d4ff1a, #a8d400);
-  color: #0a1408;
+  background: linear-gradient(120deg, #E11D38, #A80C24);
+  color: #FFFFFF;
   font-weight: 700;
 }
 
@@ -290,7 +290,7 @@
   width: 100%;
   padding: 0.55rem 0.7rem;
   border-radius: 0.55rem;
-  border: 1px solid rgba(198, 240, 0, 0.3);
+  border: 1px solid rgba(200, 16, 46, 0.3);
   background: rgba(255, 255, 255, 0.04);
   color: var(--tg-theme-text-color);
   font-size: 0.78rem;
@@ -339,8 +339,8 @@
 }
 
 .nftActive {
-  border-color: #c6f000;
-  background: rgba(198, 240, 0, 0.16);
+  border-color: #C8102E;
+  background: rgba(200, 16, 46, 0.16);
 }
 
 .empty {
@@ -349,7 +349,7 @@
 }
 
 .chip {
-  border-color: rgba(198, 240, 0, 0.28);
+  border-color: rgba(200, 16, 46, 0.28);
   color: var(--theme-text);
   opacity: 1;
 }

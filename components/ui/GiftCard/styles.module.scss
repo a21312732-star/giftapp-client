@@ -121,8 +121,9 @@
 
 /* Compact case-style card used on the store grid (reference design). */
 .storeCard {
+  cursor: pointer;
   background: transparent;
-  border: 1px solid rgba(198, 240, 0, 0.18);
+  border: 1px solid rgba(200, 16, 46, 0.18);
   box-shadow: none;
   border-radius: 0.75rem;
   padding: 0.5rem 0.4rem 0.55rem;
@@ -165,7 +166,7 @@
       order: 1;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #ecf7dc;
+      color: #FFF5F5;
       -webkit-line-clamp: 2;
       line-clamp: 2;
     }
@@ -177,8 +178,8 @@
       padding: 0 0.4rem;
       border-radius: 0.45rem;
       background: rgba(10, 20, 8, 0.35);
-      border: 1px solid rgba(143, 254, 9, 0.4);
-      color: #ecf7dc;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #FFF5F5;
       font-size: 0.8rem;
       font-weight: 700;
       gap: 0.3rem;
@@ -195,7 +196,7 @@
   order: 2;
   font-size: 0.55rem;
   font-weight: 600;
-  color: #b9d69a;
+  color: #D8B4B8;
   white-space: nowrap;
 }
 
@@ -203,6 +204,6 @@
 .priceLabel {
   font-size: 0.66rem;
   font-weight: 700;
-  color: #d8ff5a;
+  color: #FFFFFF;
   white-space: nowrap;
 }

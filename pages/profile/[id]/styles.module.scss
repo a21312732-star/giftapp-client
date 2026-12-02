@@ -403,13 +403,13 @@
 }
 
 .inviteTop span:last-child {
-  color: #c6f000;
+  color: #C8102E;
 }
 
 .inviteBar {
   height: 0.4rem;
   border-radius: 999px;
-  background: rgba(198, 240, 0, 0.15);
+  background: rgba(200, 16, 46, 0.15);
   overflow: hidden;
 }
 
@@ -417,7 +417,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e2ff7a, #c6f000);
+  background: linear-gradient(90deg, #FF4D5E, #C8102E);
 }
 
 .inviteText {
@@ -430,9 +430,9 @@
 .inviteButton {
   height: 2.1rem;
   border-radius: 0.5rem;
-  background: rgba(198, 240, 0, 0.16);
-  border: 1px solid rgba(198, 240, 0, 0.4);
-  color: #d8ff5a;
+  background: rgba(200, 16, 46, 0.16);
+  border: 1px solid rgba(200, 16, 46, 0.4);
+  color: #FFFFFF;
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -454,9 +454,9 @@
   height: 1.7rem;
   padding: 0 0.55rem;
   border-radius: 0.45rem;
-  background: rgba(198, 240, 0, 0.12);
-  border: 1px solid rgba(198, 240, 0, 0.4);
-  color: #d8ff5a;
+  background: rgba(200, 16, 46, 0.12);
+  border: 1px solid rgba(200, 16, 46, 0.4);
+  color: #FFFFFF;
   font-size: 0.58rem;
   font-weight: 700;
   margin-right: 0.4rem;
@@ -525,8 +525,8 @@
 }
 
 .wdItemActive {
-  border-color: #c6f000;
-  background: rgba(198, 240, 0, 0.1);
+  border-color: #C8102E;
+  background: rgba(200, 16, 46, 0.1);
 }
 
 .wdItem:disabled {
@@ -598,7 +598,7 @@
 }
 
 .wdSupport p strong {
-  color: #d8ff5a;
+  color: #FFFFFF;
 }
 
 .wdSupportButton {
@@ -607,7 +607,7 @@
   justify-content: center;
   height: 2.4rem;
   border-radius: 0.55rem;
-  background: linear-gradient(180deg, #e2ff7a 0%, #c6f000 55%, #7ea600 100%);
+  background: linear-gradient(180deg, #FF4D5E 0%, #C8102E 55%, #8A0A1E 100%);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 800;
@@ -627,7 +627,7 @@
 .wdProgress {
   height: 0.4rem;
   border-radius: 999px;
-  background: rgba(198, 240, 0, 0.15);
+  background: rgba(200, 16, 46, 0.15);
   overflow: hidden;
   margin-bottom: 0.35rem;
 }
@@ -636,13 +636,13 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e2ff7a, #c6f000);
+  background: linear-gradient(90deg, #FF4D5E, #C8102E);
 }
 
 .wdProgressText {
   text-align: center;
   font-size: 0.65rem;
-  color: #d8ff5a;
+  color: #FFFFFF;
   margin-bottom: 0.6rem;
 }
 
