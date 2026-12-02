@@ -258,6 +258,7 @@ const Upgrade: React.FC = () => {
               value={target}
               onChange={(event) => setTarget(Number(event.target.value))}
               className={styles.slider}
+              aria-label="Множитель"
             />
             <b>×{target}</b>
           </div>

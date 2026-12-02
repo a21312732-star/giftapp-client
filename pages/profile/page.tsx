@@ -1,29 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { fetchMe } from "@/lib/fetch/user";
-import { User } from "@/types/types";
+import React from "react";
+import { Navigate } from "react-router-dom";
+import WebApp from "@/lib/telegram";
 
 const App: React.FC = () => {
-  const [user, setUser] = useState<User | undefined>();
-  const navigate = useNavigate();
-  useEffect(() => {
-    fetchMe(setUser);
-  }, []);
-
-  useEffect(() => {
-    if (!user) return;
-    navigate(`/profile/${user.telegramId}`, {
-      state: {
-        telegramId: user.telegramId,
-        firstName: user.firstName,
-        rank: user.rank,
-        totalGiftsCount: user.totalGiftsCount,
-        isMe: true,
-      },
-    });
-  }, [user]);
-
-  return <div className="container"></div>;
+  const id = WebApp.initDataUnsafe?.user?.id;
+  if (!id) return <div className="container" />;
+  return <Navigate to={`/profile/${id}`} replace />;
 };
 
 export default App;
