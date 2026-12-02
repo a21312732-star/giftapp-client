@@ -55,7 +55,7 @@
   overflow: hidden;
   border-radius: 0.7rem;
   border: 1px solid var(--theme-border);
-  background: #0b1622;
+  background: #170508;
   aspect-ratio: 7 / 5;
   width: 100%;
 }
@@ -71,7 +71,7 @@
   overflow: hidden;
   border-radius: 0.6rem;
   border: 1px solid var(--theme-border);
-  background: #0b1622;
+  background: #170508;
   height: 5.2rem;
 }
 
@@ -88,7 +88,7 @@
   width: 4.5rem;
   height: 4.3rem;
   border-radius: 0.45rem;
-  background: #1a3247;
+  background: #2A0A12;
   border: 1px solid #36404c;
   display: flex;
   flex-direction: column;
@@ -107,7 +107,7 @@
 
 .rowCellWin {
   border: 2px solid #C8102E;
-  background: #16304a;
+  background: #2A0A12;
   box-shadow:
     0 0 10px rgba(74, 163, 255, 0.6),
     inset 0 0 8px rgba(74, 163, 255, 0.25);
@@ -184,7 +184,7 @@
 .pickedPrice {
   font-size: 0.6rem;
   font-weight: 700;
-  color: #dbe4ee;
+  color: #F3DDE0;
 
   &::first-letter {
     color: #f2c94c;
@@ -203,7 +203,7 @@
 .cell {
   aspect-ratio: 1;
   border-radius: 0.5rem;
-  background: #1a3247;
+  background: #2A0A12;
   border: 1px solid #36404c;
   display: flex;
   flex-direction: column;
@@ -222,7 +222,7 @@
 
 .cellWin {
   border: 2px solid #C8102E;
-  background: #16304a;
+  background: #2A0A12;
   box-shadow:
     0 0 12px rgba(74, 163, 255, 0.55),
     inset 0 0 10px rgba(74, 163, 255, 0.25);
@@ -307,7 +307,7 @@
   height: 3rem;
   padding: 0 0.9rem;
   border-radius: 0.65rem;
-  background: linear-gradient(180deg, #3d9bff 0%, #2f80e8 100%);
+  background: linear-gradient(180deg, #E11D38 0%, #2f80e8 100%);
   color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
@@ -466,7 +466,7 @@
   max-width: 26rem;
   padding: 1rem 0.85rem 0.9rem;
   border-radius: 1rem;
-  background: #101f2e;
+  background: #260A10;
   border: 1px solid var(--theme-border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
@@ -484,7 +484,7 @@
   overflow: hidden;
   border-radius: 0.6rem;
   border: 1px solid var(--theme-border);
-  background: #0b1622;
+  background: #170508;
   padding: 0.55rem 0;
 }
 
@@ -501,12 +501,12 @@
 
 .reelViewport::before {
   left: 0;
-  background: linear-gradient(90deg, #0b1622, transparent);
+  background: linear-gradient(90deg, #170508, transparent);
 }
 
 .reelViewport::after {
   right: 0;
-  background: linear-gradient(270deg, #0b1622, transparent);
+  background: linear-gradient(270deg, #170508, transparent);
 }
 
 .reelTrack {
@@ -708,7 +708,7 @@
 .sellButton {
   background: rgba(55, 178, 77, 0.16);
   border: 1px solid rgba(55, 178, 77, 0.4);
-  color: #6ee08a;
+  color: #FFB3BC;
 }
 
 .againButton {
@@ -740,7 +740,7 @@
   border-radius: 0.4rem;
   background: rgba(55, 178, 77, 0.16);
   border: 1px solid rgba(55, 178, 77, 0.4);
-  color: #6ee08a;
+  color: #FFB3BC;
   font-size: 0.62rem;
   font-weight: 700;
 }
@@ -751,7 +751,7 @@
   border-radius: 0.5rem;
   background: rgba(55, 178, 77, 0.16);
   border: 1px solid rgba(55, 178, 77, 0.4);
-  color: #6ee08a;
+  color: #FFB3BC;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -816,7 +816,7 @@
   height: 2.5rem;
   padding: 0 0.9rem;
   border-radius: 0.6rem;
-  background: #2e7d32;
+  background: #C8102E;
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
@@ -874,7 +874,7 @@
   max-width: 26rem;
   padding: 0.75rem;
   border-radius: 0.9rem;
-  background: #101f2e;
+  background: #260A10;
   border: 1px solid var(--theme-border);
 }
 
@@ -909,7 +909,7 @@
 
 .demoResult {
   font-size: 0.68rem;
-  color: #dbe4ee;
+  color: #F3DDE0;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -949,7 +949,7 @@
   max-width: 20rem;
   padding: 0.9rem;
   border-radius: 0.9rem;
-  background: #101f2e;
+  background: #260A10;
   border: 1px solid var(--theme-border);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
@@ -1053,7 +1053,7 @@
   height: 1.05rem;
   margin: 0;
   border-radius: 0.3rem;
-  border: 1px solid #4a6c85;
+  border: 1px solid #8A6A70;
   background: rgba(11, 22, 34, 0.75);
   position: relative;
   flex: 0 0 auto;
@@ -1181,7 +1181,7 @@
   height: 0.9rem;
   margin: 0;
   border-radius: 0.25rem;
-  border: 1px solid #4a6c85;
+  border: 1px solid #8A6A70;
   background: rgba(11, 22, 34, 0.75);
   position: relative;
   flex: 0 0 auto;
