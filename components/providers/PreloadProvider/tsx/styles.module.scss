@@ -174,7 +174,7 @@
   height: 120px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(127, 212, 255, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(198, 240, 0, 0.22), transparent 70%);
   animation: glowPulse 3.6s ease-in-out infinite;
 }
 
@@ -186,7 +186,7 @@
   height: 44px;
   object-fit: contain;
   animation: fly 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  filter: drop-shadow(0 0 10px rgba(127, 212, 255, 0.7));
+  filter: drop-shadow(0 0 10px rgba(198, 240, 0, 0.7));
 }
 
 @keyframes fly {

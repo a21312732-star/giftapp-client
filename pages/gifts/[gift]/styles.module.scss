@@ -820,7 +820,7 @@
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(47, 140, 240, 0.4);
+  box-shadow: 0 8px 22px rgba(198, 240, 0, 0.4);
 }
 
 .poolGrid {
@@ -935,9 +935,9 @@
   height: 1.5rem;
   padding: 0 0.6rem;
   border-radius: 999px;
-  background: rgba(127, 212, 255, 0.14);
-  border: 1px solid rgba(127, 212, 255, 0.4);
-  color: #bfe9ff;
+  background: rgba(198, 240, 0, 0.14);
+  border: 1px solid rgba(198, 240, 0, 0.4);
+  color: #d8ff5a;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -961,7 +961,7 @@
   color: var(--theme-subtitle);
 
   strong {
-    color: #bfe9ff;
+    color: #d8ff5a;
   }
 }
 
@@ -998,7 +998,7 @@
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(47, 140, 240, 0.4);
+  box-shadow: 0 8px 22px rgba(198, 240, 0, 0.4);
 }
 
 
@@ -1010,8 +1010,8 @@
   justify-content: center;
   padding: 1rem;
   border-radius: 1.25rem;
-  background: radial-gradient(circle at 50% 35%, rgba(127, 212, 255, 0.2), rgba(11, 22, 34, 0.92));
-  border: 1px solid rgba(127, 212, 255, 0.2);
+  background: radial-gradient(circle at 50% 35%, rgba(198, 240, 0, 0.2), rgba(11, 22, 34, 0.92));
+  border: 1px solid rgba(198, 240, 0, 0.2);
   filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.45));
 
   span {
@@ -1043,7 +1043,7 @@
 
 .demoToggle:has(input:checked) {
   border-color: #c6f000;
-  background: rgba(127, 212, 255, 0.12);
+  background: rgba(198, 240, 0, 0.12);
 }
 
 .demoToggle input {
@@ -1062,7 +1062,7 @@
 .demoToggle input:checked {
   background: #c6f000;
   border-color: #c6f000;
-  box-shadow: 0 0 10px rgba(127, 212, 255, 0.55);
+  box-shadow: 0 0 10px rgba(198, 240, 0, 0.55);
 }
 
 .demoToggle input:checked::after {
@@ -1082,9 +1082,9 @@
   margin-top: -0.1rem;
   padding: 0.45rem 0.65rem;
   border-radius: 0.5rem;
-  background: rgba(127, 212, 255, 0.1);
-  border: 1px solid rgba(127, 212, 255, 0.25);
-  color: #bfe9ff;
+  background: rgba(198, 240, 0, 0.1);
+  border: 1px solid rgba(198, 240, 0, 0.25);
+  color: #d8ff5a;
   font-size: 0.62rem;
   font-weight: 600;
   text-align: center;
@@ -1171,7 +1171,7 @@
 }
 
 .demoToggleSmall:has(input:checked) {
-  color: #bfe9ff;
+  color: #d8ff5a;
 }
 
 .demoToggleSmall input {
@@ -1190,7 +1190,7 @@
 .demoToggleSmall input:checked {
   background: #c6f000;
   border-color: #c6f000;
-  box-shadow: 0 0 8px rgba(127, 212, 255, 0.5);
+  box-shadow: 0 0 8px rgba(198, 240, 0, 0.5);
 }
 
 .demoToggleSmall input:checked::after {
@@ -1258,18 +1258,18 @@
   flex: 0 0 auto;
   font-size: 0.62rem;
   font-weight: 700;
-  color: #bfe9ff;
+  color: #d8ff5a;
   padding: 0.38rem 0.6rem;
   border-radius: 0.45rem;
-  background: rgba(47, 140, 240, 0.16);
-  border: 1px solid rgba(127, 212, 255, 0.4);
+  background: rgba(198, 240, 0, 0.16);
+  border: 1px solid rgba(198, 240, 0, 0.4);
   white-space: nowrap;
 }
 
 .inviteProgress {
   height: 0.4rem;
   border-radius: 999px;
-  background: rgba(127, 212, 255, 0.15);
+  background: rgba(198, 240, 0, 0.15);
   overflow: hidden;
   margin-bottom: 0.35rem;
 }
@@ -1284,7 +1284,7 @@
 .inviteCount {
   text-align: center;
   font-size: 0.65rem;
-  color: #bfe9ff;
+  color: #d8ff5a;
   margin-bottom: 0.6rem;
 }
 
@@ -1298,7 +1298,7 @@
   border-radius: 0.7rem;
   background: var(--theme-tiles-bg);
   border: 1px solid var(--theme-border);
-  color: #bfe9ff;
+  color: #d8ff5a;
   font-size: 0.72rem;
   font-weight: 600;
   text-align: center;

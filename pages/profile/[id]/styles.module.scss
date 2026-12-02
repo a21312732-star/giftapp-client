@@ -409,7 +409,7 @@
 .inviteBar {
   height: 0.4rem;
   border-radius: 999px;
-  background: rgba(127, 212, 255, 0.15);
+  background: rgba(198, 240, 0, 0.15);
   overflow: hidden;
 }
 
@@ -430,9 +430,9 @@
 .inviteButton {
   height: 2.1rem;
   border-radius: 0.5rem;
-  background: rgba(47, 140, 240, 0.16);
-  border: 1px solid rgba(127, 212, 255, 0.4);
-  color: #bfe9ff;
+  background: rgba(198, 240, 0, 0.16);
+  border: 1px solid rgba(198, 240, 0, 0.4);
+  color: #d8ff5a;
   font-size: 0.68rem;
   font-weight: 700;
 }
@@ -454,9 +454,9 @@
   height: 1.7rem;
   padding: 0 0.55rem;
   border-radius: 0.45rem;
-  background: rgba(127, 212, 255, 0.12);
-  border: 1px solid rgba(127, 212, 255, 0.4);
-  color: #bfe9ff;
+  background: rgba(198, 240, 0, 0.12);
+  border: 1px solid rgba(198, 240, 0, 0.4);
+  color: #d8ff5a;
   font-size: 0.58rem;
   font-weight: 700;
   margin-right: 0.4rem;
@@ -526,7 +526,7 @@
 
 .wdItemActive {
   border-color: #c6f000;
-  background: rgba(127, 212, 255, 0.1);
+  background: rgba(198, 240, 0, 0.1);
 }
 
 .wdItem:disabled {
@@ -598,7 +598,7 @@
 }
 
 .wdSupport p strong {
-  color: #bfe9ff;
+  color: #d8ff5a;
 }
 
 .wdSupportButton {
@@ -627,7 +627,7 @@
 .wdProgress {
   height: 0.4rem;
   border-radius: 999px;
-  background: rgba(127, 212, 255, 0.15);
+  background: rgba(198, 240, 0, 0.15);
   overflow: hidden;
   margin-bottom: 0.35rem;
 }
@@ -642,7 +642,7 @@
 .wdProgressText {
   text-align: center;
   font-size: 0.65rem;
-  color: #bfe9ff;
+  color: #d8ff5a;
   margin-bottom: 0.6rem;
 }
 
