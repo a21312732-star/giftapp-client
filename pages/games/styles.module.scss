@@ -54,3 +54,33 @@
   line-height: 1;
   margin-bottom: 0.25rem;
 }
+
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.15;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  margin-bottom: 0.4rem;
+  background: radial-gradient(circle at 50% 35%, #3a1030, #150710);
+}
+
+.art svg {
+  width: 86%;
+  height: 86%;
+}
+
+.minesArt {
+  background: radial-gradient(circle at 50% 35%, #4a2f9e 0%, #1e1240 70%, #150a2e 100%);
+}
+
+.upgradeArt {
+  background: radial-gradient(circle at 50% 35%, #7a1410 0%, #2a0508 70%, #150304 100%);
+}
+
+.crashArt {
+  background: radial-gradient(circle at 50% 35%, #4a0f18 0%, #1a0508 75%, #120305 100%);
+  color: #ff4d5e;
+}

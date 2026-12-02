@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import PageShell from "@/components/layout/PageShell";
-import MinesIcon from "@/components/icons/tabs/Mines";
-import UpgradeIcon from "@/components/icons/tabs/Upgrade";
-import CrashIcon from "@/components/icons/tabs/Crash";
+import MinesIcon from "@/components/icons/games/MinesArt";
+import UpgradeIcon from "@/components/icons/games/Helmet";
+import RocketArt from "@/components/icons/games/RocketArt";
 
 const GAMES = [
   {
@@ -13,18 +13,21 @@ const GAMES = [
     hint: "Открывай клетки, забирай",
     icon: MinesIcon,
     path: "/mines",
+    art: "minesArt",
   },
   {
     title: "Апгрейд",
     hint: "Подарок дороже в 1.5–10 раз",
     icon: UpgradeIcon,
     path: "/upgrade",
+    art: "upgradeArt",
   },
   {
     title: "Краш",
     hint: "Забери до взрыва",
-    icon: CrashIcon,
+    icon: RocketArt,
     path: "/crash",
+    art: "crashArt",
   },
 ];
 
@@ -51,7 +54,7 @@ const Games: React.FC = () => {
               disabled={!game.path}
               onClick={() => game.path && navigate(game.path)}
             >
-              <span className={styles.emoji}><Icon /></span>
+              <span className={`${styles.art} ${styles[game.art]}`}><Icon /></span>
               <strong>{game.title}</strong>
               <small>{game.hint}</small>
             </button>
