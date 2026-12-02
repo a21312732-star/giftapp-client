@@ -1,0 +1,218 @@
+.container {
+  margin: 0 auto;
+  height: calc(var(--tg-viewport-height) + 2.5rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  background:
+    radial-gradient(80% 45% at 15% 0%, rgba(198, 240, 0, 0.14), transparent 60%),
+    radial-gradient(70% 45% at 90% 10%, rgba(40, 200, 150, 0.14), transparent 55%),
+    #04120e;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.75rem 7rem;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.back {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: #c6f000;
+  font-size: 0.75rem;
+  padding: 0;
+}
+
+.mines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(198, 240, 0, 0.09), transparent 60%),
+    linear-gradient(180deg, #071c14, #04100c);
+  border: 1px solid rgba(198, 240, 0, 0.25);
+}
+
+.minesTop {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.minesChip,
+.minesChipGhost {
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, #0d2f22, #123a26);
+  border: 1px solid rgba(198, 240, 0, 0.35);
+}
+
+.minesChipGhost {
+  opacity: 0.45;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(198, 240, 0, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.safe {
+  background: rgba(60, 220, 160, 0.16);
+  border-color: rgba(60, 220, 160, 0.6);
+  box-shadow: inset 0 0 16px rgba(60, 220, 160, 0.2);
+}
+
+.bomb {
+  background: rgba(255, 70, 40, 0.2);
+  border-color: rgba(255, 70, 40, 0.65);
+}
+
+.diamond {
+  width: 62%;
+  height: 62%;
+  color: #c6f000;
+  filter: drop-shadow(0 0 6px rgba(198, 240, 0, 0.6));
+}
+
+.bombIcon {
+  width: 72%;
+  height: 72%;
+  filter: drop-shadow(0 0 8px rgba(255, 60, 40, 0.55));
+}
+
+.segment {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.segmentActive,
+.segmentMuted {
+  flex: 1;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+.segmentActive {
+  background: linear-gradient(120deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  font-weight: 700;
+}
+
+.segmentMuted {
+  color: var(--tg-theme-hint-color);
+  opacity: 0.7;
+}
+
+.row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chip,
+.chipActive {
+  flex: 1;
+  padding: 0.45rem 0.3rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--theme-separator);
+  background: transparent;
+  color: var(--tg-theme-text-color);
+}
+
+.chipActive {
+  background: linear-gradient(120deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(198, 240, 0, 0.4);
+}
+
+.minesRow {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.step {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--theme-separator);
+  background: transparent;
+  color: var(--tg-theme-text-color);
+  font-size: 1rem;
+}
+
+.count {
+  min-width: 3.2rem;
+  text-align: center;
+  padding: 0.4rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mode,
+.modeMuted {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.65rem;
+  border: 1px solid rgba(198, 240, 0, 0.3);
+}
+
+.modeMuted {
+  opacity: 0.45;
+  border-color: var(--theme-separator);
+}
+
+.start {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.7rem;
+  background: linear-gradient(120deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(198, 240, 0, 0.28);
+}
+
+.error {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #ff7a5c;
+}
+
+.balanceLine {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--tg-theme-hint-color);
+}

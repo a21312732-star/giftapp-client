@@ -107,13 +107,29 @@ const Profile: React.FC = () => {
           </button>
         </div>
 
-        <button
-          className={styles.gamesButton}
-          type="button"
-          onClick={() => navigate("/games")}
-        >
-          🎮 Игры · бета
-        </button>
+        <div className={styles.gamesRow}>
+          <button
+            className={styles.gamesButton}
+            type="button"
+            onClick={() => navigate("/mines")}
+          >
+            💣 Мины
+          </button>
+          <button
+            className={styles.gamesButton}
+            type="button"
+            onClick={() => navigate("/upgrade")}
+          >
+            ⬆️ Апгрейд
+          </button>
+          <button
+            className={styles.gamesButton}
+            type="button"
+            onClick={() => navigate("/games")}
+          >
+            🎮 Бета
+          </button>
+        </div>
 
         <div className={styles.invSection}>
           <div className={styles.invTitle}>
