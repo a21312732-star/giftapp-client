@@ -2,6 +2,7 @@ import "./i18n";
 import React, { useEffect, useState } from "react";
 import "./global.css";
 import AppProviders from "./components/providers";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { useApi } from "./components/hooks/useApi";
 import useTelegramPlatform from "./components/hooks/useTelegramPlatform";
 import { i18nPromise } from "./i18n";
@@ -51,7 +52,11 @@ const App: React.FC = () => {
     );
   }
 
-  return <AppProviders />;
+  return (
+    <ErrorBoundary>
+      <AppProviders />
+    </ErrorBoundary>
+  );
 };
 
 export default App;

@@ -657,6 +657,51 @@ const handleTelegram = async (env: Env, request: Request) => {
       return new Response("ok");
     }
 
+    if (text.startsWith("/users")) {
+      if (String(msg.from.id) !== env.ADMIN_ID) {
+        await tg(env, "sendMessage", { chat_id: chatId, text: "Нет доступа." });
+        return new Response("ok");
+      }
+      const limit = Math.min(
+        50,
+        Math.max(5, Number(text.split(/\s+/)[1]) || 20)
+      );
+      const total = await env.DB.prepare(
+        `SELECT COUNT(*) AS count FROM users`
+      ).first<{ count: number }>();
+      const rows = await env.DB.prepare(
+        `SELECT id, username, first_name, balance, invites, created_at
+         FROM users ORDER BY created_at DESC LIMIT ?`
+      )
+        .bind(limit)
+        .all<{
+          id: number;
+          username: string;
+          first_name: string;
+          balance: number;
+          invites: number;
+          created_at: number;
+        }>();
+      const lines = rows.results.map((row) => {
+        const date = new Date(row.created_at + 3 * 3600 * 1000)
+          .toISOString()
+          .slice(0, 16)
+          .replace("T", " ");
+        const who = row.username
+          ? `@${row.username}`
+          : row.first_name || "без имени";
+        return `${date} · ${who} · ${row.id} · ★${row.balance}`;
+      });
+      await tg(env, "sendMessage", {
+        chat_id: chatId,
+        text:
+          `Всего пользователей: ${total?.count ?? 0}\n` +
+          `Последние ${rows.results.length}:\n\n` +
+          (lines.join("\n") || "пусто"),
+      });
+      return new Response("ok");
+    }
+
     if (text === "/drops") {
       if (String(msg.from.id) !== env.ADMIN_ID) {
         await tg(env, "sendMessage", { chat_id: chatId, text: "Нет доступа." });

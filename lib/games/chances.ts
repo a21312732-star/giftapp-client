@@ -37,6 +37,7 @@ const solveLambda = (pool: CasePrize[], target: number) => {
  * Returns a map of prize id → percent.
  */
 export const chancesFor = (def: CaseDef): Record<string, number> => {
+  if (!def || !Array.isArray(def.prizes) || !def.prizes.length) return {};
   const pool = [...def.prizes].sort((a, b) => a.price - b.price);
   const result: Record<string, number> = {};
   if (!pool.length) return result;

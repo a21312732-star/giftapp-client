@@ -131,6 +131,7 @@ const Profile: React.FC = () => {
               <button
                 className={styles.invWithdraw}
                 type="button"
+                disabled={!items.length}
                 onClick={() => {
                   setWithdrawUid(null);
                   setWithdrawOpen(true);

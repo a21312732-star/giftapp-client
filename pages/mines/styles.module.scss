@@ -238,3 +238,14 @@
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(198, 240, 0, 0.35);
 }
+
+.hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--theme-subtitle);
+}
+
+.start:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}

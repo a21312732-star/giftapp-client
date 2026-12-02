@@ -271,6 +271,10 @@ const Upgrade: React.FC = () => {
             </small>
           </button>
 
+          {mode === "stars" && bet > balance && (
+            <div className={styles.hint}>Пополните баланс, чтобы играть</div>
+          )}
+
           {message && (
             <div className={win ? styles.resultWin : styles.resultLose}>
               {message}

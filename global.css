@@ -15,8 +15,8 @@
   padding: 0;
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 a {
@@ -42,6 +42,13 @@ body {
   max-width: 220vh;
   margin: auto;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 button {

@@ -106,7 +106,7 @@
 }
 
 .rowCellWin {
-  border: 2px solid #4aa3ff;
+  border: 2px solid #c6f000;
   background: #16304a;
   box-shadow:
     0 0 10px rgba(74, 163, 255, 0.6),
@@ -120,7 +120,7 @@
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, #4aa3ff, #2f80e8);
+  background: linear-gradient(180deg, #c6f000, #2f80e8);
   box-shadow: 0 0 8px rgba(74, 163, 255, 0.7);
   z-index: 3;
   pointer-events: none;
@@ -137,12 +137,12 @@
 
   &::before {
     top: -1px;
-    border-top: 6px solid #4aa3ff;
+    border-top: 6px solid #c6f000;
   }
 
   &::after {
     bottom: -1px;
-    border-bottom: 6px solid #4aa3ff;
+    border-bottom: 6px solid #c6f000;
   }
 }
 
@@ -221,7 +221,7 @@
 }
 
 .cellWin {
-  border: 2px solid #4aa3ff;
+  border: 2px solid #c6f000;
   background: #16304a;
   box-shadow:
     0 0 12px rgba(74, 163, 255, 0.55),
@@ -242,12 +242,12 @@
 
 .markerTop {
   top: 0;
-  border-top: 7px solid #4aa3ff;
+  border-top: 7px solid #c6f000;
 }
 
 .markerBottom {
   bottom: 0;
-  border-bottom: 7px solid #4aa3ff;
+  border-bottom: 7px solid #c6f000;
 }
 
 .count,
@@ -553,7 +553,7 @@
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, #4aa3ff, #f2c94c);
+  background: linear-gradient(180deg, #c6f000, #f2c94c);
   box-shadow: 0 0 10px rgba(74, 163, 255, 0.8);
   z-index: 3;
   pointer-events: none;

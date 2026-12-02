@@ -26,24 +26,6 @@ const GAMES = [
     icon: CrashIcon,
     path: "/crash",
   },
-  {
-    title: "Плинко",
-    hint: "Скоро",
-    icon: CrashIcon,
-    path: "",
-  },
-  {
-    title: "Монетка",
-    hint: "Скоро",
-    icon: CrashIcon,
-    path: "",
-  },
-  {
-    title: "Слияние подарков",
-    hint: "Скоро",
-    icon: CrashIcon,
-    path: "",
-  },
 ];
 
 const Games: React.FC = () => {
@@ -55,7 +37,7 @@ const Games: React.FC = () => {
 
         <div className={styles.head}>
           <h2>Игры</h2>
-          <span>3 доступно</span>
+          <span>3 игры</span>
         </div>
 
         <div className={styles.grid}>

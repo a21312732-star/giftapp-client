@@ -355,3 +355,9 @@
 .chip:disabled {
   opacity: 0.55;
 }
+
+.hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--theme-subtitle);
+}

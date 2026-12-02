@@ -166,9 +166,21 @@ const Mines: React.FC = () => {
           <div className={styles.balanceLine}>Баланс: ★ {balance}</div>
 
           {!active ? (
-            <button className={styles.start} type="button" onClick={start}>
-              Начать игру
-            </button>
+            <>
+              <button
+                className={styles.start}
+                type="button"
+                onClick={start}
+                disabled={bet > balance}
+              >
+                Начать игру
+              </button>
+              {bet > balance && (
+                <div className={styles.hint}>
+                  Пополните баланс, чтобы играть
+                </div>
+              )}
+            </>
           ) : (
             <button className={styles.start} type="button" onClick={cashOut}>
               Забрать ★{Math.round(bet * multiplier)}
