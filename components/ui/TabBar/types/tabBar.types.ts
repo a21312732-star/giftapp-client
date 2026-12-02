@@ -1,5 +1,5 @@
 export interface Tab {
-  icon: (props?: any) => JSX.Element;
+  icon: React.ComponentType<any>;
   label: string;
   route: string;
   root?: boolean | false;

@@ -227,7 +227,15 @@ export const addInvite = () => {
 };
 
 export const resetPlayer = () => {
-  state = { balance: START_BALANCE, items: [], invites: 0, received: 0, tasks: [] };
+  state = {
+    balance: START_BALANCE,
+    items: [],
+    invites: 0,
+    received: 0,
+    tasks: [],
+    topup: 0,
+    freeOpened: 0,
+  };
   save();
   emit();
 };

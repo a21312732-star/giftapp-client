@@ -572,7 +572,7 @@ export const casesData: CaseDef[] = seeds.map((seed) => ({
   name: seed.name,
   price: seed.price,
   cover: coverCtx(`./${seed.coverKey}.webp`) as string,
-  unlock: seed.unlock ?? undefined,
+  unlock: (seed.unlock ?? undefined) as CaseDef["unlock"],
   daily: seed.daily ?? false,
   cooldownHours: seed.cooldownHours ?? undefined,
   odds: seed.odds ?? undefined,

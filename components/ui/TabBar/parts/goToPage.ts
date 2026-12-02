@@ -2,7 +2,7 @@ import WebApp from "@/lib/telegram";
 import { animate } from "framer-motion";
 
 export const goToPage = async (
-  e: React.MouseEvent<HTMLDivElement>,
+  e: React.MouseEvent<HTMLDivElement> | React.KeyboardEvent<HTMLDivElement>,
   path: string,
   currentPath: string,
   navigate: (path: string) => void

@@ -4,6 +4,8 @@
   "main": "index.js",
   "scripts": {
     "clean": "rm -rf ./dist/react",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "tsc --noEmit",
     "build": "webpack --mode production",
     "postbuild": "node scripts/make-404.mjs && node scripts/write-version.mjs",
     "start": "cross-env NODE_ENV=production webpack serve --mode production",
@@ -14,6 +16,7 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
     "@types/loader-utils": "^2.0.6",
     "@types/node": "^22.8.0",
     "@types/react": "^18.3.12",

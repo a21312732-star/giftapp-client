@@ -1,3 +1,5 @@
+import type { PlatformSpecificColors, ThemeColors } from "./types";
+
 // GiftStar palette: lime accent on deep emerald surfaces.
 export const darkColors: ThemeColors & PlatformSpecificColors = {
   hint: "#93b57a",
