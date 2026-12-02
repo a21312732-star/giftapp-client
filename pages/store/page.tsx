@@ -6,6 +6,7 @@ import WebApp from "@/lib/telegram";
 import { Gift } from "@/types/types";
 import { motion } from "framer-motion";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
 import { poolFor } from "@/lib/demo/prizes";
 
 const App: React.FC = () => {
@@ -66,8 +67,7 @@ const App: React.FC = () => {
   );
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
 
@@ -79,8 +79,7 @@ const App: React.FC = () => {
           Array.from({ length: 9 }).map((_, index) => (
             <div key={index} className={styles.loadingCard} />
           ))}
-      </div>
-    </div>
+    </PageShell>
   );
 };
 
