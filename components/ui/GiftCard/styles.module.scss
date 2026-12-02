@@ -260,3 +260,26 @@
 .icon {
   order: 1;
 }
+
+.cardContent .footer .price {
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 3.6rem;
+  height: 2.1rem;
+  padding: 0 0.85rem;
+  font-size: 0.78rem;
+}
+
+.cardContent .footer h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.cardContent .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+}
