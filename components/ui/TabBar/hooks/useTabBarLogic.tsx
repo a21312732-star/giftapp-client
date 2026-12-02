@@ -5,13 +5,12 @@ import TasksIcon from "@/components/icons/tabs/Tasks";
 import CrashIcon from "@/components/icons/tabs/Crash";
 import MinesIcon from "@/components/icons/tabs/Mines";
 import UpgradeIcon from "@/components/icons/tabs/Upgrade";
+import GamesIcon from "@/components/icons/tabs/Games";
 import { useTabBarVisible } from "./useTabBarVisible";
 
 export const tabConfigs = [
   { label: "Главная", route: "store" },
-  { label: "Мины", route: "mines" },
-  { label: "Апгрейд", route: "upgrade" },
-  { label: "Краш", route: "crash" },
+  { label: "Игры", route: "games" },
   { label: "Задания", route: "tasks" },
   { label: "Профиль", route: "profile" },
 ];
@@ -23,6 +22,7 @@ const routeIcons: Record<string, ComponentType> = {
   crash: CrashIcon,
   mines: MinesIcon,
   upgrade: UpgradeIcon,
+  games: GamesIcon,
 };
 
 export const useTabBarLogic = (

@@ -7,9 +7,7 @@ export const useTabConfigs = () => {
   return useMemo(
     () => [
       { label: "Главная", route: "store" },
-      { label: "Мины", route: "mines" },
-      { label: "Апгрейд", route: "upgrade" },
-      { label: "Краш", route: "crash" },
+      { label: "Игры", route: "games" },
       { label: "Задания", route: "tasks" },
       { label: "Профиль", route: "profile" },
     ],

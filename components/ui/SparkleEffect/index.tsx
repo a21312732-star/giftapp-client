@@ -10,7 +10,7 @@ interface SparkleProps {
 export default function SparkleEffect({
   width = 800,
   height = 800,
-  density = 350,
+  density = 40,
   baseSize = 2,
 }: SparkleProps) {
   const colors = ["#F4A95C", "#F8D684", "#F8D684"];

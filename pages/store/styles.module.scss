@@ -259,16 +259,8 @@
   .giftCard {
     overflow: hidden;
     min-width: 0;
-    animation: cardFloat 3.6s ease-in-out infinite;
   }
 
-  .giftCard:nth-child(2n) {
-    animation-delay: 0.7s;
-  }
-
-  .giftCard:nth-child(3n) {
-    animation-delay: 1.3s;
-  }
 }
 
 .loadingCard {
@@ -311,7 +303,7 @@
   gap: 0.75rem;
   padding: 1rem 1rem 1.1rem;
   border-radius: 0.9rem;
-  background: radial-gradient(120% 160% at 100% 0%, #2f8cf0 0%, #164c7a 45%, #0a1b2b 100%);
+  background: radial-gradient(120% 160% at 100% 0%, #c6f000 0%, #123a24 45%, #06130e 100%);
   border: 1px solid rgba(127, 212, 255, 0.35);
   overflow: hidden;
   text-align: left;
@@ -408,8 +400,8 @@
 }
 
 .chipActive {
-  background: #2f8cf0;
-  border-color: #7fd4ff;
+  background: #c6f000;
+  border-color: #c6f000;
   color: #ffffff;
 }
 

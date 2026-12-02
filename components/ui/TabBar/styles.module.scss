@@ -10,9 +10,9 @@
   width: auto;
   max-width: calc(100vw - 1.5rem);
   height: auto;
-  padding: 0.4rem;
+  padding: 0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom));
   border-radius: 1.1rem;
-  background-color: rgba(23, 28, 34, 0.94);
+  background-color: var(--theme-bottom-bar-bg, #08180f);
   border: 1px solid var(--theme-border);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   @supports ((-webkit-backdrop-filter: none) or (backdrop-filter: none)) {
@@ -47,15 +47,15 @@
     }
 
     & span {
-      font-size: 0.55rem;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.01em;
     }
 
     &.active {
-      background: #f1f5f9;
-      color: #2f7fd6;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      background: rgba(198, 240, 0, 0.12);
+      color: #c6f000;
+      box-shadow: inset 0 0 0 1px rgba(198, 240, 0, 0.35);
     }
   }
 }
@@ -67,7 +67,8 @@
 }
 
 .bottomBarIcons span {
-  font-size: 0.52rem;
+  font-size: 0.72rem;
+  letter-spacing: 0;
 }
 
 .bottomBarIcons > div {

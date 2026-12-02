@@ -816,7 +816,7 @@
   height: 2.5rem;
   padding: 0 0.9rem;
   border-radius: 0.6rem;
-  background: linear-gradient(180deg, #6fd0ff 0%, #2f8cf0 55%, #1d63b8 100%);
+  background: linear-gradient(180deg, #e2ff7a 0%, #c6f000 55%, #7ea600 100%);
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
@@ -980,7 +980,7 @@
 }
 
 .gateInput:focus {
-  border-color: #7fd4ff;
+  border-color: #c6f000;
 }
 
 .gateError {
@@ -994,7 +994,7 @@
   width: 100%;
   height: 2.5rem;
   border-radius: 0.6rem;
-  background: linear-gradient(180deg, #6fd0ff 0%, #2f8cf0 55%, #1d63b8 100%);
+  background: linear-gradient(180deg, #e2ff7a 0%, #c6f000 55%, #7ea600 100%);
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 800;
@@ -1042,7 +1042,7 @@
 }
 
 .demoToggle:has(input:checked) {
-  border-color: #7fd4ff;
+  border-color: #c6f000;
   background: rgba(127, 212, 255, 0.12);
 }
 
@@ -1060,8 +1060,8 @@
 }
 
 .demoToggle input:checked {
-  background: #2f8cf0;
-  border-color: #7fd4ff;
+  background: #c6f000;
+  border-color: #c6f000;
   box-shadow: 0 0 10px rgba(127, 212, 255, 0.55);
 }
 
@@ -1188,8 +1188,8 @@
 }
 
 .demoToggleSmall input:checked {
-  background: #2f8cf0;
-  border-color: #7fd4ff;
+  background: #c6f000;
+  border-color: #c6f000;
   box-shadow: 0 0 8px rgba(127, 212, 255, 0.5);
 }
 
@@ -1241,7 +1241,7 @@
   height: 2rem;
   padding: 0 0.8rem;
   border-radius: 0.5rem;
-  background: #2f8cf0;
+  background: #c6f000;
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 700;
@@ -1278,7 +1278,7 @@
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #6fd0ff, #2f8cf0);
+  background: linear-gradient(90deg, #e2ff7a, #c6f000);
 }
 
 .inviteCount {

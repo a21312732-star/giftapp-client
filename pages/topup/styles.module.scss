@@ -82,7 +82,7 @@
 }
 
 .presetActive {
-  border-color: #7fd4ff;
+  border-color: #c6f000;
   background: rgba(127, 212, 255, 0.12);
   color: #ffffff;
 }
@@ -105,14 +105,14 @@
 }
 
 .input:focus {
-  border-color: #7fd4ff;
+  border-color: #c6f000;
 }
 
 .submit {
   height: 2.9rem;
   margin-top: 0.2rem;
   border-radius: 0.65rem;
-  background: linear-gradient(180deg, #6fd0ff 0%, #2f8cf0 55%, #1d63b8 100%);
+  background: linear-gradient(180deg, #e2ff7a 0%, #c6f000 55%, #7ea600 100%);
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 800;
