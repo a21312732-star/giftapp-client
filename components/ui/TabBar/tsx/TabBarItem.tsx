@@ -19,6 +19,13 @@ export const TabBarItem = ({ tab, currentPath, navigate }: TabBarItemProps) => {
     <motion.div
       whileTap={{ scale: 0.9 }}
       onClick={(e) => goToPage(e, tab.route, currentPath, navigate)}
+      role="button"
+      tabIndex={0}
+      aria-label={tab.label}
+      aria-current={isActive ? "page" : undefined}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") goToPage(e, tab.route, currentPath, navigate);
+      }}
       className={`${styles.bottomBarIcons} ${isActive ? styles.active : ""}`}
     >
       <div key={tab.label}>

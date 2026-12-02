@@ -1303,3 +1303,15 @@
   font-weight: 600;
   text-align: center;
 }
+
+.poolPrice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.05rem;
+
+  small {
+    font-size: 0.68rem;
+    color: var(--theme-subtitle);
+  }
+}

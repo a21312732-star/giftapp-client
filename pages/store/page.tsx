@@ -40,6 +40,19 @@ const App: React.FC = () => {
   const free = cardsData.filter((gift) => gift.unlock === "subscribe");
   const promo = cardsData.filter((gift) => gift.unlock === "promo");
 
+  const renderSection = (title: string, list: Gift[]) => {
+    if (!list.length) return null;
+    return (
+      <section className={styles.section}>
+        <div className={styles.sectionHead}>
+          <h2>{title}</h2>
+          <span>{list.length}</span>
+        </div>
+        {renderGrid(list)}
+      </section>
+    );
+  };
+
   const renderGrid = (list: Gift[]) => (
     <div className={styles.giftsGrid}>
       {list.map((card) => (
@@ -58,7 +71,9 @@ const App: React.FC = () => {
         <TopBar />
 
 
-        {renderGrid([...promo, ...daily, ...free, ...paid])}
+        {renderSection("Бесплатные", [...promo, ...free])}
+        {renderSection("Ежедневные", daily)}
+        {renderSection("Кейсы", paid)}
 
         {cardsData.length === 0 &&
           Array.from({ length: 9 }).map((_, index) => (

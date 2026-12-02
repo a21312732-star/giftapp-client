@@ -8,13 +8,6 @@ import UpgradeIcon from "@/components/icons/tabs/Upgrade";
 import GamesIcon from "@/components/icons/tabs/Games";
 import { useTabBarVisible } from "./useTabBarVisible";
 
-export const tabConfigs = [
-  { label: "Главная", route: "store" },
-  { label: "Игры", route: "games" },
-  { label: "Задания", route: "tasks" },
-  { label: "Профиль", route: "profile" },
-];
-
 const routeIcons: Record<string, ComponentType> = {
   store: StoreIcon,
   profile: ProfileIcon,

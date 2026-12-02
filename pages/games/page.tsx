@@ -2,42 +2,46 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
+import MinesIcon from "@/components/icons/tabs/Mines";
+import UpgradeIcon from "@/components/icons/tabs/Upgrade";
+import CrashIcon from "@/components/icons/tabs/Crash";
 
 const GAMES = [
   {
     title: "Мины",
     hint: "Открывай клетки, забирай",
-    emoji: "💣",
+    icon: MinesIcon,
     path: "/mines",
   },
   {
     title: "Апгрейд",
     hint: "Подарок дороже в 1.5–10 раз",
-    emoji: "⬆️",
+    icon: UpgradeIcon,
     path: "/upgrade",
   },
   {
     title: "Краш",
     hint: "Забери до взрыва",
-    emoji: "📈",
+    icon: CrashIcon,
     path: "/crash",
   },
   {
-    title: "Plinko",
+    title: "Плинко",
     hint: "Скоро",
-    emoji: "🔻",
+    icon: CrashIcon,
     path: "",
   },
   {
     title: "Монетка",
     hint: "Скоро",
-    emoji: "🪙",
+    icon: CrashIcon,
     path: "",
   },
   {
-    title: "Gift Merge",
+    title: "Слияние подарков",
     hint: "Скоро",
-    emoji: "🧩",
+    icon: CrashIcon,
     path: "",
   },
 ];
@@ -46,8 +50,7 @@ const Games: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
         <div className={styles.head}>
@@ -56,7 +59,9 @@ const Games: React.FC = () => {
         </div>
 
         <div className={styles.grid}>
-          {GAMES.map((game) => (
+          {GAMES.map((game) => {
+            const Icon = game.icon;
+            return (
             <button
               key={game.title}
               type="button"
@@ -64,15 +69,14 @@ const Games: React.FC = () => {
               disabled={!game.path}
               onClick={() => game.path && navigate(game.path)}
             >
-              <span className={styles.emoji}>{game.emoji}</span>
+              <span className={styles.emoji}><Icon /></span>
               <strong>{game.title}</strong>
               <small>{game.hint}</small>
             </button>
-          ))}
+            );
+          })}
         </div>
-      </div>
-    </div>
+    </PageShell>
   );
 };
-
 export default Games;

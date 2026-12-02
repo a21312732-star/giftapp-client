@@ -671,3 +671,28 @@
   font-size: 0.72rem;
   padding: 0.55rem 0.3rem;
 }
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.65rem;
+  background: var(--theme-secondary-bg);
+  border: 1px solid var(--theme-border);
+
+  strong {
+    font-size: 0.95rem;
+  }
+
+  small {
+    font-size: 0.72rem;
+    color: var(--theme-subtitle);
+  }
+}

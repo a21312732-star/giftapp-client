@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
 import {
   usePlayer,
   spendStars,
@@ -117,8 +118,7 @@ const Upgrade: React.FC = () => {
     !spinning && (mode === "stars" ? bet > 0 && bet <= balance : Boolean(item));
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
         <div className={styles.up}>
@@ -287,9 +287,7 @@ const Upgrade: React.FC = () => {
             Баланс: ★ {balance} · подарков: {items.length}
           </div>
         </div>
-      </div>
-    </div>
+    </PageShell>
   );
 };
-
 export default Upgrade;

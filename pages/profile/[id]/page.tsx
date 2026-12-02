@@ -34,8 +34,9 @@ const Profile: React.FC = () => {
   const [withdrawUid, setWithdrawUid] = useState<string | null>(null);
 
   const navigate = useNavigate();
-  const { items, invites, topup, freeOpened } = usePlayer();
+  const { items, invites, topup, freeOpened, received } = usePlayer();
   const requiredTopup = freeTopupNeeded(freeOpened);
+  const giftsValue = items.reduce((sum, entry) => sum + entry.price, 0);
   const withdrawItem = withdrawUid
     ? items.find((item) => item.uid === withdrawUid)
     : undefined;
@@ -86,6 +87,21 @@ const Profile: React.FC = () => {
               <span>{userData.firstName}</span>
               {userData.isPremium && <PremiumBadge />}
             </div>
+          </div>
+        </div>
+
+        <div className={styles.statsRow}>
+          <div className={styles.stat}>
+            <strong>{received}</strong>
+            <small>открыто</small>
+          </div>
+          <div className={styles.stat}>
+            <strong>★ {giftsValue}</strong>
+            <small>подарки</small>
+          </div>
+          <div className={styles.stat}>
+            <strong>{invites}</strong>
+            <small>друзей</small>
           </div>
         </div>
 

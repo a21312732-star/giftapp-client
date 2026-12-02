@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
 import { usePlayer, spendStars, addStars } from "@/lib/demo/player";
 import { rollOutcome } from "@/lib/games/odds";
 
@@ -72,8 +73,7 @@ const Mines: React.FC = () => {
   };
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
         <div className={styles.mines}>
@@ -159,11 +159,9 @@ const Mines: React.FC = () => {
 
           <div className={styles.balanceLine}>Баланс: ★ {balance}</div>
         </div>
-      </div>
-    </div>
+    </PageShell>
   );
 };
-
 const Diamond: React.FC = () => (
   <svg viewBox="0 0 100 100" className={styles.diamond} aria-hidden="true">
     <path

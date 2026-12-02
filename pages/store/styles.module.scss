@@ -35,16 +35,6 @@
   max-width: 34rem;
 }
 
-.liveRow {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 2.25rem;
-  margin: 0 -0.75rem;
-  padding: 0 0.75rem;
-  overflow: hidden;
-  border-bottom: 1px solid var(--theme-border);
-}
 
 .liveLabel {
   font-size: 0.5rem;
@@ -90,17 +80,6 @@
   font-weight: 600;
 }
 
-.promoBanner {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border-radius: 0.75rem;
-  background: linear-gradient(90deg, #1f2730, #1a2028);
-  border: 1px solid var(--theme-border);
-  text-align: left;
-}
 
 .promoIcon {
   width: 2.25rem;
@@ -138,18 +117,6 @@
   line-height: 1;
 }
 
-.eventBanner {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.7rem;
-  border-radius: 0.6rem;
-  background: linear-gradient(90deg, #8a4a1f, #b8642a);
-  color: #fff;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  overflow: hidden;
-}
 
 .eventEmojis {
   font-size: 0.8rem;
@@ -184,11 +151,6 @@
   color: #f2faff;
 }
 
-.modes {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
 
 .modeCard {
   position: relative;
@@ -295,20 +257,6 @@
 }
 
 
-.heroBanner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1rem 1rem 1.1rem;
-  border-radius: 0.9rem;
-  background: radial-gradient(120% 160% at 100% 0%, #c6f000 0%, #123a24 45%, #06130e 100%);
-  border: 1px solid rgba(127, 212, 255, 0.35);
-  overflow: hidden;
-  text-align: left;
-  box-shadow: 0 12px 30px rgba(20, 80, 130, 0.3);
-}
 
 .heroText {
   display: flex;
@@ -415,10 +363,6 @@
 
 
 /* Frosty snow layer */
-.content {
-  position: relative;
-  z-index: 1;
-}
 
 
 @keyframes cardFloat {
@@ -469,4 +413,28 @@
   font-size: 1.5rem;
   line-height: 1;
   margin-bottom: 0.15rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.2rem;
+
+  h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  span {
+    font-size: 0.72rem;
+    color: var(--theme-subtitle);
+  }
 }
