@@ -438,3 +438,43 @@
     transform: translateY(-3px);
   }
 }
+
+.gamesRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.gameTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.1rem;
+  min-height: 5.2rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(198, 240, 0, 0.35);
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(198, 240, 0, 0.22), transparent 60%),
+    linear-gradient(160deg, #0f3323, #04120d);
+  color: var(--tg-theme-text-color);
+  text-align: left;
+  box-shadow: inset 0 0 24px rgba(198, 240, 0, 0.1);
+
+  strong {
+    font-size: 0.82rem;
+  }
+
+  small {
+    font-size: 0.6rem;
+    color: rgba(214, 255, 120, 0.75);
+  }
+}
+
+.gameEmoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.15rem;
+}

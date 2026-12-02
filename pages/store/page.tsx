@@ -5,10 +5,12 @@ import { fetchGifts } from "@/lib/fetch/gifts";
 import WebApp from "@/lib/telegram";
 import { Gift } from "@/types/types";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import TopBar from "@/components/layout/TopBar";
 import { poolFor } from "@/lib/demo/prizes";
 
 const App: React.FC = () => {
+  const navigate = useNavigate();
   const [cardsData, setCardsData] = useState<Gift[]>([]);
 
   WebApp.BackButton.hide();
@@ -56,6 +58,27 @@ const App: React.FC = () => {
     <div id="container" className={styles.container}>
       <div className={styles.content}>
         <TopBar />
+
+        <div className={styles.gamesRow}>
+          <button
+            type="button"
+            className={styles.gameTile}
+            onClick={() => navigate("/mines")}
+          >
+            <span className={styles.gameEmoji}>💣</span>
+            <strong>Мины</strong>
+            <small>Игра на звёзды</small>
+          </button>
+          <button
+            type="button"
+            className={styles.gameTile}
+            onClick={() => navigate("/upgrade")}
+          >
+            <span className={styles.gameEmoji}>⬆️</span>
+            <strong>Апгрейд</strong>
+            <small>Дороже в 1.5–10 раз</small>
+          </button>
+        </div>
 
         {renderGrid([...promo, ...daily, ...free, ...paid])}
 

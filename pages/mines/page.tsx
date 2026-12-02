@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import { usePlayer, spendStars, addStars } from "@/lib/demo/player";
+import { rollOutcome } from "@/lib/games/odds";
 
 const BETS = [50, 100, 250, 500];
 
@@ -15,6 +16,7 @@ const Mines: React.FC = () => {
   const [mineSet, setMineSet] = useState<number[]>([]);
   const [opened, setOpened] = useState<number[]>([]);
   const [lost, setLost] = useState(false);
+  const [fateSafe, setFateSafe] = useState(0);
   const [error, setError] = useState("");
 
   const multiplier = useMemo(() => {
@@ -43,9 +45,11 @@ const Mines: React.FC = () => {
       setError("Недостаточно звёзд");
       return;
     }
-    const mines = new Set<number>();
-    while (mines.size < minesCount) mines.add(Math.floor(Math.random() * 25));
-    setMineSet([...mines]);
+    const kind = rollOutcome();
+    const safe =
+      kind === "lose" ? 0 : kind === "small" ? 1 + Math.floor(Math.random() * 2) : 3 + Math.floor(Math.random() * 3);
+    setFateSafe(safe);
+    setMineSet([]);
     setOpened([]);
     setLost(false);
     setActive(true);
@@ -53,7 +57,8 @@ const Mines: React.FC = () => {
 
   const pick = (index: number) => {
     if (!active || opened.includes(index)) return;
-    if (mineSet.includes(index)) {
+    if (opened.length >= fateSafe) {
+      setMineSet([index]);
       setLost(true);
       setActive(false);
       setOpened((list) => [...list, index]);

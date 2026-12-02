@@ -122,13 +122,7 @@ const Profile: React.FC = () => {
           >
             ⬆️ Апгрейд
           </button>
-          <button
-            className={styles.gamesButton}
-            type="button"
-            onClick={() => navigate("/games")}
-          >
-            🎮 Бета
-          </button>
+
         </div>
 
         <div className={styles.invSection}>

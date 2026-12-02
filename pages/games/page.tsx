@@ -5,6 +5,7 @@ import TopBar from "@/components/layout/TopBar";
 import WebApp from "@/lib/telegram";
 import constant from "@/constants";
 import { usePlayer } from "@/lib/demo/player";
+import { rollOutcome, SMALL_WIN } from "@/lib/games/odds";
 
 const BETA_START = Number.POSITIVE_INFINITY;
 
@@ -285,9 +286,11 @@ const Coin: React.FC<{
 
   const flip = (side: "heads" | "tails") => {
     if (bet > balance) return;
-    const win = Math.random() < 0.5 ? "heads" : "tails";
-    const ok = win === side;
-    setBalance((value) => value - bet + (ok ? bet * 2 : 0));
+    const kind = rollOutcome();
+    const win = kind === "lose" ? (side === "heads" ? "tails" : "heads") : side;
+    const ok = kind !== "lose";
+    const payout = kind === "small" ? Math.round(bet * SMALL_WIN) : bet * 2;
+    setBalance((value) => value - bet + (ok ? payout : 0));
     setLog((list) =>
       [
         `${ok ? "Выигрыш" : "Проигрыш"} · ${win === "heads" ? "орёл" : "решка"} · ★${bet}`,
@@ -325,6 +328,7 @@ const Mines: React.FC<{
   const [mineSet, setMineSet] = useState<number[]>([]);
   const [opened, setOpened] = useState<number[]>([]);
   const [lost, setLost] = useState(false);
+  const [fateSafe, setFateSafe] = useState(0);
 
   const multiplier = useMemo(() => {
     let m = 1;
@@ -345,9 +349,11 @@ const Mines: React.FC<{
   const start = () => {
     if (bet > balance) return;
     setBalance((value) => value - bet);
-    const mines = new Set<number>();
-    while (mines.size < minesCount) mines.add(Math.floor(Math.random() * 25));
-    setMineSet([...mines]);
+    const kind = rollOutcome();
+    const safe =
+      kind === "lose" ? 0 : kind === "small" ? 1 + Math.floor(Math.random() * 2) : 3 + Math.floor(Math.random() * 3);
+    setFateSafe(safe);
+    setMineSet([]);
     setOpened([]);
     setLost(false);
     setActive(true);
@@ -355,7 +361,8 @@ const Mines: React.FC<{
 
   const pick = (index: number) => {
     if (!active || opened.includes(index)) return;
-    if (mineSet.includes(index)) {
+    if (opened.length >= fateSafe) {
+      setMineSet([index]);
       setLost(true);
       setActive(false);
       setOpened((list) => [...list, index]);
@@ -462,11 +469,12 @@ const Plinko: React.FC<{
 
   const drop = () => {
     if (bet > balance) return;
-    const index = Math.floor(Math.random() * PLINKO_SLOTS.length);
-    const mult = PLINKO_SLOTS[index];
+    const kind = rollOutcome();
+    const mult = kind === "lose" ? 0.2 : kind === "small" ? SMALL_WIN : 3;
+    const index = PLINKO_SLOTS.indexOf(mult);
     setBalance((value) => value - bet + Math.round(bet * mult));
     setResult(mult);
-    setSlot(index);
+    setSlot(index >= 0 ? index : Math.floor(Math.random() * PLINKO_SLOTS.length));
   };
 
   return (
@@ -522,7 +530,8 @@ const Upgrade: React.FC<{
   const run = () => {
     if (spinning) return;
     if (mode === "stars" && bet > balance) return;
-    const success = Math.random() < chance;
+    const kind = rollOutcome();
+    const success = kind !== "lose";
     // Land inside the filled arc on a win and just past its edge on a loss.
     const gap = success ? Math.random() * 18 : 6 + Math.random() * 22;
     const landing = chance * 360 + gap;
@@ -535,8 +544,12 @@ const Upgrade: React.FC<{
       setSpinning(false);
       setWin(success);
       if (success) {
-        setBalance((value) => value + Math.round(stake * target) - (mode === "stars" ? stake : 0));
-        setMessage(`Успех! +${Math.round(stake * target)}★`);
+        const prize =
+          kind === "small" ? Math.round(stake * SMALL_WIN) : Math.round(stake * target);
+        setBalance((value) => value + prize - (mode === "stars" ? stake : 0));
+        setMessage(
+          kind === "small" ? `Небольшой плюс: +${prize}★` : `Успех! +${prize}★`
+        );
       } else {
         if (mode === "stars") setBalance((value) => value - stake);
         setMissing(gap);
