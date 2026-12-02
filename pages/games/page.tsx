@@ -115,20 +115,7 @@ const BETS = [50, 100, 250, 500];
 const userId = WebApp.initDataUnsafe?.user?.id;
 const KEY = `gifter_beta_${userId ?? "guest"}`;
 
-const loadBeta = () => {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const value = Number(raw);
-      if (Number.isFinite(value) || value === Number.POSITIVE_INFINITY) {
-        return value;
-      }
-    }
-  } catch {
-    /* noop */
-  }
-  return BETA_START;
-};
+const loadBeta = () => Number.POSITIVE_INFINITY;
 
 const fmt = (value: number) =>
   Number.isFinite(value) ? String(value) : "∞";
