@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import { usePlayer, spendStars, addStars } from "@/lib/demo/player";
@@ -8,7 +7,6 @@ const BETS = [50, 100, 250, 500];
 
 const Upgrade: React.FC = () => {
   const { balance } = usePlayer();
-  const navigate = useNavigate();
   const [bet, setBet] = useState(100);
   const [target, setTarget] = useState(2);
   const [spinning, setSpinning] = useState(false);
