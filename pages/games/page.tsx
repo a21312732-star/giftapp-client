@@ -4,21 +4,21 @@ import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import PageShell from "@/components/layout/PageShell";
 import RocketArt from "@/components/icons/games/RocketArt";
-import minesArt from "@/assets/games/mines-art-clean.webp";
-import upgradeArt from "@/assets/games/upgrade-art-clean.webp";
+import MinesIcon from "@/components/icons/games/MinesArt";
+import UpgradeIcon from "@/components/icons/games/Helmet";
 
 const GAMES = [
   {
     title: "Мины",
     hint: "Открывай клетки, забирай",
-    img: minesArt,
+    icon: MinesIcon,
     path: "/mines",
     art: "minesArt",
   },
   {
     title: "Апгрейд",
     hint: "Подарок дороже в 1.5–10 раз",
-    img: upgradeArt,
+    icon: UpgradeIcon,
     path: "/upgrade",
     art: "upgradeArt",
   },
