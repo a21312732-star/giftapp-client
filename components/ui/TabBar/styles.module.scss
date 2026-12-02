@@ -6,7 +6,7 @@
   z-index: 1000;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.1rem;
   width: auto;
   max-width: calc(100vw - 1.5rem);
   height: auto;
@@ -26,7 +26,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.15rem;
-    width: 3.5rem;
+    width: 3.9rem;
     height: 3rem;
     border-radius: 0.85rem;
     color: var(--theme-subtitle);
@@ -47,7 +47,7 @@
     }
 
     & span {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.01em;
     }
@@ -62,13 +62,14 @@
 
 @media (max-width: 360px) {
   .bottomBar .bottomBarIcons {
-    width: 3rem;
+    width: 3.2rem;
   }
 }
 
 .bottomBarIcons span {
-  font-size: 0.72rem;
-  letter-spacing: 0;
+  font-size: 0.68rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .bottomBarIcons > div {

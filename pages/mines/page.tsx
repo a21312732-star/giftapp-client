@@ -10,6 +10,7 @@ const BETS = [50, 100, 250, 500];
 const Mines: React.FC = () => {
   const { balance } = usePlayer();
   const [bet, setBet] = useState(100);
+  const [custom, setCustom] = useState("");
   const [minesCount, setMinesCount] = useState(3);
   const [active, setActive] = useState(false);
   const [mineSet, setMineSet] = useState<number[]>([]);
@@ -127,6 +128,19 @@ const Mines: React.FC = () => {
             ))}
           </div>
 
+          <input
+            className={styles.input}
+            inputMode="numeric"
+            placeholder="Своя сумма, например 750"
+            value={custom}
+            onChange={(event) => {
+              setCustom(event.target.value);
+              const parsed = Math.floor(Number(event.target.value));
+              if (Number.isFinite(parsed) && parsed > 0) setBet(parsed);
+              setError("");
+            }}
+          />
+
           <div className={styles.minesRow}>
             <button
               type="button"
@@ -149,6 +163,8 @@ const Mines: React.FC = () => {
 
           {error && <div className={styles.error}>{error}</div>}
 
+          <div className={styles.balanceLine}>Баланс: ★ {balance}</div>
+
           {!active ? (
             <button className={styles.start} type="button" onClick={start}>
               Начать игру
@@ -159,7 +175,6 @@ const Mines: React.FC = () => {
             </button>
           )}
 
-          <div className={styles.balanceLine}>Баланс: ★ {balance}</div>
         </div>
     </PageShell>
   );

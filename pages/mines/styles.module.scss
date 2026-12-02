@@ -205,3 +205,28 @@
 .chip:disabled {
   opacity: 0.55;
 }
+
+.input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(198, 240, 0, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--theme-text);
+  font-size: 0.85rem;
+  user-select: text;
+
+  &::placeholder {
+    color: var(--theme-subtitle);
+  }
+}
+
+.chip,
+.chipActive {
+  color: #ecf7dc;
+  border-color: rgba(198, 240, 0, 0.35);
+}
+
+.chipActive {
+  color: #0a1408;
+}
