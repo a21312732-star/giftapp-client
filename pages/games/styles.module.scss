@@ -84,3 +84,9 @@
   background: radial-gradient(circle at 50% 35%, #4a0f18 0%, #1a0508 75%, #120305 100%);
   color: #ff4d5e;
 }
+
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

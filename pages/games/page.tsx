@@ -3,22 +3,22 @@ import { useNavigate } from "react-router-dom";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import PageShell from "@/components/layout/PageShell";
-import MinesIcon from "@/components/icons/games/MinesArt";
-import UpgradeIcon from "@/components/icons/games/Helmet";
 import RocketArt from "@/components/icons/games/RocketArt";
+import minesArt from "@/assets/games/mines-art.webp";
+import upgradeArt from "@/assets/games/upgrade-art.webp";
 
 const GAMES = [
   {
     title: "Мины",
     hint: "Открывай клетки, забирай",
-    icon: MinesIcon,
+    img: minesArt,
     path: "/mines",
     art: "minesArt",
   },
   {
     title: "Апгрейд",
     hint: "Подарок дороже в 1.5–10 раз",
-    icon: UpgradeIcon,
+    img: upgradeArt,
     path: "/upgrade",
     art: "upgradeArt",
   },
@@ -54,7 +54,13 @@ const Games: React.FC = () => {
               disabled={!game.path}
               onClick={() => game.path && navigate(game.path)}
             >
-              <span className={`${styles.art} ${styles[game.art]}`}><Icon /></span>
+              <span className={`${styles.art} ${styles[game.art]}`}>
+                {game.img ? (
+                  <img src={game.img} alt={game.title} />
+                ) : Icon ? (
+                  <Icon />
+                ) : null}
+              </span>
               <strong>{game.title}</strong>
               <small>{game.hint}</small>
             </button>
