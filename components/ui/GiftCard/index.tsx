@@ -148,28 +148,37 @@ export const GiftCard = memo(
               )}
             </motion.div>
           </div>
-          {(isStore || senderId) && (
-            <h3 style={senderId ? { fontSize: "0.875rem" } : {}}>
-              {gift.name}
-            </h3>
+          {isStore && (
+            <span className={styles.badge}>
+              {["star29", "bearcake", "stars5"].includes(gift.slug)
+                ? "Новый"
+                : "Кейс"}
+            </span>
           )}
-          {!senderId && (
-            <GiftCardButton
-              isStore={isStore}
-              sold={gift.sold}
-              totalAvailable={gift.totalAvailable}
-              price={gift.price}
-              currency={gift.currency}
-              label={
-                isStore && gift.unlock === "subscribe"
-                  ? "Бесплатно"
-                  : isStore && gift.unlock === "promo"
-                  ? "Промокод"
-                  : undefined
-              }
-              onClick={isStore ? handleNavigate : handleSendGift}
-            />
-          )}
+          <div className={isStore ? styles.footer : undefined}>
+            {(isStore || senderId) && (
+              <h3 style={senderId ? { fontSize: "0.875rem" } : {}}>
+                {gift.name}
+              </h3>
+            )}
+            {!senderId && (
+              <GiftCardButton
+                isStore={isStore}
+                sold={gift.sold}
+                totalAvailable={gift.totalAvailable}
+                price={gift.price}
+                currency={gift.currency}
+                label={
+                  isStore && gift.unlock === "subscribe"
+                    ? "Бесплатно"
+                    : isStore && gift.unlock === "promo"
+                    ? "Промокод"
+                    : undefined
+                }
+                onClick={isStore ? handleNavigate : handleSendGift}
+              />
+            )}
+          </div>
         </div>
         <DynamicModal
           isOpen={isOpen}
