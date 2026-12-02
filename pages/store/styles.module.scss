@@ -403,7 +403,21 @@
 }
 
 .single .giftsGrid {
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.single .giftsGrid > * {
+  grid-column: 2;
+}
+
+@media (max-width: 360px) {
+  .single .giftsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .single .giftsGrid > * {
+    grid-column: 1;
+  }
 }
 
 @media (max-width: 360px) {
