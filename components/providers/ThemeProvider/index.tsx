@@ -96,6 +96,30 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
       }
     });
 
+    // GiftStar brand palette (lime on emerald) overrides the Telegram theme.
+    const brand: Record<string, string> = {
+      "--theme-main-bg": "#04120e",
+      "--theme-secondary-bg": "#071c14",
+      "--theme-tiles-bg": "#071c14",
+      "--theme-button": "#c6f000",
+      "--theme-button-text": "#0a1408",
+      "--theme-text": "#eaf7d8",
+      "--theme-subtitle": "#9bbf7a",
+      "--theme-separator": "rgba(198, 240, 0, 0.18)",
+      "--theme-separator-rgb": "198, 240, 0",
+      "--theme-border": "rgba(198, 240, 0, 0.25)",
+      "--tg-theme-text-color": "#eaf7d8",
+      "--tg-theme-hint-color": "#9bbf7a",
+      "--tg-theme-link-color": "#c6f000",
+      "--tg-theme-button-color": "#c6f000",
+      "--tg-theme-button-text-color": "#0a1408",
+      "--tg-theme-bg-color": "#04120e",
+      "--tg-theme-secondary-bg-color": "#071c14",
+    };
+    Object.entries(brand).forEach(([key, value]) => {
+      root.style.setProperty(key, value);
+    });
+
     const body = document.getElementsByTagName("body")[0];
     if ((mode === "system" && systemTheme === "dark") || mode === "dark") {
       body.classList.add("dark");
