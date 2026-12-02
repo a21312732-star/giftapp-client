@@ -55,11 +55,7 @@ const Games: React.FC = () => {
               onClick={() => game.path && navigate(game.path)}
             >
               <span className={`${styles.art} ${styles[game.art]}`}>
-                {game.img ? (
-                  <img src={game.img} alt={game.title} />
-                ) : Icon ? (
-                  <Icon />
-                ) : null}
+                <Icon />
               </span>
               <strong>{game.title}</strong>
               <small>{game.hint}</small>
