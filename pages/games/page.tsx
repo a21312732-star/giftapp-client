@@ -4,8 +4,8 @@ import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
 import PageShell from "@/components/layout/PageShell";
 import RocketArt from "@/components/icons/games/RocketArt";
-import minesArt from "@/assets/games/mines-art.webp";
-import upgradeArt from "@/assets/games/upgrade-art.webp";
+import minesArt from "@/assets/games/mines-art-clean.webp";
+import upgradeArt from "@/assets/games/upgrade-art-clean.webp";
 
 const GAMES = [
   {
