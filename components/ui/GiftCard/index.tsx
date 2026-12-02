@@ -148,12 +148,8 @@ export const GiftCard = memo(
               )}
             </motion.div>
           </div>
-          {isStore && (
-            <span className={styles.badge}>
-              {["star29", "bearcake", "stars5"].includes(gift.slug)
-                ? "Новый"
-                : "Кейс"}
-            </span>
+          {isStore && ["star29", "bearcake", "stars5"].includes(gift.slug) && (
+            <span className={styles.badge}>Новый</span>
           )}
           <div className={isStore ? styles.footer : undefined}>
             {(isStore || senderId) && (
