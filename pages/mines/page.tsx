@@ -77,9 +77,6 @@ const Mines: React.FC = () => {
     <div id="container" className={styles.container}>
       <div className={styles.content}>
         <TopBar />
-        <button type="button" className={styles.back} onClick={() => navigate("/store")}>
-          ← Назад
-        </button>
 
         <div className={styles.mines}>
           <div className={styles.minesTop}>

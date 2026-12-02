@@ -60,9 +60,6 @@ const Upgrade: React.FC = () => {
     <div id="container" className={styles.container}>
       <div className={styles.content}>
         <TopBar />
-        <button type="button" className={styles.back} onClick={() => navigate("/store")}>
-          ← Назад
-        </button>
 
         <div className={styles.up}>
           <div className={styles.upDial}>
