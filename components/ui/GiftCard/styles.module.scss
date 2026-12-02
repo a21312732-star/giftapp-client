@@ -283,3 +283,13 @@
   gap: 0.4rem;
   width: 100%;
 }
+
+.cardContent .footer h3 {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  font-size: 0.75rem;
+}
