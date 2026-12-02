@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
 import constant from "@/constants";
 import { addStars, usePlayer, syncFromServer } from "@/lib/demo/player";
 import { createTopup, openInvoice } from "@/lib/serverApi";
@@ -49,8 +50,7 @@ const TopUp: React.FC = () => {
   };
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
         <div className={styles.head}>
@@ -103,8 +103,7 @@ const TopUp: React.FC = () => {
         </button>
 
         {notice && <div className={styles.notice}>{notice}</div>}
-      </div>
-    </div>
+    </PageShell>
   );
 };
 

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
 import constant from "@/constants";
 import { claimTask, usePlayer, applyServerState } from "@/lib/demo/player";
 import { checkTask } from "@/lib/serverApi";
@@ -182,8 +183,7 @@ const Tasks: React.FC = () => {
     setOpened((prev) => (prev.includes(id) ? prev : [...prev, id]));
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
         <section className={styles.section}>
@@ -298,8 +298,7 @@ const Tasks: React.FC = () => {
             </div>
           </div>
         </section>
-      </div>
-    </div>
+    </PageShell>
   );
 };
 

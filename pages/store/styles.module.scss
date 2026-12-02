@@ -6,19 +6,6 @@
   flex: 0 0 auto;
 }
 
-.liveTrack {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex: 1 1 auto;
-  min-width: 0;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
 
 .liveItem {
   display: flex;
@@ -44,17 +31,6 @@
 }
 
 
-.promoIcon {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.6rem;
-  background: rgba(74, 163, 255, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  flex: 0 0 auto;
-}
 
 .promoText {
   display: flex;
@@ -115,19 +91,6 @@
 }
 
 
-.modeCard {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.7rem 0.75rem;
-  border-radius: 0.8rem;
-  background: linear-gradient(100deg, #1c232c 0%, #1f2935 55%, #202b38 100%);
-  border: 1px solid var(--theme-border);
-  overflow: hidden;
-  box-shadow: inset 0 -18px 28px rgba(0, 0, 0, 0.18);
-}
 
 .modeInfo {
   display: flex;
@@ -229,13 +192,6 @@
   z-index: 1;
 }
 
-.heroKicker {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #cfc6ff;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 
 .heroText strong {
   font-size: 1.6rem;
@@ -328,15 +284,6 @@
 /* Frosty snow layer */
 
 
-@keyframes cardFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
 
 .gamesRow {
   display: grid;

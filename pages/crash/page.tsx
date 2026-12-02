@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styles from "./styles.module.scss";
 import TopBar from "@/components/layout/TopBar";
+import PageShell from "@/components/layout/PageShell";
 import { usePlayer, addStars, spendStars } from "@/lib/demo/player";
 import { useCrashGame } from "@/lib/demo/crashStore";
 
@@ -36,8 +37,7 @@ const Crash: React.FC = () => {
   };
 
   return (
-    <div id="container" className={styles.container}>
-      <div className={styles.content}>
+    <PageShell>
         <TopBar />
 
         <div className={styles.history}>
@@ -141,8 +141,7 @@ const Crash: React.FC = () => {
           )}
           <div className={styles.balance}>Баланс: {balance} ★</div>
         </div>
-      </div>
-    </div>
+    </PageShell>
   );
 };
 
