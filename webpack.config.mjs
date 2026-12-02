@@ -67,7 +67,8 @@ export default (env = {}, argv = {}) => {
     entry: "./index.tsx",
     output: {
       path: path.resolve(__dirname, "./dist"),
-      filename: "bundle.js",
+      filename: "bundle.[contenthash:8].js",
+      chunkFilename: "[name].[contenthash:8].chunk.js",
       clean: true,
       publicPath,
     },
@@ -189,7 +190,7 @@ export default (env = {}, argv = {}) => {
         "process.env.APP_VERSION": JSON.stringify(appVersion),
       }),
       new MiniCssExtractPlugin({
-        filename: "style.css",
+        filename: "style.[contenthash:8].css",
       }),
       // new BundleAnalyzerPlugin(),
       new CleanWebpackPlugin(),
