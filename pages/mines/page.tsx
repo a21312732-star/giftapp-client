@@ -37,11 +37,11 @@ const Mines: React.FC = () => {
   const start = () => {
     setError("");
     if (bet > balance) {
-      setError("Недостаточно звёзд");
+      setError(`Недостаточно звёзд: нужно ★${bet}, на балансе ★${balance}`);
       return;
     }
     if (!spendStars(bet)) {
-      setError("Недостаточно звёзд");
+      setError(`Недостаточно звёзд: нужно ★${bet}, на балансе ★${balance}`);
       return;
     }
     const kind = rollOutcome();
@@ -117,8 +117,10 @@ const Mines: React.FC = () => {
                 key={value}
                 type="button"
                 className={bet === value ? styles.chipActive : styles.chip}
-                disabled={value > balance}
-                onClick={() => setBet(value)}
+                onClick={() => {
+                  setBet(value);
+                  setError("");
+                }}
               >
                 {value}
               </button>

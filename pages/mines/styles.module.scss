@@ -195,3 +195,13 @@
   font-size: 0.7rem;
   color: var(--tg-theme-hint-color);
 }
+
+.chip {
+  border-color: rgba(198, 240, 0, 0.28);
+  color: var(--theme-text);
+  opacity: 1;
+}
+
+.chip:disabled {
+  opacity: 0.55;
+}

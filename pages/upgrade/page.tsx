@@ -58,11 +58,11 @@ const Upgrade: React.FC = () => {
     if (mode === "stars") {
       if (bet <= 0) return;
       if (bet > balance) {
-        setError("Недостаточно звёзд");
+        setError(`Недостаточно звёзд: нужно ★${bet}, на балансе ★${balance}`);
         return;
       }
       if (!spendStars(bet)) {
-        setError("Недостаточно звёзд");
+        setError(`Недостаточно звёзд: нужно ★${bet}, на балансе ★${balance}`);
         return;
       }
     } else {
@@ -215,10 +215,10 @@ const Upgrade: React.FC = () => {
                     key={value}
                     type="button"
                     className={bet === value ? styles.chipActive : styles.chip}
-                    disabled={value > balance}
                     onClick={() => {
                       setBet(value);
                       setCustom("");
+                      setError("");
                     }}
                   >
                     {value}
