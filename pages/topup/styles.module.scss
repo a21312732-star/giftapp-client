@@ -113,14 +113,14 @@
   margin-top: 0.2rem;
   border-radius: 0.65rem;
   background: linear-gradient(180deg, #e2ff7a 0%, #c6f000 55%, #7ea600 100%);
-  color: #ffffff;
+  color: #0a1408;
   font-size: 0.85rem;
   font-weight: 800;
-  box-shadow: 0 10px 24px rgba(47, 140, 240, 0.38);
+  box-shadow: 0 10px 24px rgba(198, 240, 0, 0.28);
 }
 
 .notice {
   text-align: center;
   font-size: 0.68rem;
-  color: #bfe9ff;
+  color: var(--theme-subtitle);
 }
