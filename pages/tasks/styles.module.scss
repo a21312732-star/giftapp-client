@@ -106,7 +106,7 @@
 .claim {
   flex: 0 0 auto;
   background: var(--theme-button);
-  color: #fff;
+  color: var(--theme-button-text);
   font-size: 0.625rem;
   font-weight: 600;
   padding: 0.3rem 0.6rem;
@@ -155,7 +155,7 @@
 
 .primary {
   background: var(--theme-button);
-  color: #fff;
+  color: var(--theme-button-text);
 }
 
 .secondary {

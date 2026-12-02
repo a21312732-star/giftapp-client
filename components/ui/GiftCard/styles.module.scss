@@ -163,11 +163,11 @@
 
     & h3 {
       order: 1;
-      font-size: 0.6875rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: #ecf7dc;
-      -webkit-line-clamp: 1;
-      line-clamp: 1;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     & .price {

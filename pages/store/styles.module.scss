@@ -357,7 +357,7 @@
   grid-column: 2;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   .single .giftsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -367,7 +367,7 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 430px) {
   .giftsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -5,8 +5,6 @@ import { useLoadPage } from "./hooks/useLoadPage";
 import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
-import { chancesFor, formatChance } from "@/lib/games/chances";
-import type { CaseDef } from "@/lib/demo/casesData";
 import constant from "@/constants";
 import { shareReferral } from "@/lib/referral";
 import {
@@ -214,21 +212,6 @@ const SingleGift: React.FC = () => {
   const WIN_INDEX = 28;
   const CELL = 72;
   const GAP = 4;
-
-  const dropChances = useMemo(() => {
-    if (!giftData) return {};
-    return chancesFor({
-      slug: giftData.slug,
-      name: giftData.name,
-      price: giftData.price,
-      cover: "",
-      unlock: giftData.unlock,
-      daily: giftData.daily,
-      cooldownHours: giftData.cooldownHours,
-      odds: giftData.odds,
-      prizes: poolFor(giftData.slug),
-    } as CaseDef);
-  }, [giftData]);
 
   const itemPool = useMemo(
     () => [...casePool].sort((a, b) => a.price - b.price),
@@ -821,10 +804,7 @@ const SingleGift: React.FC = () => {
                 <div className={styles.poolInfo}>
                   <strong>{gift.name}</strong>
                 </div>
-                <span className={styles.poolPrice}>
-                  ★ {gift.price}
-                  <small>{formatChance(dropChances[gift.id] ?? 0)}</small>
-                </span>
+                <span className={styles.poolPrice}>★ {gift.price}</span>
               </div>
             ))}
         </div>

@@ -36,8 +36,8 @@
   border: 1px solid var(--theme-border);
   border-radius: 0.75rem;
   background:
-    linear-gradient(rgba(74, 163, 255, 0.05) 1px, transparent 1px) 0 0 / 100% 2rem,
-    linear-gradient(90deg, rgba(74, 163, 255, 0.05) 1px, transparent 1px) 0 0 / 2rem 100%,
+    linear-gradient(rgba(198, 240, 0, 0.05) 1px, transparent 1px) 0 0 / 100% 2rem,
+    linear-gradient(90deg, rgba(198, 240, 0, 0.05) 1px, transparent 1px) 0 0 / 2rem 100%,
     var(--theme-tiles-bg);
   overflow: hidden;
 
@@ -121,7 +121,7 @@
 .quickActive {
   border-color: var(--theme-accent);
   color: var(--theme-text);
-  background: rgba(74, 163, 255, 0.12);
+  background: rgba(198, 240, 0, 0.12);
 }
 
 .place,
@@ -130,7 +130,7 @@
   border-radius: 0.5rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--theme-button-text);
 }
 
 .place {
@@ -185,7 +185,7 @@
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  background: rgba(74, 163, 255, 0.15);
+  background: rgba(198, 240, 0, 0.15);
   color: #9cc8ff;
   font-size: 0.55rem;
   font-weight: 700;
@@ -263,7 +263,7 @@
   border-radius: 0.45rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--theme-border);
-  color: #ffffff;
+  color: var(--theme-text);
   font-size: 0.75rem;
   outline: none;
 }
