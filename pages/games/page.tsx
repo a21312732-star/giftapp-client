@@ -6,7 +6,7 @@ import WebApp from "@/lib/telegram";
 import constant from "@/constants";
 import { usePlayer } from "@/lib/demo/player";
 
-const BETA_START = 1000;
+const BETA_START = Number.POSITIVE_INFINITY;
 
 type GameId = "hub" | "coin" | "mines" | "plinko" | "upgrade";
 
@@ -120,13 +120,18 @@ const loadBeta = () => {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const value = Number(raw);
-      if (Number.isFinite(value)) return value;
+      if (Number.isFinite(value) || value === Number.POSITIVE_INFINITY) {
+        return value;
+      }
     }
   } catch {
     /* noop */
   }
   return BETA_START;
 };
+
+const fmt = (value: number) =>
+  Number.isFinite(value) ? String(value) : "∞";
 
 const Games: React.FC = () => {
   const [balance, setBalance] = useState(loadBeta);
@@ -177,7 +182,7 @@ const Games: React.FC = () => {
         <div className={styles.balanceCard}>
           <div className={styles.balanceMain}>
             <small>Бета-баланс</small>
-            <strong>★ {balance}</strong>
+            <strong>★ {fmt(balance)}</strong>
           </div>
           <button
             type="button"
@@ -414,12 +419,12 @@ const Mines: React.FC<{
 
       <div className={styles.betBox}>
         <div className={styles.betValue}>
-          <span className={styles.betStar}>★</span> {bet}
+          <span className={styles.betStar}>★</span> {fmt(bet)}
         </div>
         <div className={styles.betQuick}>
           <button type="button" onClick={() => setBet(Math.max(50, Math.round(bet / 2)))}>½</button>
           <button type="button" onClick={() => setBet(Math.min(balance, bet * 2))}>2×</button>
-          <button type="button" onClick={() => setBet(Math.floor(balance))}>МАКС</button>
+          <button type="button" onClick={() => setBet(Math.min(5000, Math.floor(balance)))}>МАКС</button>
         </div>
       </div>
 
