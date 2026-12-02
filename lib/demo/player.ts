@@ -202,6 +202,13 @@ export const claimTask = (taskId: string, reward: number) => {
   return true;
 };
 
+export const removeItem = (uid: string) => {
+  const item = state.items.find((entry) => entry.uid === uid);
+  if (!item) return false;
+  update({ items: state.items.filter((entry) => entry.uid !== uid) });
+  return true;
+};
+
 export const markWithdrawRequested = (uid: string) => {
   update({
     items: state.items.map((item) =>

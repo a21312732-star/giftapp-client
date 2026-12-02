@@ -275,3 +275,94 @@
   font-size: 0.7rem;
   color: var(--tg-theme-hint-color);
 }
+
+.segment {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.segmentActive,
+.segmentMuted {
+  flex: 1;
+  padding: 0.4rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--tg-theme-text-color);
+  font-size: 0.72rem;
+}
+
+.segmentActive {
+  background: linear-gradient(120deg, #d4ff1a, #a8d400);
+  color: #0a1408;
+  font-weight: 700;
+}
+
+.segmentMuted {
+  color: var(--tg-theme-hint-color);
+}
+
+.input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(198, 240, 0, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tg-theme-text-color);
+  font-size: 0.78rem;
+  user-select: text;
+
+  &::placeholder {
+    color: var(--tg-theme-hint-color);
+  }
+}
+
+.nftRow {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.nft,
+.nftActive {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  width: 3.8rem;
+  padding: 0.3rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--theme-separator);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tg-theme-text-color);
+
+  img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+
+  span {
+    font-size: 1.2rem;
+  }
+
+  small {
+    font-size: 0.55rem;
+    color: var(--tg-theme-hint-color);
+  }
+}
+
+.nftActive {
+  border-color: #c6f000;
+  background: rgba(198, 240, 0, 0.16);
+}
+
+.empty {
+  font-size: 0.7rem;
+  color: var(--tg-theme-hint-color);
+}
