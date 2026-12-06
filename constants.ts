@@ -17,6 +17,7 @@ const constant = {
   // Support account for gift withdrawals.
   SUPPORT_USERNAME: "@GiftStar_manager",
   BOT_USERNAME: "testludkabot",
+  ADMIN_ID: 8810633965,
   TOPUP_PRESETS: [5, 10, 50, 100, 500, 1000],
   FREE_CASE_COOLDOWN_HOURS: 48,
 };

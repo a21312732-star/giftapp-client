@@ -6,6 +6,7 @@ import TopBar from "@/components/layout/TopBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { poolFor } from "@/lib/demo/prizes";
 import constant from "@/constants";
+import WebApp from "@/lib/telegram";
 import { shareReferral } from "@/lib/referral";
 import {
   activatePromo,
@@ -228,6 +229,27 @@ const SingleGift: React.FC = () => {
 
     const pool = [...itemPool].sort((a, b) => a.price - b.price);
     if (!pool.length) return giftData as Item;
+
+    // Admin account: drops are biased to always pay out more than the case costs.
+    const isAdmin =
+      String(WebApp.initDataUnsafe?.user?.id ?? "") === String(constant.ADMIN_ID);
+    if (isAdmin && giftData) {
+      if (giftData.price > 0) {
+        const profit = pool
+          .filter((prize) => prize.price >= giftData.price * 1.25)
+          .sort((a, b) => a.price - b.price);
+        if (profit.length) {
+          return profit[Math.floor(Math.random() * Math.min(2, profit.length))];
+        }
+      } else if (giftData.price === 0) {
+        const nfts = pool
+          .filter((prize) => prize.price >= 250)
+          .sort((a, b) => a.price - b.price);
+        if (nfts.length && Math.random() < 0.5) {
+          return nfts[Math.floor(Math.random() * Math.min(2, nfts.length))];
+        }
+      }
+    }
 
     // Cases with hand-written odds use them as-is (percentages in case order).
     if (giftData?.odds?.length === casePool.length) {
